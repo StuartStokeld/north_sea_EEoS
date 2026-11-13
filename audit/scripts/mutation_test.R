@@ -4,9 +4,9 @@
 # the copy via EEOS_PIPELINE_DIR. A mutant is KILLED when at least one test that passes on the
 # reference copy fails on the mutant.
 #
-# Two of the mutants describe the current code (LngtCode "5" read as mm; signed residual). For those
-# the reference copy is the CORRECTED code (the fix applied in the temporary copy only), so the
-# question is whether the suite would catch the bug being (re)introduced.
+# Since fix/audit-code-bugs the live code is the corrected code (ICES midpoints; absolute residual), so
+# every mutant is applied to an unmodified copy and the question is whether the suite catches the bug
+# being reintroduced. (Before the fix, M2/M3 used fix_lngt/fix_resid below as reference fixes.)
 #
 # Run from the repo root: Rscript audit/scripts/mutation_test.R   (about 10-15 min)
 
@@ -30,11 +30,11 @@ fix_resid <- list(
 mutants <- list(
   list(id = "M1", what = "remove the C x HaulDur/60 conversion", reference_fixes = list(),
        edits = list(list(rel = "R/datras_hh_helpers.R", old = 'if_else(DataType == "C", HaulDur / 60, 1)', new = "1"))),
-  list(id = "M2", what = 'treat LngtCode "5" as mm (reference: ICES-correct midpoints)', reference_fixes = list(fix_lngt),
+  list(id = "M2", what = 'treat LngtCode "5" as mm (reference: ICES-correct midpoints)', reference_fixes = list(),
        edits = list(list(rel = "R/datras_hl_helpers.R", old = "  is5 <- code == \"5\"\n  out[is5] <- cls[is5] + 2.5",
                          new = "  is5 <- code == \"5\"\n  out[is5] <- (cls[is5] + 0.5) / 10"))),
   list(id = "M3", what = "signed instead of absolute residual (reference: absolute-residual formulas)",
-       reference_fixes = fix_resid,
+       reference_fixes = list(),
        edits = list(list(rel = "run_h2h3_phase_v2_reporting.R", old = "formula_car <- abs_residual ~", new = "formula_car <- residual ~"))),
   list(id = "M4", what = "FP_within not centred", reference_fixes = list(),
        edits = list(list(rel = "R/h2h3_within_between_helpers.R", old = "FP_within = log_hours_total - FP_between",

@@ -14,7 +14,8 @@ eeos_ready <- function() {
   if (is.null(.audit_cache$eeos)) {
     reticulate::use_python(py, required = TRUE)
     reticulate::source_python(bm, envir = globalenv())
-    # pipeline wrapper, copied verbatim from pipeline/build_eeos_predictions.R
+    # same biomass() call as the pipeline wrapper predict_biomass_checked() in build_eeos_predictions.R
+    # (which also returns the max |constraint dev|, F-A16); constraint_dev() mirrors that check
     reticulate::py_run_string("
 def predict_biomass(S, N, E):
     import pandas as pd
@@ -38,8 +39,9 @@ test_that("PROVENANCE (change detector): biomass.py is byte-identical to upstrea
 
 test_that("pipeline wrapper matches build_eeos_predictions.R", {
   src <- readLines(pipeline_script("build_eeos_predictions.R"))
-  expect_true(any(grepl("def predict_biomass(S, N, E):", src, fixed = TRUE)))
-  expect_true(any(grepl("return biomass(s)", src, fixed = TRUE)))
+  expect_true(any(grepl("def predict_biomass_checked(S, N, E):", src, fixed = TRUE)))
+  expect_true(any(grepl("b = biomass(s)", src, fixed = TRUE)))
+  expect_true(any(grepl("con = constraints(mete_lambdas(s, thresh=False), s)", src, fixed = TRUE)))
 })
 
 test_that("GOLDEN: 42 Harte et al. (2022) communities reproduce upstream pBnum (rel. tol 1e-8)", {
@@ -88,27 +90,28 @@ test_that("boundary inputs (S = 2; N = S; E just above N) give finite output wit
 
 test_that("[F-A16] solver failure is detectable: the five known failed solves violate the constraints", {
   py <- eeos_ready()
-  h <- cached_rds("outputs", "haul_eeos_predictions.rds")
-  bad <- h %>% filter(grepl(
-    "^NS-IBTS (1989 1 NL 64SS .* 13|2008 1 DK 26D4 GOV 135 33|2006 1 NL 64T2 .* 34|1998 1 DE 06NI .* 38|1997 1 NL 64T2 .* 29)$",
-    haul_id))
+  known <- "^NS-IBTS (1989 1 NL 64SS .* 13|2008 1 DK 26D4 GOV 135 33|2006 1 NL 64T2 .* 34|1998 1 DE 06NI .* 38|1997 1 NL 64T2 .* 29)$"
+  failed <- cached_rds("outputs", "eeos_failed_hauls.rds")
+  bad <- failed %>% filter(grepl(known, haul_id))
   expect_equal(nrow(bad), 5L)
   dev <- vapply(seq_len(nrow(bad)), function(i) py$constraint_dev(bad$S[i], bad$N[i], bad$E[i]), 0)
   expect_true(all(dev > 0.05)) # the solver really did fail on these
+  expect_true(all(grepl("constraint deviation", bad$error_msg)))
 })
 
 test_that("[F-A16] the pipeline never keeps a prediction whose solve failed (|constraint dev| <= 5%)", {
-  py <- eeos_ready()
   h <- cached_rds("outputs", "haul_eeos_predictions.rds")
-  bad <- h %>% filter(grepl("^NS-IBTS (1989 1 NL 64SS .* 13|1997 1 NL 64T2 .* 29)$", haul_id))
-  dev <- vapply(seq_len(nrow(bad)), function(i) py$constraint_dev(bad$S[i], bad$N[i], bad$E[i]), 0)
-  expect_true(all(dev <= 0.05))
+  expect_true("max_abs_constraint_dev" %in% names(h))
+  expect_true(all(is.finite(h$max_abs_constraint_dev) & h$max_abs_constraint_dev <= 0.05))
+  expect_false(any(grepl("^NS-IBTS (1989 1 NL 64SS .* 13|1997 1 NL 64T2 .* 29)$", h$haul_id)))
 })
 
-test_that("[F-A16] biomass.py's own check flags negative constraint deviations (|dev|, not dev)", {
-  p <- skip_if_no_file("equation_of_state", "biomass.py")
-  src <- readLines(p)
-  expect_false(any(grepl("np.any(con > thresh)", src, fixed = TRUE)))
+test_that("[F-A16] the pipeline checks |constraint dev| itself (upstream biomass.py checks only con > thresh)", {
+  # biomass.py is kept byte-identical to upstream (see the PROVENANCE test), so its signed check stays;
+  # build_eeos_predictions.R recomputes the constraints and tests the absolute deviation.
+  src <- paste(readLines(pipeline_script("build_eeos_predictions.R")), collapse = "\n")
+  expect_match(src, "np.max(np.abs(con))", fixed = TRUE)
+  expect_match(src, "max_abs_constraint_dev > EEOS_MAX_CONSTRAINT_DEV", fixed = TRUE)
 })
 
 test_that("[F-A16] every pipeline prediction respects the solver invariants", {

@@ -36,13 +36,16 @@ test_that("accounting: every HL haul ends in exactly one effort bucket; counts r
   expect_setequal(unique(h$al$hl$haul_key), h$al$hauls$haul_key[h$al$hauls$effort_reason == "kept"])
 })
 
-test_that("accounting: H1 stage counts 10,406 -> 10,172 -> 10,128 and the outputs match the rebuild", {
+test_that("accounting: H1 stage counts 10,406 -> 10,172 -> 10,128 -> 10,123 solved, and the outputs match the rebuild", {
   h <- h1_rebuild()
   expect_equal(nrow(h$st), 10406L)
   expect_equal(nrow(h$joined), 10172L)
   expect_equal(nrow(h$eeos), 10128L)
   pred <- cached_rds("outputs", "haul_eeos_predictions.rds")
-  expect_setequal(h$eeos$haul_id, pred$haul_id)
+  failed <- cached_rds("outputs", "eeos_failed_hauls.rds")
+  expect_equal(nrow(pred) + nrow(failed), nrow(h$eeos)) # failed solves (F-A16) are the only further loss
+  expect_equal(nrow(failed), 5L)
+  expect_setequal(c(pred$haul_id, failed$haul_id), h$eeos$haul_id)
   m <- inner_join(h$eeos %>% select(haul_id, S, N, E, B_obs, m_min),
                   pred %>% select(haul_id, S, N, E, B_obs, m_min), by = "haul_id")
   expect_equal(m$S.x, m$S.y)
@@ -59,10 +62,10 @@ test_that("joins neither duplicate nor lose rows", {
   expect_false(anyDuplicated(h$joined$join_key) > 0)
 })
 
-test_that("accounting: H2/H3 panel = 8,670 hauls in 158 rectangles, each with >= 10 H1 hauls", {
+test_that("accounting: H2/H3 panel = 8,665 hauls in 158 rectangles, each with >= 10 H1 hauls", {
   v2 <- cached_rds("outputs", "primary_model_v2.rds")
   d <- v2$data
-  expect_equal(nrow(d), 8670L)
+  expect_equal(nrow(d), 8665L)
   expect_equal(length(unique(d$stat_rec)), 158L)
   pred <- cached_rds("outputs", "haul_eeos_predictions.rds")
   n_h1 <- table(pred$stat_rec)[unique(as.character(d$stat_rec))]
