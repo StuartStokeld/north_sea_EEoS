@@ -103,10 +103,17 @@ test_that("FishGlob haul_id -> 6-field join key and B_obs kg -> g", {
 })
 
 test_that("[F-B9] a haul with an NA species weight does not get a silently reduced B_obs", {
+  # As in build_eeos_predictions.R (EEOS_BOBS_SOURCE = fishglob): FishGlob haul table + fill from lengths.
   fg <- build_fishglob_haul_table(write_fishglob_fixture(c(1.5, NA, 2)))
-  b1 <- fg$B_obs[fg$join_key == "NS-IBTS_1990_1_XX_S1_1"]
-  # correct behaviour: NA (or the haul flagged / excluded), never 1500 g
-  expect_true(is.na(b1) || length(b1) == 0L)
+  rows <- tibble(haul_id = "NS-IBTS 1990 1 XX S1 GOV 7 1", accepted_name = c("Sp a", "Sp b"),
+                 verbatim_aphia_id = c(1L, 2L), wgt = c(1.5, NA))
+  bins <- tibble(haul_key = "NS-IBTS_1990_1_XX_S1_1", Valid_Aphia = 2L, lngt_code = "1",
+                 LngtClass = 20, NumberAtLength = 5)
+  lw <- tibble(taxa = c("Sp a", "Sp b"), genus = "Sp", a = 0.01, b = 3)
+  fill <- fishglob_fill_missing_weights(rows, bins, lw)
+  b1 <- fg$B_obs[fg$join_key == "NS-IBTS_1990_1_XX_S1_1"] + fill$B_fill_g
+  # 1.5 kg reported + 5 x 0.01 x 20^3 g filled = 1500 + 400 g; never the silently reduced 1500 g
+  expect_equal(b1, 1900)
 })
 
 # --- Fishing pressure: ln(hours + 1), within-between decomposition, phases ------

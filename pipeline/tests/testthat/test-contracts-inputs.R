@@ -40,17 +40,28 @@ test_that("FishGlob wgt is non-negative kg", {
   expect_lt(median(per_haul_kg), 1000)
 })
 
-test_that("[F-B9] every FishGlob taxon weight in the H1 hauls is present (no NA counted as 0 in B_obs)", {
-  fg <- fishglob_q1()
+test_that("[F-B9] B_obs never counts a FishGlob NA taxon weight as 0 where lengths exist", {
+  # inhouse B_obs (primary) does not use FishGlob weights; fishglob B_obs fills NA weights from lengths x
+  # FishGlob's LW table (fishglob_fill_missing_weights). Weight-only records (no lengths) cannot be filled
+  # and are reported in h1_bobs_source_summary.csv.
   pred <- cached_rds("outputs", "haul_eeos_predictions.rds")
-  fg1 <- fg[fg$haul_id %in% pred$haul_id, ]
-  expect_equal(sum(is.na(fg1$wgt)), 0L)
+  expect_true("B_obs_source" %in% names(pred))
+  src <- unique(pred$B_obs_source)
+  expect_length(src, 1L)
+  if (identical(src, "fishglob")) {
+    fill <- read.csv(skip_if_no_file("outputs", "h1_fishglob_fill_by_haul.csv"))
+    expect_true(all(fill$n_filled + fill$n_unfilled == fill$n_na_taxa))
+  } else {
+    expect_identical(src, "inhouse")
+    expect_true(all(is.finite(pred$B_obs) & pred$B_obs > 0))
+  }
 })
 
 # --- Length-weight lookup ----------------------------------------------------
 
+# The live lookup: outputs/fishbase_lw_lookup_v3.csv (pipeline/build_lw_lookup.R, FishBase 26.06).
 lw_lookup <- function() {
-  p <- skip_if_no_file("outputs", "fishbase_lw_lookup_v2.csv")
+  p <- skip_if_no_file("outputs", "fishbase_lw_lookup_v3.csv")
   read.csv(p, stringsAsFactors = FALSE)
 }
 
@@ -67,7 +78,9 @@ test_that("LW b outside 2.5-3.5 only for the documented records (audit F-A11)", 
   lw <- lw_lookup()
   ok <- is.finite(lw$b_final)
   out <- sort(lw$aphia_id[ok & (lw$b_final < 2.5 | lw$b_final > 3.5)])
-  documented <- sort(c(126868L, 105814L, 127312L, 154675L, 126904L, 127072L, 127193L))
+  # v3 (FishBase 26.06): Callionymus maculatus, Aphia minuta, Lesueurigobius friesii, Artediellus atlanticus,
+  # Syngnathus acus, Lumpenus lampretaeformis
+  documented <- sort(c(126793L, 126868L, 126904L, 127193L, 127387L, 154675L))
   expect_identical(as.integer(out), documented)
 })
 

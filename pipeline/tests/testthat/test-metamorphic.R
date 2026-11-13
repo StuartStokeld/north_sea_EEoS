@@ -52,7 +52,7 @@ test_that("shuffling HL row order changes nothing (real data, first 200 kept hau
   keys <- paste(hl$Survey, hl$Year, hl$Quarter, hl$Country, hl$Ship, hl$HaulNo, sep = "_")
   pick <- head(unique(keys[keys %in% hh$haul_key[hh$HaulDur == 30 & hh$HaulVal == "V"]]), 200)
   sub <- hl[keys %in% pick, ]
-  lw <- read.csv(repo_path("outputs", "fishbase_lw_lookup_v2.csv"))
+  lw <- read.csv(repo_path("outputs", "fishbase_lw_lookup_v3.csv"))
   run <- function(x) {
     al <- align_hl_to_hh(x, hh, min_match_rate = 0)
     build_state_from_hl(al$hl, lw)$haul_state %>% arrange(haul_key) %>% as.data.frame()
