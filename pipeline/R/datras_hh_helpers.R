@@ -57,6 +57,7 @@ standardise_hh <- function(
     Ship = trimws(as.character(pick(c("Ship", "Platform")))),
     HaulNo = as.integer(pick(c("HaulNo", "HaulNumber"))),
     Gear = trimws(as.character(pick("Gear", required = FALSE))),
+    StNo = trimws(as.character(pick(c("StNo", "StationName"), required = FALSE))),
     HaulDur = as.numeric(pick(c("HaulDur", "HaulDuration"))),
     HaulVal = trimws(as.character(pick(c("HaulVal", "HaulValidity")))),
     DataType = trimws(as.character(pick("DataType"))),
@@ -187,6 +188,9 @@ align_hl_to_hh <- function(
       HaulDur = if (n() == 1L) first(HaulDur) else NA_real_,
       HaulVal = if (n() == 1L) first(HaulVal) else NA_character_,
       DataType = if (n() == 1L) first(DataType) else NA_character_,
+      StatRec = if (n() == 1L && "StatRec" %in% names(hh)) first(StatRec) else NA_character_,
+      Gear = if (n() == 1L && "Gear" %in% names(hh)) first(Gear) else NA_character_,
+      StNo = if (n() == 1L && "StNo" %in% names(hh)) first(StNo) else NA_character_,
       .groups = "drop"
     )
 
@@ -286,8 +290,8 @@ summarise_raw_counts <- function(hl_aligned, tol = 1e-6) {
 #' Every live consumer that computes counts from HL must use this (or
 #' align_hl_to_hh()) rather than outputs/datras_hl_raw.rds directly.
 load_aligned_hl <- function(project_root, window = haul_dur_window(), ...) {
-  path_hl <- file.path(project_root, "outputs", "datras_hl_raw.rds")
-  path_hh <- file.path(project_root, "outputs", "datras_hh_raw.rds")
+  path_hl <- file.path(eeos_shared_dir(project_root), "datras_hl_raw.rds")
+  path_hh <- file.path(eeos_shared_dir(project_root), "datras_hh_raw.rds")
   if (!file.exists(path_hl)) stop("Missing ", path_hl)
   if (!file.exists(path_hh)) stop("Missing ", path_hh, " — run Rscript pipeline/import_datras_hh.R")
   align_hl_to_hh(

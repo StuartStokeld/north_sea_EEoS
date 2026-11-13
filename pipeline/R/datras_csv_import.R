@@ -168,7 +168,10 @@ import_hl_from_ices_csv <- function(
       LngtCode = as.character(LengthCode),
       LngtClass = as.numeric(LengthClass),
       HLNoAtLngt = as.numeric(NumberAtLength),
-      SubFactor = as.numeric(SubsamplingFactor)
+      SubFactor = as.numeric(SubsamplingFactor),
+      # Kept so sex / category splits can be told from duplicated rows (audit F-B11); not used in sums
+      SpeciesSex = if ("SpeciesSex" %in% names(raw)) as.character(SpeciesSex) else NA_character_,
+      SpeciesCategory = if ("SpeciesCategory" %in% names(raw)) as.character(SpeciesCategory) else NA_character_
     )
 
   # Missing / -9 SubsamplingFactor means no subsampling.
