@@ -37,7 +37,7 @@ EEoS Python implementation: [micbru/equation_of_state](https://github.com/micbru
 **H1** (n = 12,069 hauls): EEoS does **not** predict absolute haul biomass.  
 `log_r² = −0.223` (worse than mean) vs productivity 1:1 baseline `0.736`; `cor² = 0.926` with systematic **~3.7–4.1× overprediction** that grows with biomass magnitude. Relative productivity-ratio structure resembles Harte’s “disturbed systems.” Dominance / “big shoals” is a second, smaller failure source.
 
-**H2/H3** (shared model; n = 10,464 hauls, 158 rectangles): within-between fishing-pressure decomposition, biomass-free CAR/RE model; policy-anchored phases **1992 / 2002 / 2008** (`phase_v2`: 1985–1991 / 1992–2001 / 2002–2007 / 2008–2015).  
+**H2/H3** (shared model; n = 10,464 hauls, 158 rectangles): within-between fishing-pressure decomposition, one shared biomass-free CAR model for H2 and H3; policy-anchored phases **1992 / 2002 / 2008** (`phase_v2`: 1985–1991 / 1992–2001 / 2002–2007 / 2008–2015).  
 Neither H2 nor H3 shows a single uniform disturbance signal. Marginal R² ≈ **0.051**. Fishing pressure × phase effects flip direction across periods.
 
 Narrative one-pager: `display_discussion/One page read me.md`  
@@ -92,12 +92,11 @@ Rscript pipeline/run_pipeline_diagnostics.R
 ```bash
 Rscript pipeline/import_couce_fishing_effort.R
 Rscript pipeline/build_h2_rectangle_panel.R
-Rscript --vanilla pipeline/run_h2h3_within_between.R       # prerequisite original-phase objects
-Rscript --vanilla pipeline/run_h2h3_phase_v2_refit.R       # PRIMARY RE (H3)
-Rscript --vanilla pipeline/run_h2h3_phase_v2_reporting.R   # PRIMARY CAR (H2) + effects/figures
+Rscript --vanilla pipeline/run_h2h3_within_between.R       # intermediate: data, FP decomposition, CAR adjacency
+Rscript --vanilla pipeline/run_h2h3_phase_v2_refit.R       # intermediate: phase_v2 data (primary_model_v2.rds)
+Rscript --vanilla pipeline/run_h2h3_phase_v2_reporting.R   # PRIMARY CAR (H2 + H3) + effects/figures
 Rscript --vanilla pipeline/run_h2h3_h2_multiplicity_subsampling.R
 Rscript --vanilla pipeline/permutation_bootstrap_FP_between_CAR.R
-Rscript --vanilla pipeline/run_h2h3_rectangle_subsampling_refit.R
 Rscript --vanilla pipeline/run_h2h3_rectangle_subsampling_car_refit.R
 Rscript --vanilla pipeline/build_knn_spatial_weights.R
 Rscript --vanilla pipeline/run_h2h3_spec_a_car_identifiability.R
@@ -113,9 +112,15 @@ Variants (Branch B, `fix/audit-data-definitions`): set before every script of a 
 | `EEOS_LW_LOOKUP` | `v3` (default) / `v2` | FishBase 26.06 lookup / May 2026 lookup (sensitivity) |
 | `EEOS_OUTPUT_DIR` | unset = `outputs/` | per-variant output folder (e.g. `outputs/variants/B1`); shared inputs are always read from `outputs/` |
 
-Primary H2/H3: `abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2` (`abs_residual` = |ln B_obs − ln B_pred|; signed `residual` before the audit fixes, branch `fix/audit-code-bugs`) with RE
-`(1|stat_rec)` for **H3** and CAR `adjacency(1|stat_rec)` for **H2**.
-Artifact: `outputs/primary_model_v2.rds`. Full table: `pipeline/README.md`.
+Primary H2/H3: **one shared CAR model** for both hypotheses,
+`abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1|stat_rec)` (REML, spaMM; `abs_residual` =
+|ln B_obs − ln B_pred|; signed `residual` before the audit fixes, branch `fix/audit-code-bugs`). H2 = the phase-specific
+FP_between slopes, H3 = the phase-specific FP_within slopes, Bonferroni ×4 within each family.
+The glmmTMB random-intercept `(1|stat_rec)` fits in `run_h2h3_within_between.R` and `run_h2h3_phase_v2_refit.R` are
+intermediate steps only (they carry the analysis data forward); their slopes are not reported.
+CAR fit and slopes: `outputs/phase_v2_reporting_model_objects.rds`; analysis data: `outputs/primary_model_v2.rds`.
+Full table: `pipeline/README.md`.
+`run_h2h3_rectangle_subsampling_refit.R` (rectangle subsampling of the glmmTMB random-intercept model) is no longer in the run order; the file is kept. Rectangle subsampling is reported from the CAR model only (`run_h2h3_rectangle_subsampling_car_refit.R`).
 
 Archived (SEM, Spec B, RE Spec A, anisotropy, etc.): `exploratory/`.
 

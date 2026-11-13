@@ -83,16 +83,17 @@ C counts per hour) and must not be read as current:
 | Script | Role |
 |--------|------|
 | `pipeline/run_h2h3_within_between.R` | Prerequisite: original-phase stack → `h2h3_wb_model_objects.rds` |
-| `pipeline/run_h2h3_phase_v2_refit.R` | Companion RE `wb_primary_v2` (feeds reporting; not H3 source) |
+| `pipeline/run_h2h3_phase_v2_refit.R` | Intermediate: phase_v2 data → `primary_model_v2.rds` (its glmmTMB fit `wb_primary_v2` is not reported) |
 | `pipeline/run_h2h3_phase_v2_reporting.R` | **Primary CAR** `wb_car_v2` (H2 + H3 slopes) + proportional effects + pooled contrast + figs |
 | `pipeline/run_h2h3_car_reporting_diagnostics.R` | CAR supplement: leave-one-rectangle-out, Nakagawa R², signed vs unsigned audit (reads `fit_car`; does not change primary) — **stale** |
 | `pipeline/run_h2h3_h2_multiplicity_subsampling.R` | Bonferroni m=4 for H2 and H3 families |
 | `pipeline/permutation_bootstrap_FP_between_CAR.R` | FP_between spatial permutation (CAR) |
-| `pipeline/run_h2h3_rectangle_subsampling_refit.R` | Rectangle subsample RE (companion) |
 | `pipeline/run_h2h3_rectangle_subsampling_car_refit.R` | Rectangle subsample CAR (H2 + H3 write-up) |
 | `pipeline/build_knn_spatial_weights.R` | k-NN k=4 weights (Spec A) |
 | `pipeline/run_h2h3_spec_a_car_identifiability.R` | Spec A on CAR |
 | `pipeline/permutation_bootstrap_FP_between_CAR_spec_a.R` | Spec A permutation |
+
+`run_h2h3_rectangle_subsampling_refit.R` (rectangle subsampling of the glmmTMB random-intercept model) is no longer in the run order; the file is kept. Rectangle subsampling is reported from the CAR model only (`run_h2h3_rectangle_subsampling_car_refit.R`).
 
 Helpers: `pipeline/R/h2h3_within_between_helpers.R`, `h2h3_feasibility_helpers.R`,
 `h2h3_results_helpers.R`, `h2h3_knn_spatial_helpers.R`, `h2h3_spatial_autocorr_helpers.R`.

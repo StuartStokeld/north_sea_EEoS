@@ -70,13 +70,12 @@ Rscript pipeline/run_h1_null_model.R
 |------|--------|--------------|
 | H2a | `import_couce_fishing_effort.R` | `h2_couce_rectangle_effort.rds` |
 | H2b | `build_h2_rectangle_panel.R` | `h2_rectangle_panel.rds` |
-| WB0 | `run_h2h3_within_between.R` | `h2h3_wb_model_objects.rds` (prerequisite) |
-| P1 | `run_h2h3_phase_v2_refit.R` | `primary_model_v2.rds` (companion RE) |
+| WB0 | `run_h2h3_within_between.R` | `h2h3_wb_model_objects.rds`, `h2h3_car_adjacency.rds` (intermediate) |
+| P1 | `run_h2h3_phase_v2_refit.R` | `primary_model_v2.rds` (intermediate: phase_v2 data; its glmmTMB fit is not reported) |
 | P2 | `run_h2h3_phase_v2_reporting.R` | CAR / H2+H3 slopes, proportional effects, figs |
 | P2′ | `run_h2h3_car_reporting_diagnostics.R` | CAR LOO influence, R², signed vs unsigned audit (does not refit primary) — **stale** |
 | R1 | `run_h2h3_h2_multiplicity_subsampling.R` | H2 + H3 Bonferroni |
 | R2 | `permutation_bootstrap_FP_between_CAR.R` | CAR spatial permutation |
-| R3 | `run_h2h3_rectangle_subsampling_refit.R` | RE subsample (companion) |
 | R3′ | `run_h2h3_rectangle_subsampling_car_refit.R` | CAR subsample (H2 + H3) |
 | S1 | `build_knn_spatial_weights.R` | `knn_listw_k4.rds` |
 | S2 | `run_h2h3_spec_a_car_identifiability.R` | `primary_model_v2_spec_a_car.rds` |
@@ -91,7 +90,6 @@ Rscript --vanilla pipeline/run_h2h3_phase_v2_reporting.R
 Rscript --vanilla pipeline/run_h2h3_car_reporting_diagnostics.R
 Rscript --vanilla pipeline/run_h2h3_h2_multiplicity_subsampling.R
 Rscript --vanilla pipeline/permutation_bootstrap_FP_between_CAR.R
-Rscript --vanilla pipeline/run_h2h3_rectangle_subsampling_refit.R
 Rscript --vanilla pipeline/run_h2h3_rectangle_subsampling_car_refit.R
 Rscript --vanilla pipeline/build_knn_spatial_weights.R
 Rscript --vanilla pipeline/run_h2h3_spec_a_car_identifiability.R
@@ -104,10 +102,12 @@ Use `Rscript --vanilla` for glmmTMB / spaMM scripts.
 were not re-run on branch `fix/haul-effort-datatype`; their outputs still describe the pre-fix haul set.
 See `../outputs/live_pipeline_run_log.md`.
 
+`run_h2h3_rectangle_subsampling_refit.R` (rectangle subsampling of the glmmTMB random-intercept model) is no longer in the run order; the file is kept. Rectangle subsampling is reported from the CAR model only (`run_h2h3_rectangle_subsampling_car_refit.R`).
+
 **Primary formula (`phase_v2`):**
 `abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)`
 (CAR; H2 and H3), with `abs_residual = |ln B_obs − ln B_pred|` (audit fix F-A5, `fix/audit-code-bugs`; signed
-`residual` before). Companion RE uses `(1 | stat_rec)`. Phases: 1985–1991 / 1992–2001 /
+`residual` before). One shared CAR model for H2 and H3; the glmmTMB `(1 | stat_rec)` fits in `run_h2h3_within_between.R` / `run_h2h3_phase_v2_refit.R` are intermediate steps only, not reported. Phases: 1985–1991 / 1992–2001 /
 2002–2007 / 2008–2015.
 
 ---
