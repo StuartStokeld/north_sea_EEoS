@@ -102,8 +102,9 @@ were not re-run on branch `fix/haul-effort-datatype`; their outputs still descri
 See `../outputs/live_pipeline_run_log.md`.
 
 **Primary formula (`phase_v2`):**
-`residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)`
-(CAR; H2 and H3). Companion RE uses `(1 | stat_rec)`. Phases: 1985–1991 / 1992–2001 /
+`abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)`
+(CAR; H2 and H3), with `abs_residual = |ln B_obs − ln B_pred|` (audit fix F-A5, `fix/audit-code-bugs`; signed
+`residual` before). Companion RE uses `(1 | stat_rec)`. Phases: 1985–1991 / 1992–2001 /
 2002–2007 / 2008–2015.
 
 ---
@@ -129,7 +130,11 @@ See `../outputs/live_pipeline_run_log.md`.
 | Haul selection | HL aligned to HH: `HaulVal == "V"`, DataType C/R/P/S, `HaulDur == 30` (primary). Sensitivity 26–34 min via `EEOS_HAUL_DUR_MIN` / `EEOS_HAUL_DUR_MAX` |
 | Raw counts | `HLNoAtLngt × SubFactor × f`; `f = HaulDur/60` for DataType C (per-hour counts), 1 for R/P/S. No duration rescaling; `B_obs` unchanged |
 | Hybrid / mean-length build | Disabled (cannot be effort-aligned); the state build stops if HL is incomplete |
-| Primary residual | `log(B_obs) − log(B_pred)` |
+| H1 residual | `log(B_obs) − log(B_pred)` (signed; H1 metrics) |
+| H2/H3 response | `abs_residual` = \|ln B_obs − ln B_pred\| (F-A5) |
+| EEoS solve check | max \|relative METE constraint deviation\| ≤ 0.05, else the haul goes to `eeos_failed_hauls.rds` (F-A16) |
+| Length midpoints | ICES LngtCode: "." (1 mm, mm) +0.5 mm; "0" (0.5 cm, mm) +2.5 mm; "1" (cm) +0.5 cm; "5" (5 cm, cm) +2.5 cm (F-A1/A2) |
+| CAR adjacency | Built by `run_h2h3_within_between.R` → `outputs/h2h3_car_adjacency.rds` (queen, binary; F-B13) |
 | Primary R² (H1) | `log_r2()` = 1 − SS_res/SS_tot (can be negative) |
 | Productivity baseline | `E × m_min` (unfitted) |
 | H2 term | `FP_between` — rectangle long-run mean log(hours+1) |
