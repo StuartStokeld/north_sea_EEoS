@@ -132,8 +132,8 @@ pct_gap_change_from_slope <- function(slope, dx, r0) {
 }
 
 # OLS IQR contrast on haul-level EEoS residuals (no mixed-model refit).
-# H2: residual ~ FP_between; dx = IQR(FP_between) across unique rectangles.
-# H3: residual ~ FP_within;  dx = IQR(FP_within) among hauls in the subset.
+# H2: abs_residual ~ FP_between; dx = IQR(FP_between) across unique rectangles.
+# H3: abs_residual ~ FP_within;  dx = IQR(FP_within) among hauls in the subset.
 ols_iqr_contrast <- function(dat_sub, fp_col) {
   empty <- list(
     ok = FALSE, slope = NA_real_, dx = NA_real_, r0 = NA_real_,
@@ -154,8 +154,8 @@ ols_iqr_contrast <- function(dat_sub, fp_col) {
   }
   if (!is.finite(dx) || dx <= 0) return(empty)
 
-  r0 <- exp(stats::median(dat_sub$residual, na.rm = TRUE))
-  fml <- stats::as.formula(paste("residual ~", fp_col))
+  r0 <- exp(stats::median(dat_sub$abs_residual, na.rm = TRUE))
+  fml <- stats::as.formula(paste("abs_residual ~", fp_col))
   fit <- tryCatch(
     stats::lm(fml, data = dat_sub),
     error = function(e) e
@@ -376,7 +376,7 @@ for (p in c(path_models_v2, path_slopes, path_prop_h2, path_prop_h3)) {
 obj <- readRDS(path_models_v2)
 dat <- obj$data
 stopifnot(all(
-  c("residual", "FP_between", "FP_within", "phase_v2", "stat_rec") %in% names(dat)
+  c("abs_residual", "FP_between", "FP_within", "phase_v2", "stat_rec") %in% names(dat)
 ))
 dat$stat_rec <- as.character(dat$stat_rec)
 dat$phase_v2 <- factor(as.character(dat$phase_v2), levels = PHASE_V2)
@@ -424,7 +424,7 @@ logmsg(
   "not pooled with H2)."
 )
 logmsg(
-  "Part B statistic: OLS `residual ~ FP_*` × phase IQR → pct gap change ",
+  "Part B statistic: OLS `abs_residual ~ FP_*` × phase IQR → pct gap change ",
   "(same transform as proportional-effects tables)."
 )
 

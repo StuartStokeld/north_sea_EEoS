@@ -66,7 +66,7 @@ fig_dir <- file.path(project_root, "outputs", "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
 path_v2 <- file.path(project_root, "outputs", "primary_model_v2.rds")
-path_round2 <- file.path(project_root, "outputs", "h2h3_feasibility_round2_model_objects.rds")
+path_adjacency <- file.path(project_root, "outputs", "h2h3_car_adjacency.rds")
 stopifnot(file.exists(path_v2))
 
 path_out_slopes <- file.path(project_root, "outputs", "phase_v2_fp_slopes_by_phase.csv")
@@ -123,7 +123,7 @@ v2 <- readRDS(path_v2)
 fit_wb <- v2$primary_model_v2
 dat <- v2$data
 stopifnot(!is.null(fit_wb), !is.null(dat))
-stopifnot(all(c("phase_v2", "FP_between", "FP_within", "residual", "stat_rec") %in% names(dat)))
+stopifnot(all(c("phase_v2", "FP_between", "FP_within", "abs_residual", "stat_rec") %in% names(dat)))
 if (!identical(levels(dat$phase_v2), PHASE_V2)) {
   dat$phase_v2 <- factor(as.character(dat$phase_v2), levels = PHASE_V2)
 }
@@ -166,23 +166,23 @@ logmsg("## CAR sensitivity (phase_v2)")
 
 if (!has_spamm) {
   logmsg("spaMM not available — CAR SKIPPED. H2 proportional table requires CAR between slopes.")
-} else if (!file.exists(path_round2)) {
-  logmsg("Round 2 RDS missing — CAR SKIPPED.")
+} else if (!file.exists(path_adjacency)) {
+  logmsg("Adjacency RDS (h2h3_car_adjacency.rds) missing — CAR SKIPPED.")
 } else {
-  round2 <- readRDS(path_round2)
-  if (is.null(round2$adjMatrix)) {
-    logmsg("Round 2 adjMatrix missing — CAR SKIPPED.")
+  adj_obj <- readRDS(path_adjacency)
+  if (is.null(adj_obj$adjMatrix)) {
+    logmsg("adjMatrix missing — CAR SKIPPED.")
   } else {
-    adjMatrix <- round2$adjMatrix
+    adjMatrix <- adj_obj$adjMatrix
     dat_car <- dat
     dat_car$stat_rec <- factor(as.character(dat_car$stat_rec), levels = rownames(adjMatrix))
-    formula_car <- residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
+    formula_car <- abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
     if (!is.null(v2$fit_wb_car_v2)) {
       fit_car <- v2$fit_wb_car_v2
       car_fitted <- TRUE
       logmsg("Reusing existing fit_wb_car_v2 (no CAR refit).")
     } else {
-      logmsg("Fitting CAR: residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)")
+      logmsg("Fitting CAR: abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)")
       time_car <- system.time({
         fit_car <- spaMM::fitme(
           formula_car, data = dat_car, adjMatrix = adjMatrix, method = "REML"
@@ -209,13 +209,13 @@ if (!has_spamm) {
     # Pooled FP_between contrast (for H2 figure overlay)
     logmsg("")
     logmsg("### Pooled FP_between CAR contrast (H2 figure overlay)")
-    formula_pooled <- residual ~ FP_between + FP_within * phase_v2 + adjacency(1 | stat_rec)
+    formula_pooled <- abs_residual ~ FP_between + FP_within * phase_v2 + adjacency(1 | stat_rec)
     if (!is.null(v2$fit_pooled_between_car_v2)) {
       fit_pooled <- v2$fit_pooled_between_car_v2
       pooled_fitted <- TRUE
       logmsg("Reusing existing pooled CAR fit (no pooled refit).")
     } else {
-      logmsg("Fitting: residual ~ FP_between + FP_within * phase_v2 + adjacency(1 | stat_rec)")
+      logmsg("Fitting: abs_residual ~ FP_between + FP_within * phase_v2 + adjacency(1 | stat_rec)")
       time_pool <- system.time({
         fit_pooled <- spaMM::fitme(
           formula_pooled, data = dat_car, adjMatrix = adjMatrix, method = "REML"
@@ -236,7 +236,7 @@ if (!has_spamm) {
         ci_hi = estimate + 1.96 * std_error,
         term_plain = "Pooled FP_between (no phase_v2 interaction)",
         hypothesis = "H2 contrast — time-stable between-rectangle FP slope (phase_v2)",
-        model_note = "residual ~ FP_between + FP_within * phase_v2 + adjacency(1|stat_rec)"
+        model_note = "abs_residual ~ FP_between + FP_within * phase_v2 + adjacency(1|stat_rec)"
       ) %>%
       select(
         model_id, term, term_plain, hypothesis,
@@ -317,7 +317,7 @@ phase_base <- dat %>%
   group_by(phase_v2) %>%
   summarise(
     n_hauls = dplyr::n(),
-    median_residual = median(residual, na.rm = TRUE),
+    median_residual = median(abs_residual, na.rm = TRUE),
     baseline_ratio = exp(median_residual),
     iqr_FP_within = IQR(FP_within, na.rm = TRUE),
     .groups = "drop"
@@ -708,14 +708,14 @@ saveRDS(
     fit_pooled_between_car_v2 = fit_pooled,
     data = dat,
     adjMatrix = if (car_fitted) adjMatrix else NULL,
-    formula_v2 = residual ~ FP_between * phase_v2 + FP_within * phase_v2 + (1 | stat_rec),
+    formula_v2 = abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + (1 | stat_rec),
     formula_car_v2 = if (car_fitted) {
-      residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
+      abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
     } else {
       NULL
     },
     formula_pooled_v2 = if (pooled_fitted) {
-      residual ~ FP_between + FP_within * phase_v2 + adjacency(1 | stat_rec)
+      abs_residual ~ FP_between + FP_within * phase_v2 + adjacency(1 | stat_rec)
     } else {
       NULL
     },

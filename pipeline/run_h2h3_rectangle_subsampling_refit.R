@@ -370,7 +370,7 @@ if (!inherits(obj$primary_model_v2, "glmmTMB")) {
 }
 dat <- obj$data
 stopifnot(all(
-  c("residual", "FP_between", "FP_within", "phase_v2", "stat_rec") %in% names(dat)
+  c("abs_residual", "FP_between", "FP_within", "phase_v2", "stat_rec") %in% names(dat)
 ))
 dat$stat_rec <- factor(as.character(dat$stat_rec))
 dat$phase_v2 <- factor(as.character(dat$phase_v2), levels = PHASE_V2)
@@ -379,7 +379,7 @@ if (anyNA(dat$phase_v2)) stop("NA in phase_v2 after relevel.")
 form <- if (!is.null(obj$formula_v2)) {
   obj$formula_v2
 } else {
-  residual ~ FP_between * phase_v2 + FP_within * phase_v2 + (1 | stat_rec)
+  abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + (1 | stat_rec)
 }
 
 fit_full <- obj$primary_model_v2
@@ -399,7 +399,7 @@ iqr_between <- as.numeric(IQR(rect_between$FP_between, na.rm = TRUE))
 phase_baseline <- dat %>%
   group_by(phase_v2) %>%
   summarise(
-    r0 = exp(stats::median(residual, na.rm = TRUE)),
+    r0 = exp(stats::median(abs_residual, na.rm = TRUE)),
     iqr_within = as.numeric(IQR(FP_within, na.rm = TRUE)),
     n_rect = dplyr::n_distinct(stat_rec),
     .groups = "drop"
@@ -740,7 +740,7 @@ md_table <- function(sum_df) {
 sub_md <- c(
   "# H2/H3 GLMM rectangle sub-sampling sensitivity",
   "",
-  "Refit of `primary_model_v2` (`residual ~ FP_between * phase_v2 + FP_within * phase_v2 + (1 | stat_rec)`) on global rectangle subsamples. Contrast = phase slope × fixed full-sample IQR → % gap change. Same model form as the full-sample reference — no OLS proxy.",
+  "Refit of `primary_model_v2` (`abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + (1 | stat_rec)`) on global rectangle subsamples. Contrast = phase slope × fixed full-sample IQR → % gap change. Same model form as the full-sample reference — no OLS proxy.",
   "",
   "## Batch header",
   "",

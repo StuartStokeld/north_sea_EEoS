@@ -6,7 +6,7 @@
 # IQR contrasts.
 #
 # Model (matches run_h2h3_phase_v2_reporting.R):
-#   residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
+#   abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
 #   spaMM::fitme(..., method = "REML")
 #
 # Paired with RE companion: same SEED blocks and rectangle order as
@@ -16,7 +16,7 @@
 # IQR(FP_within) + fixed phase baselines (same as phase_v2 reporting).
 #
 # Prerequisite: outputs/primary_model_v2.rds,
-#   outputs/h2h3_feasibility_round2_model_objects.rds$adjMatrix,
+#   outputs/h2h3_car_adjacency.rds$adjMatrix (built by run_h2h3_within_between.R),
 #   outputs/phase_v2_proportional_effects_H{2,3}.csv (wb_car_v2)
 #
 # Run: Rscript --vanilla pipeline/run_h2h3_rectangle_subsampling_car_refit.R
@@ -62,8 +62,8 @@ suppressPackageStartupMessages(library(spaMM))
 # Paths / settings
 # ---------------------------------------------------------------------------
 path_models_v2 <- file.path(project_root, "outputs", "primary_model_v2.rds")
-path_round2 <- file.path(
-  project_root, "outputs", "h2h3_feasibility_round2_model_objects.rds"
+path_adjacency <- file.path(
+  project_root, "outputs", "h2h3_car_adjacency.rds"
 )
 path_prop_h2 <- file.path(
   project_root, "outputs", "phase_v2_proportional_effects_H2.csv"
@@ -390,22 +390,22 @@ logmsg(
 # ---------------------------------------------------------------------------
 logmsg("")
 logmsg("## Inputs")
-for (p in c(path_models_v2, path_round2, path_prop_h2, path_slopes)) {
+for (p in c(path_models_v2, path_adjacency, path_prop_h2, path_slopes)) {
   if (!file.exists(p)) stop("Missing required input: ", p)
 }
 
 obj <- readRDS(path_models_v2)
 dat <- obj$data
 stopifnot(all(
-  c("residual", "FP_between", "FP_within", "phase_v2", "stat_rec") %in% names(dat)
+  c("abs_residual", "FP_between", "FP_within", "phase_v2", "stat_rec") %in% names(dat)
 ))
 dat$stat_rec <- factor(as.character(dat$stat_rec))
 dat$phase_v2 <- factor(as.character(dat$phase_v2), levels = PHASE_V2)
 if (anyNA(dat$phase_v2)) stop("NA in phase_v2 after relevel.")
 
-round2 <- readRDS(path_round2)
-if (is.null(round2$adjMatrix)) stop("Round 2 RDS missing adjMatrix.")
-adjMatrix <- round2$adjMatrix
+adj_obj <- readRDS(path_adjacency)
+if (is.null(adj_obj$adjMatrix)) stop("Adjacency RDS missing adjMatrix.")
+adjMatrix <- adj_obj$adjMatrix
 
 all_rects <- levels(dat$stat_rec)
 if (!identical(all_rects, rownames(adjMatrix))) {
@@ -417,7 +417,7 @@ if (!identical(all_rects, rownames(adjMatrix))) {
 # Align factor levels to adjMatrix for full-sample reference fits if needed
 dat$stat_rec <- factor(as.character(dat$stat_rec), levels = rownames(adjMatrix))
 
-form <- residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
+form <- abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
 
 # Fixed full-sample IQR + baselines (canonical convention)
 rect_between <- dat %>% distinct(stat_rec, FP_between)
@@ -425,7 +425,7 @@ iqr_between <- as.numeric(IQR(rect_between$FP_between, na.rm = TRUE))
 phase_baseline <- dat %>%
   group_by(phase_v2) %>%
   summarise(
-    r0 = exp(stats::median(residual, na.rm = TRUE)),
+    r0 = exp(stats::median(abs_residual, na.rm = TRUE)),
     iqr_within = as.numeric(IQR(FP_within, na.rm = TRUE)),
     n_rect = dplyr::n_distinct(stat_rec),
     .groups = "drop"
@@ -509,7 +509,7 @@ if (max(abs(recheck - ref_h2$full_sample_contrast)) > 1e-6) {
 }
 
 logmsg("Loaded: ", path_models_v2)
-logmsg("adjMatrix: ", path_round2, sprintf(" (%d x %d)", nrow(adjMatrix), ncol(adjMatrix)))
+logmsg("adjMatrix: ", path_adjacency, sprintf(" (%d x %d)", nrow(adjMatrix), ncol(adjMatrix)))
 logmsg(sprintf(
   "Full sample: %d hauls, %d rectangles; IQR(FP_between)=%.4f (fixed)",
   nrow(dat), length(all_rects), iqr_between
@@ -849,7 +849,7 @@ sub_md <- c(
   "# H2/H3 CAR rectangle sub-sampling sensitivity",
   "",
   "Refit of the canonical shared CAR model",
-  "`residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)`",
+  "`abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)`",
   "on global rectangle subsamples (adjacency matrix subset to retained rectangles).",
   "Full-sample reference = `wb_car_v2` IQR gap-change from",
   "`phase_v2_proportional_effects_H{2,3}.csv`.",

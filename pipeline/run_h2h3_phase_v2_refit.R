@@ -10,7 +10,7 @@
 #   2002–2007  2002 CFP reform (in force Jan 2003)
 #   2008–2015  2008 long-term management plan / MSFD
 #
-# PRIMARY (revised): residual ~ FP_between * phase_v2 + FP_within * phase_v2
+# PRIMARY (revised): abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2
 #                    + (1 | stat_rec)   [REML]
 #
 # Run: Rscript --vanilla pipeline/run_h2h3_phase_v2_refit.R
@@ -56,7 +56,6 @@ if (!requireNamespace("foreign", quietly = TRUE)) {
 paths <- h2_output_paths(project_root)
 path_models <- file.path(project_root, "outputs", "h2h3_wb_model_objects.rds")
 path_panel <- paths$panel
-path_archived_blup <- file.path(project_root, "outputs", "spatial_diagnostics_comparison.csv")
 
 path_out_model <- file.path(project_root, "outputs", "primary_model_v2.rds")
 path_out_compare <- file.path(project_root, "outputs", "phase_v2_vs_original_comparison.csv")
@@ -107,7 +106,7 @@ dat <- models$data
 if (is.null(dat)) stop("h2h3_wb_model_objects.rds missing data.")
 
 stopifnot(
-  all(c("year", "phase", "residual", "FP_between", "FP_within", "stat_rec") %in% names(dat))
+  all(c("year", "phase", "abs_residual", "FP_between", "FP_within", "stat_rec") %in% names(dat))
 )
 
 logmsg(sprintf(
@@ -202,8 +201,8 @@ for (i in seq_len(nrow(phase_sizes))) {
 logmsg("")
 logmsg("## Step 1 — Refit primary model with phase_v2")
 
-formula_v2 <- residual ~ FP_between * phase_v2 + FP_within * phase_v2 + (1 | stat_rec)
-logmsg("Target formula: residual ~ FP_between * phase_v2 + FP_within * phase_v2 + (1 | stat_rec) [REML]")
+formula_v2 <- abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + (1 | stat_rec)
+logmsg("Target formula: abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + (1 | stat_rec) [REML]")
 logmsg(
   "Note: stats::update(. ~ . - phase + phase_v2) leaves interaction terms on the old ",
   "`phase` factor; refitting explicitly with the full formula."
@@ -348,23 +347,8 @@ blups_v2 <- extract_primary_blups_from_fit(primary_model_v2, panel$stat_rec)
 test_orig <- run_spatial_tests(blups_orig$blup, listw, "original_phase_BLUPs")
 test_v2 <- run_spatial_tests(blups_v2$blup, listw, "phase_v2_BLUPs")
 
-# Cross-check original against archived comparison CSV if present
-if (file.exists(path_archived_blup)) {
-  arch <- utils::read.csv(path_archived_blup, stringsAsFactors = FALSE)
-  arch_blup <- arch[arch$stage == "Primary model BLUPs", , drop = FALSE]
-  if (nrow(arch_blup) == 1L) {
-    logmsg(sprintf(
-      "Archived original BLUP: Moran I=%.6f, Geary C=%.6f (source: spatial_diagnostics_comparison.csv).",
-      arch_blup$morans_i, arch_blup$geary_c
-    ))
-    logmsg(sprintf(
-      "Recomputed original BLUP on same listw: Moran I=%.6f, Geary C=%.6f (|ΔI|=%.3g, |ΔC|=%.3g).",
-      test_orig$row$morans_i, test_orig$row$geary_c,
-      abs(test_orig$row$morans_i - arch_blup$morans_i),
-      abs(test_orig$row$geary_c - arch_blup$geary_c)
-    ))
-  }
-}
+# (The cross-check against the archived pre-fix outputs/spatial_diagnostics_comparison.csv, written
+# only by an exploratory script, was removed in the audit fixes: F-B13.)
 
 blup_diag <- data.frame(
   model = c("original_phase", "phase_v2"),
@@ -379,7 +363,7 @@ blup_diag <- data.frame(
   variance_moran = c(test_orig$row$variance_moran, test_v2$row$variance_moran),
   z_moran = c(test_orig$row$z_moran, test_v2$row$z_moran),
   note = c(
-    "data-driven phase 1989/2001/2008; matches archived Moran≈0.552 Geary≈0.441",
+    "data-driven phase 1989/2001/2008",
     "policy-anchored phase_v2 1992/2002/2008"
   ),
   stringsAsFactors = FALSE
