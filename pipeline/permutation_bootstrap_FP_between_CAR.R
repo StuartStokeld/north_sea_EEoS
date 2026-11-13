@@ -70,9 +70,6 @@ path_adjacency <- file.path(eeos_output_dir(project_root), "h2h3_car_adjacency.r
 )
 path_reporting <- file.path(eeos_output_dir(project_root), "phase_v2_reporting_model_objects.rds"
 )
-# The RE-vs-CAR null-width comparison read an archived RE bootstrap from exploratory/outputs/
-# (pre-fix data, signed residual). It was removed in the audit fixes (F-B13); no RE bootstrap is
-# part of the live pipeline.
 
 fig_dir <- file.path(eeos_output_dir(project_root), "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
@@ -89,8 +86,6 @@ path_out_run_log <- file.path(eeos_output_dir(project_root), "permutation_bootst
 path_out_session <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_sessionInfo.txt"
 )
 path_out_rds <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_objects.rds"
-)
-path_out_compare <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_RE_vs_CAR_null_width.csv"
 )
 
 N_BOOT <- as.integer(Sys.getenv("N_BOOT", unset = "1000"))
@@ -592,15 +587,6 @@ phase_table <- summary_df %>%
   )
 
 # ---------------------------------------------------------------------------
-# RE vs CAR null-width comparison
-# ---------------------------------------------------------------------------
-logmsg("")
-logmsg("## RE vs CAR null-width comparison")
-
-compare_df <- NULL
-logmsg("RE vs CAR null-width comparison not run (no live RE bootstrap; F-B13).")
-
-# ---------------------------------------------------------------------------
 # Deliverables
 # ---------------------------------------------------------------------------
 logmsg("")
@@ -799,33 +785,6 @@ for (i in seq_len(nrow(summary_df))) {
   )
 }
 
-if (!is.null(compare_df)) {
-  summary_lines <- c(
-    summary_lines,
-    "",
-    "## RE vs CAR null-width comparison (phase slopes)",
-    "",
-    "Archived RE bootstrap (`exploratory/outputs/permutation_bootstrap_FP_between_RE_*`)",
-    "alongside this CAR run — same four phases, same reference phase (1985–1991).",
-    "",
-    "| Phase | RE obs | CAR obs | RE null SD | CAR null SD | RE null IQR | CAR null IQR | SD ratio (CAR/RE) | RE confounded? | CAR confounded? |",
-    "|-------|--------|---------|------------|-------------|-------------|--------------|-------------------|----------------|-----------------|"
-  )
-  for (i in seq_len(nrow(compare_df))) {
-    r <- compare_df[i, ]
-    summary_lines <- c(
-      summary_lines,
-      sprintf(
-        "| %s | %+.3f | %+.3f | %.6f | %.6f | %.6f | %.6f | %.3f | %s | %s |",
-        r$phase, r$re_obs, r$car_obs, r$re_null_sd, r$car_null_sd,
-        r$re_null_iqr, r$car_null_iqr, r$sd_ratio_car_over_re,
-        ifelse(isTRUE(r$re_spatially_confounded), "Yes", "No"),
-        ifelse(isTRUE(r$car_spatially_confounded), "Yes", "No")
-      )
-    )
-  }
-}
-
 summary_lines <- c(
   summary_lines,
   "",
@@ -909,7 +868,6 @@ saveRDS(
     null_mat = null_mat,
     summary = summary_df,
     phase_table = phase_table,
-    compare_re_car = compare_df,
     results_all = results_df
   ),
   path_out_rds
