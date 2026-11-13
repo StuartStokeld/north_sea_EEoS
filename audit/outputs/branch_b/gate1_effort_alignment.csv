@@ -1,0 +1,10 @@
+effort_reason,DataType,April HL + Nov HH (Branch A),Nov HL + Nov HH (Branch B)
+ambiguous_hh_key,(none),9,9
+duration,C,1735,1735
+duration,P,10,10
+duration,R,196,196
+invalid,C,27,27
+invalid,R,6,6
+kept,C,8771,8771
+kept,P,92,92
+kept,R,1543,1543

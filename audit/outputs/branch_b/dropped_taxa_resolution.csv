@@ -1,0 +1,54 @@
+aphia_id,worms_name,individuals,hauls,fallback_level,a_final,b_final,status
+126716,Argentina sphyraena,77518.16170000006,1843,TL_direct,0.004,3.124,resolved
+127387,Syngnathus acus,75950.72499999998,256,TL_direct,2.1e-4,3.54,resolved
+126793,Callionymus maculatus,25146.30359999999,1652,TL_direct,0.0282,2.3129,resolved
+125537,Gobiidae,21685.623000000003,460,family_mean,0.00855459016393442,3.135711475409836,resolved
+125516,Ammodytidae,15545,258,family_mean,0.0039825,3.03505625,resolved
+126715,Argentina silus,7992.207700000003,343,TL_direct,0.0044,3.1665,resolved
+126928,Pomatoschistus minutus,6025.385,291,TL_direct,0.00622,3.173,resolved
+126415,Alosa fallax,3546.2520000000004,344,TL_direct,0.00211,3.239,resolved
+127389,Syngnathus rostellatus,3417.5,264,TL_direct,1.5e-4,3.40846,resolved
+127219,Liparis liparis,2462.8749999999995,372,TL_direct,0.0237,3,resolved
+125885,Argentina,2139,56,genus_mean,0.00371142857142857,3.2024357142857145,resolved
+105821,Mustelus asterias,1510.7000000000005,296,TL_direct,0.002,3.159,resolved
+126448,Ciliata mustela,1408.5,293,TL_direct,0.0052,3.169,resolved
+127147,Phrynorhombus norvegicus,941.5,136,TL_direct,0.0103,3.054,resolved
+125598,Triglidae,923.5,16,family_mean,0.01010403846153846,3.026292307692308,resolved
+126795,Callionymus reticulatus,868,181,TL_direct,0.0159,2.5712,resolved
+125606,Syngnathidae,620.7280000000001,104,family_mean,3.282758620689655e-4,3.0642641379310347,resolved
+127220,Liparis montagui,580,40,TL_direct,0.0131,3.1228,resolved
+105822,Mustelus mustelus,274,83,TL_direct,0.003,3.0269,resolved
+105732,Mustelus,219,20,genus_mean,0.00254484848484848,3.1098181818181816,resolved
+125522,Callionymidae,206.285,37,family_mean,0.0231115625,2.642653125,resolved
+126449,Ciliata septentrionalis,129.5,52,SL_needs_conversion,0.0089,3.131,resolved
+126413,Alosa alosa,113.5,24,TL_direct,0.00612,3.454,resolved
+151324,Sebastes norvegicus,92,5,TL_direct,0.0071,3.18,resolved
+126160,Liparis,88,4,genus_mean,0.0184,3.0614,resolved
+126930,Pomatoschistus pictus,77,9,TL_direct,0.00735,3.02,resolved
+126892,Gobius niger,65,27,TL_direct,0.0065,3.21,resolved
+125581,Soleidae,61,13,family_mean,0.00900298507462686,3.0810895522388058,resolved
+126927,Pomatoschistus microps,59,10,TL_direct,0.0075,3.18,resolved
+105869,Dipturus batis,54,39,TL_direct,0.0074,2.9532,resolved
+126227,Syngnathus,53,11,genus_mean,3.047619047619048e-4,3.2241885714285714,resolved
+416357,Alosa agone,52,22,TL_direct,0.0122,2.93,resolved
+127385,Nerophis ophidion,27,17,TL_direct,2e-4,2.749,resolved
+127393,Syngnathus typhle,24,20,TL_direct,2e-4,3.196,resolved
+711846,Dipturus intermedius,18,13,genus_mean,0.0074,2.9532,resolved
+105711,Rajidae,15.5,5,family_mean,0.00486463414634146,3.2415646341463416,resolved
+125576,Bothidae,14,5,family_mean,0.00711290322580645,3.0833451612903224,resolved
+711847,Dipturus flossada,10,4,genus_mean,0.0074,2.9532,resolved
+125617,Zeidae,4,3,family_mean,0.02559466666666666,2.8945666666666665,resolved
+140658,Ostrea edulis,4,1,NA,NA,NA,now excluded as non-fish (F-B12)
+125613,Caproidae,3,1,family_mean,0.03284428571428571,2.780685714285714,resolved
+127071,Chirolophis ascanii,3,3,genus_mean_fishbase,0.00456666666666666,3.141,resolved
+125564,Sparidae,2,1,family_mean,0.01732736263736263,2.9893098901098902,resolved
+125566,Stichaeidae,2,1,family_mean_fishbase,0.01731111111111111,3.025605555555555,resolved
+125475,Phycidae,1,1,family_mean,0.0044278947368421,3.2247842105263156,resolved
+125477,Gobiesocidae,1,1,family_mean,0.01533333333333333,2.9996666666666667,resolved
+125519,Blenniidae,1,1,family_mean,0.01672764705882353,2.9594529411764707,resolved
+125546,Mugilidae,1,1,family_mean,0.0132691304347826,2.917941304347826,resolved
+125575,Zoarcidae,1,1,family_mean,0.00871,2.9382625,resolved
+125715,Alosa,1,1,genus_mean,0.0123965,3.0416575,resolved
+126886,Gobius cobitis,1,1,TL_direct,0.0113,3.128,resolved
+138281,Todarodes,1,1,NA,NA,NA,now excluded as non-fish (F-B12)
+1042830,Chelon ramada,1,1,TL_direct,0.0173,2.7687,resolved
