@@ -1,5 +1,5 @@
 test_id,hypothesis,statistic_chisq,df,p_value,terms
-H2_all_between_phase_slopes_joint_zero,H2 — all FP_between phase slopes jointly zero,44.508082716868905,4,5.031425871038713e-9,FP_between; FP_between:phase1989-2000; FP_between:phase2001-2007; FP_between:phase2008-2015
-H3_all_within_phase_slopes_joint_zero,H3 — all FP_within phase slopes jointly zero,30.744182183735756,4,3.4521512539756408e-6,FP_within; phase1989-2000:FP_within; phase2001-2007:FP_within; phase2008-2015:FP_within
-H3_within_phase_interactions_joint_zero,H3 — FP_within × phase interactions jointly zero (change vs reference),30.149912385837236,3,1.2833960687024203e-6,phase1989-2000:FP_within; phase2001-2007:FP_within; phase2008-2015:FP_within
-H2_between_phase_interactions_joint_zero,H2 — FP_between × phase interactions jointly zero (change vs reference; supplementary),39.002563198570776,3,1.733496432491197e-8,FP_between:phase1989-2000; FP_between:phase2001-2007; FP_between:phase2008-2015
+H2_all_between_phase_slopes_joint_zero,H2 — all FP_between phase slopes jointly zero,47.425990541337896,4,1.2430894785201777e-9,FP_between; FP_between:phase1989-2000; FP_between:phase2001-2007; FP_between:phase2008-2015
+H3_all_within_phase_slopes_joint_zero,H3 — all FP_within phase slopes jointly zero,37.01424881047573,4,1.789168521276048e-7,FP_within; phase1989-2000:FP_within; phase2001-2007:FP_within; phase2008-2015:FP_within
+H3_within_phase_interactions_joint_zero,H3 — FP_within × phase interactions jointly zero (change vs reference),35.99847376967779,3,7.493942931273057e-8,phase1989-2000:FP_within; phase2001-2007:FP_within; phase2008-2015:FP_within
+H2_between_phase_interactions_joint_zero,H2 — FP_between × phase interactions jointly zero (change vs reference; supplementary),42.96135607943191,3,2.507937150782288e-9,FP_between:phase1989-2000; FP_between:phase2001-2007; FP_between:phase2008-2015

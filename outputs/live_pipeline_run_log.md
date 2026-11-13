@@ -106,8 +106,9 @@ the data on every run with `build_feasibility_data()` (`pipeline/R/h2h3_feasibil
 from the current `haul_eeos_predictions.rds`, `h2_rectangle_panel.rds` and
 `h2_couce_year_effort.rds`. Rebuilding from the pre-fix inputs reproduces the stored data exactly
 (10,464 hauls; residual / FP differences 0; primary RE fixed effects identical to 7e-15). The CAR
-adjacency matrix is still read from `outputs/h2h3_feasibility_round2_model_objects.rds`; the
-script stops if the analysis rectangles differ from its rows. Formula, phases, priors and
+adjacency matrix is now built by this script from the panel (queen contiguity on the ICES grid) and
+saved to `outputs/h2h3_car_adjacency.rds` for all downstream CAR scripts (audit fix F-B13; identical
+to the matrix formerly read from the exploratory `h2h3_feasibility_round2_model_objects.rds`). Formula, phases, priors and
 fishing-pressure construction are unchanged.
 
 The same script also did not add the project `.R_libs` to its library path (unlike the other H2/H3
@@ -136,7 +137,7 @@ sensitivity runs again (re-run 2026-11-10 at exactly 30 min; RE outputs unchange
 Live scripts still read:
 
 - `outputs/h2h3_wb_model_objects.rds` (phase_v2 refit base)
-- `outputs/h2h3_feasibility_round2_model_objects.rds` (CAR `adjMatrix`)
+- `outputs/h2h3_car_adjacency.rds` (CAR `adjMatrix`, written by `run_h2h3_within_between.R`)
 - `outputs/h2h3_results_model_objects.rds` / related historical inputs where referenced
 
 ---

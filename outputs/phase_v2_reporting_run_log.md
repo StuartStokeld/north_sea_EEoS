@@ -7,78 +7,78 @@ sessionInfo: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_repor
 glmmTMB 1.1.14; spaMM available = TRUE (4.6.65)
 
 ## Inputs
-Loaded /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2.rds: 8670 hauls, 158 rectangles; formula: residual ~ FP_between * phase_v2 + FP_within * phase_v2 + (1 |      stat_rec)
+Loaded /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2.rds: 8665 hauls, 158 rectangles; formula: abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 +      (1 | stat_rec)
 phase_v2 levels: 1985-1991 | 1992-2001 | 2002-2007 | 2008-2015
 
 ## Primary (RE) fixed effects and phase-specific slopes
 Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_primary_fixed_effects.csv
 
 ## CAR sensitivity (phase_v2)
-Fitting CAR: residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
-CAR fit time: 0.30 sec.
+Fitting CAR: abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
+CAR fit time: 0.33 sec.
 Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_car_fixed_effects.csv
 
 ### Pooled FP_between CAR contrast (H2 figure overlay)
-Fitting: residual ~ FP_between + FP_within * phase_v2 + adjacency(1 | stat_rec)
+Fitting: abs_residual ~ FP_between + FP_within * phase_v2 + adjacency(1 | stat_rec)
 Pooled CAR fit time: 0.21 sec.
-Pooled FP_between = +0.003750 (SE 0.011985; 95% CI [-0.019740, +0.027240]; p = 0.7544)
+Pooled FP_between = -0.006909 (SE 0.010687; 95% CI [-0.027855, +0.014038]; p = 0.518)
 Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_pooled_between_coef.csv
 
 ## Phase-specific slopes
 Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_fp_slopes_by_phase.csv
 ### wb_car_v2
-  - [H2_spatial_between] FP_between / 1985-1991: slope=+0.0042 SE=0.0136 CI=[-0.0225, +0.0309] p=0.758
-  - [H2_spatial_between] FP_between / 1992-2001: slope=+0.0257 SE=0.0128 CI=[+0.0007, +0.0507] p=0.0438
-  - [H2_spatial_between] FP_between / 2002-2007: slope=+0.0129 SE=0.0132 CI=[-0.0131, +0.0388] p=0.331
-  - [H2_spatial_between] FP_between / 2008-2015: slope=-0.0255 SE=0.0129 CI=[-0.0507, -0.0003] p=0.0477
-  - [H3_temporal_within] FP_within / 1985-1991: slope=-0.0114 SE=0.0106 CI=[-0.0321, +0.0094] p=0.283
-  - [H3_temporal_within] FP_within / 1992-2001: slope=+0.0343 SE=0.0123 CI=[+0.0102, +0.0584] p=0.00529
-  - [H3_temporal_within] FP_within / 2002-2007: slope=-0.0316 SE=0.0124 CI=[-0.0558, -0.0073] p=0.0107
-  - [H3_temporal_within] FP_within / 2008-2015: slope=+0.0321 SE=0.0089 CI=[+0.0146, +0.0496] p=0.000312
+  - [H2_spatial_between] FP_between / 1985-1991: slope=-0.0046 SE=0.0121 CI=[-0.0284, +0.0191] p=0.701
+  - [H2_spatial_between] FP_between / 1992-2001: slope=-0.0265 SE=0.0113 CI=[-0.0487, -0.0042] p=0.0197
+  - [H2_spatial_between] FP_between / 2002-2007: slope=-0.0177 SE=0.0118 CI=[-0.0407, +0.0054] p=0.133
+  - [H2_spatial_between] FP_between / 2008-2015: slope=+0.0194 SE=0.0114 CI=[-0.0030, +0.0419] p=0.089
+  - [H3_temporal_within] FP_within / 1985-1991: slope=+0.0094 SE=0.0093 CI=[-0.0089, +0.0277] p=0.315
+  - [H3_temporal_within] FP_within / 1992-2001: slope=-0.0373 SE=0.0108 CI=[-0.0586, -0.0161] p=0.000577
+  - [H3_temporal_within] FP_within / 2002-2007: slope=+0.0273 SE=0.0109 CI=[+0.0060, +0.0487] p=0.0122
+  - [H3_temporal_within] FP_within / 2008-2015: slope=-0.0310 SE=0.0078 CI=[-0.0464, -0.0156] p=7.76e-05
 ### wb_primary_v2
-  - [H2_spatial_between] FP_between / 1985-1991: slope=+0.0245 SE=0.0126 CI=[-0.0002, +0.0493] p=0.0519
-  - [H2_spatial_between] FP_between / 1992-2001: slope=+0.0467 SE=0.0116 CI=[+0.0239, +0.0694] p=5.78e-05
-  - [H2_spatial_between] FP_between / 2002-2007: slope=+0.0339 SE=0.0122 CI=[+0.0100, +0.0577] p=0.00536
-  - [H2_spatial_between] FP_between / 2008-2015: slope=-0.0042 SE=0.0118 CI=[-0.0272, +0.0189] p=0.723
-  - [H3_temporal_within] FP_within / 1985-1991: slope=-0.0126 SE=0.0106 CI=[-0.0334, +0.0082] p=0.235
-  - [H3_temporal_within] FP_within / 1992-2001: slope=+0.0316 SE=0.0123 CI=[+0.0074, +0.0557] p=0.0104
-  - [H3_temporal_within] FP_within / 2002-2007: slope=-0.0297 SE=0.0124 CI=[-0.0540, -0.0054] p=0.0166
-  - [H3_temporal_within] FP_within / 2008-2015: slope=+0.0333 SE=0.0089 CI=[+0.0158, +0.0508] p=0.000187
+  - [H2_spatial_between] FP_between / 1985-1991: slope=-0.0167 SE=0.0112 CI=[-0.0386, +0.0052] p=0.136
+  - [H2_spatial_between] FP_between / 1992-2001: slope=-0.0390 SE=0.0103 CI=[-0.0592, -0.0189] p=0.000148
+  - [H2_spatial_between] FP_between / 2002-2007: slope=-0.0304 SE=0.0108 CI=[-0.0515, -0.0093] p=0.00477
+  - [H2_spatial_between] FP_between / 2008-2015: slope=+0.0064 SE=0.0104 CI=[-0.0140, +0.0268] p=0.538
+  - [H3_temporal_within] FP_within / 1985-1991: slope=+0.0103 SE=0.0093 CI=[-0.0080, +0.0286] p=0.269
+  - [H3_temporal_within] FP_within / 1992-2001: slope=-0.0349 SE=0.0109 CI=[-0.0562, -0.0136] p=0.00131
+  - [H3_temporal_within] FP_within / 2002-2007: slope=+0.0259 SE=0.0109 CI=[+0.0046, +0.0473] p=0.0175
+  - [H3_temporal_within] FP_within / 2008-2015: slope=-0.0319 SE=0.0079 CI=[-0.0473, -0.0165] p=4.83e-05
 
 ## Proportional effect sizes
 H2 source: `wb_car_v2` FP_between phase slopes.
 H3 source: `wb_car_v2` FP_within phase slopes.
-Max |CAR − RE| FP_within phase slope = 0.00274 (RE retained as companion).
+Max |CAR − RE| FP_within phase slope = 0.00242 (RE retained as companion).
 Baselines (phase_v2 median residual → ratio):
-  - 1985-1991: median residual=-0.6359; ratio=0.5295 (52.9%); IQR(FP_within)=0.950
-  - 1992-2001: median residual=-0.7154; ratio=0.4890 (48.9%); IQR(FP_within)=0.481
-  - 2002-2007: median residual=-0.6752; ratio=0.5091 (50.9%); IQR(FP_within)=0.777
-  - 2008-2015: median residual=-0.6441; ratio=0.5251 (52.5%); IQR(FP_within)=0.896
+  - 1985-1991: median residual=0.6401; ratio=1.8966 (189.7%); IQR(FP_within)=0.948
+  - 1992-2001: median residual=0.7253; ratio=2.0654 (206.5%); IQR(FP_within)=0.480
+  - 2002-2007: median residual=0.6791; ratio=1.9722 (197.2%); IQR(FP_within)=0.778
+  - 2008-2015: median residual=0.6493; ratio=1.9142 (191.4%); IQR(FP_within)=0.897
 H2 IQR(FP_between) across 158 rectangles = 1.8156.
 Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_proportional_effects_H2.csv
-  H2 1985-1991: slope=+0.0042; IQR gap closed by 0.86% [-4.51, 6.49]
-  H2 1992-2001: slope=+0.0257; IQR gap closed by 4.58% [0.13, 9.23]
-  H2 2002-2007: slope=+0.0129; IQR gap closed by 2.45% [-2.43, 7.57]
-  H2 2008-2015: slope=-0.0255; IQR gap widened by 5.00% [-9.72, -0.05]
+  H2 1985-1991: slope=-0.0046; IQR gap closed by 1.78% [10.62, -7.46]
+  H2 1992-2001: slope=-0.0265; IQR gap closed by 9.09% [16.40, 1.48]
+  H2 2002-2007: slope=-0.0177; IQR gap closed by 6.41% [14.46, -1.99]
+  H2 2008-2015: slope=+0.0194; IQR gap widened by 7.52% [1.12, -16.53]
 Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_proportional_effects_H3.csv
-  H3 1985-1991: slope=-0.0114; IQR gap widened by 1.21% [-3.38, 1.01]
-  H3 1992-2001: slope=+0.0343; IQR gap closed by 1.59% [0.47, 2.73]
-  H3 2002-2007: slope=-0.0316; IQR gap widened by 2.51% [-4.40, -0.59]
-  H3 2008-2015: slope=+0.0321; IQR gap closed by 3.23% [1.46, 5.02]
+  H3 1985-1991: slope=+0.0094; IQR gap widened by 1.89% [1.78, -5.62]
+  H3 1992-2001: slope=-0.0373; IQR gap closed by 3.44% [5.37, 1.49]
+  H3 2002-2007: slope=+0.0273; IQR gap widened by 4.35% [-0.94, -7.82]
+  H3 2008-2015: slope=-0.0310; IQR gap closed by 5.74% [8.53, 2.91]
 
 ## Figures
 Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/phase_v2_wb_gap_change_by_phase.png
-H2 pooled overlay (IQR scale): +0.720% [-3.711%, +5.344%]
+H2 pooled overlay (IQR scale): +2.542% [10.058%, -5.265%]
 Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/phase_v2_presentation_H2_gap_change_by_phase.png
 Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/phase_v2_presentation_H3_gap_change_by_phase.png
-  H2 fig 1985-1991: gap +0.86% [-4.51, +6.49]; not significant
-  H2 fig 1992-2001: gap +4.58% [0.13, +9.23]; significant
-  H2 fig 2002-2007: gap +2.45% [-2.43, +7.57]; not significant
-  H2 fig 2008-2015: gap -5.00% [-9.72, -0.05]; significant
-  H3 fig 1985-1991: gap -1.21% [-3.38, +1.01]; not significant
-  H3 fig 1992-2001: gap +1.59% [0.47, +2.73]; significant
-  H3 fig 2002-2007: gap -2.51% [-4.40, -0.59]; significant
-  H3 fig 2008-2015: gap +3.23% [1.46, +5.02]; significant
+  H2 fig 1985-1991: gap +1.78% [10.62, -7.46]; significant
+  H2 fig 1992-2001: gap +9.09% [16.40, +1.48]; significant
+  H2 fig 2002-2007: gap +6.41% [14.46, -1.99]; significant
+  H2 fig 2008-2015: gap -7.52% [1.12, -16.53]; significant
+  H3 fig 1985-1991: gap -1.89% [1.78, -5.62]; significant
+  H3 fig 1992-2001: gap +3.44% [5.37, +1.49]; significant
+  H3 fig 2002-2007: gap -4.35% [-0.94, -7.82]; significant
+  H3 fig 2008-2015: gap +5.74% [8.53, +2.91]; significant
 Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_reporting_model_objects.rds
 Updated /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2.rds with CAR / pooled fits.
 
