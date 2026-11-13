@@ -36,17 +36,25 @@ source(file.path(r_dir, "datras_state_helpers.R"))
 source(file.path(r_dir, "datras_csv_import.R"))
 source(file.path(r_dir, "datras_hh_helpers.R"))
 
-path_hl_raw <- file.path(project_root, "outputs", "datras_hl_raw.rds")
-path_hh_raw <- file.path(project_root, "outputs", "datras_hh_raw.rds")
-path_lw_lookup <- file.path(project_root, "outputs", "fishbase_lw_lookup_v2.csv")
-path_out_state <- file.path(project_root, "outputs", "datras_haul_state.rds")
-path_out_E <- file.path(project_root, "outputs", "datras_haul_E.rds")
-path_out_mean_length <- file.path(project_root, "outputs", "datras_haul_mean_length.rds")
-path_out_lngt_audit <- file.path(project_root, "outputs", "datras_lngt_code_audit.csv")
-path_out_diag <- file.path(project_root, "outputs", "datras_build_diagnostics.csv")
-path_out_excluded <- file.path(project_root, "outputs", "datras_excluded_hauls.csv")
-path_out_effort_summary <- file.path(project_root, "outputs", "datras_effort_alignment_summary.csv")
-path_out_raw_count_check <- file.path(project_root, "outputs", "datras_effort_raw_count_check.csv")
+path_hl_raw <- file.path(eeos_shared_dir(project_root), "datras_hl_raw.rds")
+path_hh_raw <- file.path(eeos_shared_dir(project_root), "datras_hh_raw.rds")
+# Length-weight lookup: v3 = pipeline/build_lw_lookup.R (FishBase 26.06; primary); v2 = the May 2026
+# notebook lookup (kept for the old-lookup sensitivity run: EEOS_LW_LOOKUP=v2)
+lw_lookup_version <- Sys.getenv("EEOS_LW_LOOKUP", "v3")
+if (!lw_lookup_version %in% c("v3", "v2")) stop("EEOS_LW_LOOKUP must be v3 or v2")
+path_lw_lookup <- file.path(
+  eeos_shared_dir(project_root),
+  if (lw_lookup_version == "v3") "fishbase_lw_lookup_v3.csv" else "fishbase_lw_lookup_v2.csv"
+)
+cat("Length-weight lookup:", path_lw_lookup, "\n")
+path_out_state <- file.path(eeos_output_dir(project_root), "datras_haul_state.rds")
+path_out_E <- file.path(eeos_output_dir(project_root), "datras_haul_E.rds")
+path_out_mean_length <- file.path(eeos_output_dir(project_root), "datras_haul_mean_length.rds")
+path_out_lngt_audit <- file.path(eeos_output_dir(project_root), "datras_lngt_code_audit.csv")
+path_out_diag <- file.path(eeos_output_dir(project_root), "datras_build_diagnostics.csv")
+path_out_excluded <- file.path(eeos_output_dir(project_root), "datras_excluded_hauls.csv")
+path_out_effort_summary <- file.path(eeos_output_dir(project_root), "datras_effort_alignment_summary.csv")
+path_out_raw_count_check <- file.path(eeos_output_dir(project_root), "datras_effort_raw_count_check.csv")
 
 stopifnot(file.exists(path_lw_lookup))
 
@@ -98,7 +106,7 @@ cat("\n")
 built <- build_state_from_hl(aligned$hl, lw_lookup)
 haul_state <- built$haul_state %>%
   left_join(
-    aligned$hauls %>% select(haul_key, DataType, HaulDur, effort_f),
+    aligned$hauls %>% select(haul_key, DataType, HaulDur, effort_f, StatRec, Gear, StNo),
     by = "haul_key"
   )
 haul_mean_length_out <- built$haul_mean_length

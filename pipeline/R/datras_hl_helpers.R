@@ -165,6 +165,9 @@ aggregate_haul_state_from_bins <- function(hl_bins_with_mass) {
       S = n_distinct(AphiaID),
       N = sum(NumberAtLength, na.rm = TRUE),
       E_raw = sum(NumberAtLength * mass_g ^ 0.75, na.rm = TRUE),
+      # In-house observed biomass (g): raw count x a*L^b over the same bins, species pool, midpoints,
+      # DataType conversion and LW table as E (B_obs source "inhouse", Branch B)
+      B_inhouse_g = sum(NumberAtLength * mass_g, na.rm = TRUE),
       m_min = min(mass_g, na.rm = TRUE),
       n_species_with_lw = n_distinct(AphiaID),
       .groups = "drop"
