@@ -74,7 +74,10 @@ Canonical live-script list: `outputs/live_pipeline_run_log.md`.
 ### H1
 
 ```bash
-# Rscript pipeline/import_datras_hh.R            # only if outputs/datras_hh_raw.rds is missing
+# Shared inputs (all variants; rebuild only when the DATRAS download or the FishBase release changes):
+# Rscript pipeline/import_datras_hl_from_csv.R --force   # HL from the single 9 Nov 2026 download
+# Rscript pipeline/import_datras_hh.R --force            # HH from the same download
+# Rscript pipeline/build_lw_lookup.R                     # outputs/fishbase_lw_lookup_v3.csv (FishBase 26.06; network)
 # Rscript pipeline/validate_haul_effort_alignment.R  # effort-alignment checks (writes outputs/datras_effort_validation/)
 Rscript pipeline/build_datras_state_variables.R
 Rscript pipeline/build_eeos_predictions.R
@@ -100,6 +103,15 @@ Rscript --vanilla pipeline/build_knn_spatial_weights.R
 Rscript --vanilla pipeline/run_h2h3_spec_a_car_identifiability.R
 Rscript --vanilla pipeline/permutation_bootstrap_FP_between_CAR_spec_a.R
 ```
+
+Variants (Branch B, `fix/audit-data-definitions`): set before every script of a run.
+
+| Variable | Values | Meaning |
+|---|---|---|
+| `EEOS_BOBS_SOURCE` | `inhouse` (default) / `fishglob` | B_obs = Σ raw count × a·L^b from DATRAS HL (same bins, species pool, midpoints, DataType conversion and LW table as E; stat_rec from HH) / FishGlob B_obs with NA taxon weights filled from lengths × FishGlob LW |
+| `EEOS_HAUL_SET` | `all` (default) / `fishglob_matched` | in-house only: restrict to hauls that FishGlob also has |
+| `EEOS_LW_LOOKUP` | `v3` (default) / `v2` | FishBase 26.06 lookup / May 2026 lookup (sensitivity) |
+| `EEOS_OUTPUT_DIR` | unset = `outputs/` | per-variant output folder (e.g. `outputs/variants/B1`); shared inputs are always read from `outputs/` |
 
 Primary H2/H3: `abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2` (`abs_residual` = |ln B_obs − ln B_pred|; signed `residual` before the audit fixes, branch `fix/audit-code-bugs`) with RE
 `(1|stat_rec)` for **H3** and CAR `adjacency(1|stat_rec)` for **H2**.

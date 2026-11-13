@@ -25,10 +25,12 @@ Archived scripts/outputs: [`../exploratory/`](../exploratory/).
 
 | Path | Description |
 |------|-------------|
-| `FishGlob_data/outputs/Cleaned_data/NS-IBTS_clean.RData` | FishGlob B_obs |
-| `outputs/datras_hl_raw.rds` | DATRAS HL (built from CSV if missing) |
+| `FishGlob_data/outputs/Cleaned_data/NS-IBTS_clean.RData` | FishGlob B_obs (`EEOS_BOBS_SOURCE=fishglob`) and the FishGlob-matched haul set |
+| `outputs/datras_hl_raw.rds` | DATRAS HL from the 9 Nov 2026 download (`import_datras_hl_from_csv.R --force`); keeps SpeciesSex / SpeciesCategory |
 | `outputs/datras_hh_raw.rds` | DATRAS HH haul records: HaulDur, DataType, HaulVal (`import_datras_hh.R`; from the ICES CSV, fallback `icesDatras`) |
-| `outputs/fishbase_lw_lookup_v2.csv` | Length–weight parameters |
+| `outputs/fishbase_lw_lookup_v3.csv` | Length–weight parameters, FishBase 26.06 (`build_lw_lookup.R`; primary) |
+| `outputs/fishbase_lw_lookup_v2.csv` | Length–weight parameters, May 2026 notebook (`EEOS_LW_LOOKUP=v2` sensitivity) |
+| `outputs/fishbase_lw_worms_cache.csv` | WoRMS records cached by `build_lw_lookup.R` |
 | `equation_of_state/` | Cloned EEoS repo |
 | `data/external/couce_trawling_effort/...REVIEW_v2.csv` | Couce fishing hours |
 | `gis/ICES_rectangles/ICES_Statistical_Rectangles_Eco.shp` | Rectangle geometry |
@@ -41,10 +43,11 @@ Archived scripts/outputs: [`../exploratory/`](../exploratory/).
 
 | Step | Script | Main outputs |
 |------|--------|--------------|
-| −1 | `import_datras_hh.R` (only if HH RDS missing) | `datras_hh_raw.rds` |
+| −2 | `import_datras_hl_from_csv.R --force`, `import_datras_hh.R --force` (only when the download changes) | `datras_hl_raw.rds`, `datras_hh_raw.rds` (shared by all variants) |
+| −1 | `build_lw_lookup.R` (only when the FishBase release or HL taxa change; network) | `fishbase_lw_lookup_v3.csv` (shared) |
 | −1′ | `validate_haul_effort_alignment.R` (optional check) | `datras_effort_validation/` |
 | 0 | `build_datras_state_variables.R` | `datras_haul_state.rds`, `datras_haul_E.rds`, `datras_effort_alignment_summary.csv`, `datras_effort_raw_count_check.csv` |
-| 1 | `build_eeos_predictions.R` | `haul_state_variables.rds`, `haul_eeos_predictions.rds` |
+| 1 | `build_eeos_predictions.R` | `haul_state_variables.rds`, `haul_eeos_predictions.rds`, `h1_bobs_source_summary.csv` (+ `h1_fishglob_fill_by_haul.csv` for `fishglob`) |
 | 2a | `run_h1_harte_baseline.R` | `h1_harte_baseline_metrics.csv`, `h1_fig2_leverage_hauls.csv` |
 | 2a′ | `run_h1_presentation_figures.R` | `figures/h1_presentation_*.png` — **stale** (not re-run after DataType fix) |
 | 2b | `run_h1_lne_reference.R` | `h1_model_comparison.csv`, `h1_lne_coefficients.csv` |
@@ -156,6 +159,21 @@ ICES DATRAS IBTS index calculation procedure
 (https://www.ices.dk/data/Documents/DATRAS/Indices_Calculation_Steps_IBTS.pdf; non-C × 60/HaulDuration);
 FishGlob `cleaning_codes/get_datras.R` (Maureaud et al. 2024,
 *Scientific Data* 11, 24). Details: `../CLAUDE.md` (Key scientific conventions).
+
+## Variants (B_obs source, lookup, output folder)
+
+Set the same environment variables for every script of a run. Each variant writes to its own folder, so
+variants can run in parallel; shared inputs (HL/HH RDS, LW lookups) are always read from `outputs/`.
+
+```bash
+# B2, primary (defaults): in-house B_obs, v3 lookup, outputs/
+# B1, FishGlob B_obs sensitivity:
+EEOS_BOBS_SOURCE=fishglob EEOS_OUTPUT_DIR=outputs/variants/B1 Rscript pipeline/build_datras_state_variables.R  # etc.
+# B2 on the FishGlob-matched hauls:
+EEOS_HAUL_SET=fishglob_matched EEOS_OUTPUT_DIR=outputs/variants/B2_matched Rscript ...
+# B2 with the old lookup:
+EEOS_LW_LOOKUP=v2 EEOS_OUTPUT_DIR=outputs/variants/B2_lookup_v2 Rscript ...
+```
 
 ## Tests
 
