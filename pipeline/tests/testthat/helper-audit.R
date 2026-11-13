@@ -27,8 +27,26 @@ pipeline_script <- function(name) file.path(audit_pipeline_dir(), name)
 
 repo_path <- function(...) file.path(audit_repo_root(), ...)
 
+#' Inputs shared by all pipeline variants: always read from outputs/.
+AUDIT_SHARED_OUTPUTS <- c("datras_hl_raw.rds", "datras_hh_raw.rds", "fishbase_lw_lookup_v2.csv",
+                          "fishbase_lw_lookup_v3.csv", "fishbase_lw_worms_cache.csv",
+                          "h2h3_feasibility_round2_model_objects.rds")
+
+#' Repo path; outputs/<file> is redirected to EEOS_OUTPUT_DIR (a pipeline variant's folder, as in
+#' pipeline/R/h1_common.R eeos_output_dir()) when that is set, except for the shared inputs.
+#' Run the suite on a variant with: EEOS_OUTPUT_DIR=outputs/variants/B2 Rscript pipeline/tests/run_all.R
+output_path <- function(...) {
+  parts <- c(...)
+  d <- Sys.getenv("EEOS_OUTPUT_DIR", "")
+  if (nzchar(d) && length(parts) >= 2L && parts[1] == "outputs" && !parts[2] %in% AUDIT_SHARED_OUTPUTS) {
+    base <- if (grepl("^/", d)) d else repo_path(d)
+    return(do.call(file.path, as.list(c(base, parts[-1]))))
+  }
+  do.call(repo_path, as.list(parts))
+}
+
 skip_if_no_file <- function(...) {
-  p <- repo_path(...)
+  p <- output_path(...)
   testthat::skip_if_not(file.exists(p), paste("missing input:", p))
   p
 }

@@ -47,6 +47,8 @@ test_that("accounting: H1 (in-house B_obs) = effort-kept hauls -> valid state ->
   pred <- cached_rds("outputs", "haul_eeos_predictions.rds")
   failed <- cached_rds("outputs", "eeos_failed_hauls.rds")
   expect_true(all(pred$B_obs_source == "inhouse"))
+  expect_equal(nrow(h$eeos), 10404L)
+  expect_equal(nrow(pred), 10399L)
   expect_equal(nrow(pred) + nrow(failed), nrow(h$eeos)) # failed solves (F-A16) are the only further loss
   expect_setequal(c(pred$haul_key, failed$haul_key), h$eeos$haul_key)
   m <- inner_join(h$eeos %>% select(haul_key, S, N, E, B_obs, m_min),
@@ -65,11 +67,12 @@ test_that("joins neither duplicate nor lose rows", {
   expect_false(anyDuplicated(h$joined$join_key) > 0)
 })
 
-# Branch A counts; to be re-pinned after the Branch B (in-house B_obs) run.
-test_that("accounting: H2/H3 panel = 8,665 hauls in 158 rectangles, each with >= 10 H1 hauls", {
+# Branch B primary (B2: in-house B_obs, v3 lookup). Run the suite on the B2 folder:
+#   EEOS_OUTPUT_DIR=outputs/variants/B2 Rscript pipeline/tests/run_all.R
+test_that("accounting: H2/H3 panel = 8,938 hauls in 158 rectangles, each with >= 10 H1 hauls", {
   v2 <- cached_rds("outputs", "primary_model_v2.rds")
   d <- v2$data
-  expect_equal(nrow(d), 8665L)
+  expect_equal(nrow(d), 8938L)
   expect_equal(length(unique(d$stat_rec)), 158L)
   pred <- cached_rds("outputs", "haul_eeos_predictions.rds")
   n_h1 <- table(pred$stat_rec)[unique(as.character(d$stat_rec))]
