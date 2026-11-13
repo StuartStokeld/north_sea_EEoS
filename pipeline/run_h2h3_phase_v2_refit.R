@@ -54,14 +54,14 @@ if (!requireNamespace("foreign", quietly = TRUE)) {
 # Paths
 # ---------------------------------------------------------------------------
 paths <- h2_output_paths(project_root)
-path_models <- file.path(project_root, "outputs", "h2h3_wb_model_objects.rds")
+path_models <- file.path(eeos_output_dir(project_root), "h2h3_wb_model_objects.rds")
 path_panel <- paths$panel
 
-path_out_model <- file.path(project_root, "outputs", "primary_model_v2.rds")
-path_out_compare <- file.path(project_root, "outputs", "phase_v2_vs_original_comparison.csv")
-path_out_blup <- file.path(project_root, "outputs", "phase_v2_blup_diagnostic.csv")
-path_out_run_log <- file.path(project_root, "outputs", "phase_v2_refit_run_log.md")
-path_out_session <- file.path(project_root, "outputs", "phase_v2_refit_sessionInfo.txt")
+path_out_model <- file.path(eeos_output_dir(project_root), "primary_model_v2.rds")
+path_out_compare <- file.path(eeos_output_dir(project_root), "phase_v2_vs_original_comparison.csv")
+path_out_blup <- file.path(eeos_output_dir(project_root), "phase_v2_blup_diagnostic.csv")
+path_out_run_log <- file.path(eeos_output_dir(project_root), "phase_v2_refit_run_log.md")
+path_out_session <- file.path(eeos_output_dir(project_root), "phase_v2_refit_sessionInfo.txt")
 
 stopifnot(file.exists(path_models), file.exists(path_panel))
 

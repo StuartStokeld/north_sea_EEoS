@@ -47,36 +47,29 @@ suppressPackageStartupMessages(library(spaMM))
 
 PHASE_V2_LEVELS <- c("1985-1991", "1992-2001", "2002-2007", "2008-2015")
 
-path_car_lag <- file.path(project_root, "outputs", "primary_model_v2_spec_a_car.rds")
-path_gate <- file.path(project_root, "outputs", "spec_a_car_identifiability.md")
-path_knn <- file.path(project_root, "outputs", "knn_listw_k4.rds")
-path_car_alone_summary <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_summary.md"
+path_car_lag <- file.path(eeos_output_dir(project_root), "primary_model_v2_spec_a_car.rds")
+path_gate <- file.path(eeos_output_dir(project_root), "spec_a_car_identifiability.md")
+path_knn <- file.path(eeos_output_dir(project_root), "knn_listw_k4.rds")
+path_car_alone_summary <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_summary.md"
 )
 
-fig_dir <- file.path(project_root, "outputs", "figures")
+fig_dir <- file.path(eeos_output_dir(project_root), "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
-path_out_results <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_spec_a_results.csv"
+path_out_results <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_spec_a_results.csv"
 )
-path_out_summary <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_spec_a_summary.md"
+path_out_summary <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_spec_a_summary.md"
 )
 path_out_fig <- file.path(
   fig_dir, "permutation_bootstrap_FP_between_CAR_spec_a_null.png"
 )
-path_out_run_log <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_spec_a_run_log.md"
+path_out_run_log <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_spec_a_run_log.md"
 )
-path_out_session <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_spec_a_sessionInfo.txt"
+path_out_session <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_spec_a_sessionInfo.txt"
 )
-path_out_rds <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_spec_a_objects.rds"
+path_out_rds <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_spec_a_objects.rds"
 )
-path_out_compare <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_vs_CAR_spec_a.csv"
+path_out_compare <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_vs_CAR_spec_a.csv"
 )
 
 N_BOOT <- as.integer(Sys.getenv("N_BOOT", unset = "1000"))

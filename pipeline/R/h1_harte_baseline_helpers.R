@@ -6,7 +6,7 @@ ensure_haul_E_raw <- function(haul, project_root) {
   if ("E_raw" %in% names(haul) && !all(is.na(haul$E_raw))) {
     return(haul)
   }
-  path_state <- file.path(project_root, "outputs", "haul_state_variables.rds")
+  path_state <- file.path(eeos_output_dir(project_root), "haul_state_variables.rds")
   stopifnot(file.exists(path_state))
   state <- readRDS(path_state)
   key <- if ("haul_id" %in% names(haul)) "haul_id" else "haul_key"

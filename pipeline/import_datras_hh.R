@@ -35,7 +35,7 @@ source(file.path(r_dir, "datras_constants.R"))
 source(file.path(r_dir, "datras_csv_import.R"))
 source(file.path(r_dir, "datras_hh_helpers.R"))
 
-path_hh_raw <- file.path(project_root, "outputs", "datras_hh_raw.rds")
+path_hh_raw <- file.path(eeos_shared_dir(project_root), "datras_hh_raw.rds")
 hh <- ensure_datras_hh_raw(project_root, path_hh_raw, force = force)
 
 cat("\n=== HH summary ===\n")

@@ -32,9 +32,9 @@ source(file.path(script_dir, "R", "h2h3_knn_spatial_helpers.R"))
 
 paths <- h2_output_paths(project_root)
 path_panel <- paths$panel
-path_out_listw <- file.path(project_root, "outputs", "knn_listw_k4.rds")
-path_out_audit <- file.path(project_root, "outputs", "knn_listw_k4_audit.csv")
-path_out_run_log <- file.path(project_root, "outputs", "knn_listw_k4_run_log.md")
+path_out_listw <- file.path(eeos_output_dir(project_root), "knn_listw_k4.rds")
+path_out_audit <- file.path(eeos_output_dir(project_root), "knn_listw_k4_audit.csv")
+path_out_run_log <- file.path(eeos_output_dir(project_root), "knn_listw_k4_run_log.md")
 
 K <- as.integer(Sys.getenv("KNN_K", unset = as.character(KNN_K_PRIMARY)))
 tie_tol <- as.numeric(Sys.getenv("KNN_TIE_TOL_KM", unset = as.character(KNN_TIE_TOL_KM)))

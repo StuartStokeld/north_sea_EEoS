@@ -26,7 +26,7 @@ raw_path <- h2_couce_raw_path(project_root)
 
 stopifnot(file.exists(raw_path))
 
-path_haul <- file.path(project_root, "outputs", "haul_eeos_predictions.rds")
+path_haul <- file.path(eeos_output_dir(project_root), "haul_eeos_predictions.rds")
 stopifnot(file.exists(path_haul))
 
 dir.create(dirname(paths$couce_year), recursive = TRUE, showWarnings = FALSE)

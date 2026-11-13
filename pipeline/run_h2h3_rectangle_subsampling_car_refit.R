@@ -61,37 +61,28 @@ suppressPackageStartupMessages(library(spaMM))
 # ---------------------------------------------------------------------------
 # Paths / settings
 # ---------------------------------------------------------------------------
-path_models_v2 <- file.path(project_root, "outputs", "primary_model_v2.rds")
-path_adjacency <- file.path(
-  project_root, "outputs", "h2h3_car_adjacency.rds"
+path_models_v2 <- file.path(eeos_output_dir(project_root), "primary_model_v2.rds")
+path_adjacency <- file.path(eeos_output_dir(project_root), "h2h3_car_adjacency.rds"
 )
-path_prop_h2 <- file.path(
-  project_root, "outputs", "phase_v2_proportional_effects_H2.csv"
+path_prop_h2 <- file.path(eeos_output_dir(project_root), "phase_v2_proportional_effects_H2.csv"
 )
-path_prop_h3 <- file.path(
-  project_root, "outputs", "phase_v2_proportional_effects_H3.csv"
+path_prop_h3 <- file.path(eeos_output_dir(project_root), "phase_v2_proportional_effects_H3.csv"
 )
-path_slopes <- file.path(
-  project_root, "outputs", "phase_v2_fp_slopes_by_phase.csv"
+path_slopes <- file.path(eeos_output_dir(project_root), "phase_v2_fp_slopes_by_phase.csv"
 )
 
-fig_dir <- file.path(project_root, "outputs", "figures")
+fig_dir <- file.path(eeos_output_dir(project_root), "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
-path_out_iter <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_iterations.csv"
+path_out_iter <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_iterations.csv"
 )
-path_out_sum_h2 <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_summary_H2.csv"
+path_out_sum_h2 <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_summary_H2.csv"
 )
-path_out_sum_h3 <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_summary_H3.csv"
+path_out_sum_h3 <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_summary_H3.csv"
 )
-path_out_conv <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_convergence_by_retention.csv"
+path_out_conv <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_convergence_by_retention.csv"
 )
-path_out_sum_md <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_summary.md"
+path_out_sum_md <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_summary.md"
 )
 path_out_fig_h2 <- file.path(
   fig_dir, "h2_car_subsampling_contrast_histograms.png"
@@ -99,14 +90,11 @@ path_out_fig_h2 <- file.path(
 path_out_fig_h3 <- file.path(
   fig_dir, "h3_car_subsampling_contrast_histograms.png"
 )
-path_out_run_log <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_run_log.md"
+path_out_run_log <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_run_log.md"
 )
-path_out_session <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_sessionInfo.txt"
+path_out_session <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_sessionInfo.txt"
 )
-path_out_rds <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_objects.rds"
+path_out_rds <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_objects.rds"
 )
 
 PHASE_V2 <- c("1985-1991", "1992-2001", "2002-2007", "2008-2015")

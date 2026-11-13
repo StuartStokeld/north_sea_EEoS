@@ -65,40 +65,32 @@ suppressPackageStartupMessages(library(spaMM))
 # ---------------------------------------------------------------------------
 # Paths / settings
 # ---------------------------------------------------------------------------
-path_models_v2 <- file.path(project_root, "outputs", "primary_model_v2.rds")
-path_adjacency <- file.path(
-  project_root, "outputs", "h2h3_car_adjacency.rds"
+path_models_v2 <- file.path(eeos_output_dir(project_root), "primary_model_v2.rds")
+path_adjacency <- file.path(eeos_output_dir(project_root), "h2h3_car_adjacency.rds"
 )
-path_reporting <- file.path(
-  project_root, "outputs", "phase_v2_reporting_model_objects.rds"
+path_reporting <- file.path(eeos_output_dir(project_root), "phase_v2_reporting_model_objects.rds"
 )
 # The RE-vs-CAR null-width comparison read an archived RE bootstrap from exploratory/outputs/
 # (pre-fix data, signed residual). It was removed in the audit fixes (F-B13); no RE bootstrap is
 # part of the live pipeline.
 
-fig_dir <- file.path(project_root, "outputs", "figures")
+fig_dir <- file.path(eeos_output_dir(project_root), "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
-path_out_results <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_results.csv"
+path_out_results <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_results.csv"
 )
-path_out_summary <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_summary.md"
+path_out_summary <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_summary.md"
 )
 path_out_fig <- file.path(
   fig_dir, "permutation_bootstrap_FP_between_CAR_null.png"
 )
-path_out_run_log <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_run_log.md"
+path_out_run_log <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_run_log.md"
 )
-path_out_session <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_sessionInfo.txt"
+path_out_session <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_sessionInfo.txt"
 )
-path_out_rds <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_objects.rds"
+path_out_rds <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_objects.rds"
 )
-path_out_compare <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_RE_vs_CAR_null_width.csv"
+path_out_compare <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_RE_vs_CAR_null_width.csv"
 )
 
 N_BOOT <- as.integer(Sys.getenv("N_BOOT", unset = "1000"))

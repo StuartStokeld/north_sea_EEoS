@@ -32,6 +32,25 @@ get_project_root <- function() {
 }
 
 #' Source pipeline R helpers and return project_root + script_dir.
+#' Directory this run writes its outputs to (and reads earlier pipeline steps from).
+#'
+#' EEOS_OUTPUT_DIR (absolute, or relative to the project root) lets variants run in parallel without
+#' overwriting each other, e.g. EEOS_OUTPUT_DIR=outputs/variants/B1. Unset: outputs/ (the default run).
+eeos_output_dir <- function(project_root) {
+  d <- Sys.getenv("EEOS_OUTPUT_DIR", "")
+  if (!nzchar(d)) {
+    return(file.path(project_root, "outputs"))
+  }
+  if (!grepl("^(/|[A-Za-z]:)", d)) d <- file.path(project_root, d)
+  dir.create(d, recursive = TRUE, showWarnings = FALSE)
+  normalizePath(d, winslash = "/", mustWork = TRUE)
+}
+
+#' Directory of inputs shared by all variants (DATRAS HL/HH RDS, length-weight lookups): always outputs/.
+eeos_shared_dir <- function(project_root) {
+  file.path(project_root, "outputs")
+}
+
 load_pipeline_context <- function() {
   args <- commandArgs(trailingOnly = FALSE)
   file_arg <- grep("^--file=", args, value = TRUE)

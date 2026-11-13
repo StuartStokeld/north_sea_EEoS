@@ -21,7 +21,7 @@ source(file.path(r_dir, "datras_constants.R"))
 source(file.path(r_dir, "datras_hl_helpers.R"))
 source(file.path(r_dir, "datras_csv_import.R"))
 
-path_hl_raw <- file.path(project_root, "outputs", "datras_hl_raw.rds")
+path_hl_raw <- file.path(eeos_shared_dir(project_root), "datras_hl_raw.rds")
 ensure_datras_hl_raw(project_root, path_hl_raw, force = force)
 
 hl <- readRDS(path_hl_raw)

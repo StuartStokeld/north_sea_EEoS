@@ -40,17 +40,17 @@ source(file.path(r_dir, "datras_csv_import.R"))
 source(file.path(r_dir, "datras_hh_helpers.R"))
 source(file.path(r_dir, "h1_join_helpers.R"))
 
-out_dir <- file.path(project_root, "outputs", "datras_effort_validation")
+out_dir <- file.path(eeos_output_dir(project_root), "datras_effort_validation")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
-path_hl <- file.path(project_root, "outputs", "datras_hl_raw.rds")
-path_hh <- file.path(project_root, "outputs", "datras_hh_raw.rds")
-path_lw <- file.path(project_root, "outputs", "fishbase_lw_lookup_v2.csv")
+path_hl <- file.path(eeos_shared_dir(project_root), "datras_hl_raw.rds")
+path_hh <- file.path(eeos_shared_dir(project_root), "datras_hh_raw.rds")
+path_lw <- file.path(eeos_shared_dir(project_root), "fishbase_lw_lookup_v2.csv")
 path_fishglob <- file.path(project_root, "FishGlob_data", "outputs", "Cleaned_data", "NS-IBTS_clean.RData")
 # "Previous" = pre-fix run, archived in outputs/archive_pre_effort_fix/ (gitignored);
 # falls back to the live outputs if the archive is absent.
-old_dir <- file.path(project_root, "outputs", "archive_pre_effort_fix")
-if (!dir.exists(old_dir)) old_dir <- file.path(project_root, "outputs")
+old_dir <- file.path(eeos_output_dir(project_root), "archive_pre_effort_fix")
+if (!dir.exists(old_dir)) old_dir <- file.path(eeos_output_dir(project_root))
 path_old_preds <- file.path(old_dir, "haul_eeos_predictions.rds")
 path_old_primary <- file.path(old_dir, "primary_model_v2.rds")
 stopifnot(file.exists(path_hl), file.exists(path_hh), file.exists(path_lw), file.exists(path_fishglob))
