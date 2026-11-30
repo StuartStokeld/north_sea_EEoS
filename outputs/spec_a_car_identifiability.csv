@@ -1,0 +1,2 @@
+gate,rho_primary,rho_car_lag,delta_rho,frac_upper_primary,frac_upper_car_lag,cor_lag_blup_primary,cor_lag_blup_car_lag,max_se_ratio_vs_fp_between,max_se_ratio_vs_re_lag,n_warnings,fit_sec
+CLEAR,0.13102975613696763,0.1309796668469949,-5.008928997271567e-5,0.9982919809844358,0.9981652147027337,-0.17900849554857762,-0.1540518451961575,1.5038524784231873,NA,0,0.29699999999999993
