@@ -316,6 +316,7 @@ summarise_h2 <- function(ok_df, ref_df, phases, keep_frac, n_attempted, n_conver
         subsample_p975 = NA_real_,
         pct_sign_match = NA_real_,
         pct_sign_and_sig_match = NA_real_,
+        pct_sign_match_and_p05 = NA_real_,
         n_ok = 0L,
         n_attempted = n_attempted,
         n_converged = n_converged,
@@ -337,7 +338,10 @@ summarise_h2 <- function(ok_df, ref_df, phases, keep_frac, n_attempted, n_conver
       subsample_p025 = as.numeric(stats::quantile(sub$contrast, 0.025, na.rm = TRUE)),
       subsample_p975 = as.numeric(stats::quantile(sub$contrast, 0.975, na.rm = TRUE)),
       pct_sign_match = 100 * mean(same_sign),
+      # same sign and same significance status (p < 0.05 or not) as the full sample
       pct_sign_and_sig_match = 100 * mean(same_sign & same_sig),
+      # same sign and p < 0.05 (the Methods definition)
+      pct_sign_match_and_p05 = 100 * mean(same_sign & sub$p_value < ALPHA),
       n_ok = nrow(sub),
       n_attempted = n_attempted,
       n_converged = n_converged,
@@ -703,16 +707,16 @@ logmsg("Saved: ", path_out_sum_h2)
 logmsg("")
 logmsg("### H2 summary")
 logmsg(
-  "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % sign+sig match | % converged |"
+  "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % same sign and same significance status as the full sample | % same sign and p < 0.05 | % converged |"
 )
-logmsg("|---|---|---|---|---|---|---|")
+logmsg("|---|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(sum_h2_out))) {
   r <- sum_h2_out[i, ]
   logmsg(sprintf(
-    "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% |",
+    "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% | %.1f%% |",
     as.character(r$phase), 100 * r$retention, r$full_sample_contrast,
     r$subsample_median, r$subsample_p025, r$subsample_p975,
-    r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_converged
+    r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_sign_match_and_p05, r$pct_converged
   ))
 }
 
@@ -743,16 +747,16 @@ logmsg("Saved: ", path_out_sum_h3)
 logmsg("")
 logmsg("### H3 summary")
 logmsg(
-  "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % sign+sig match | % converged |"
+  "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % same sign and same significance status as the full sample | % same sign and p < 0.05 | % converged |"
 )
-logmsg("|---|---|---|---|---|---|---|")
+logmsg("|---|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(sum_h3_out))) {
   r <- sum_h3_out[i, ]
   logmsg(sprintf(
-    "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% |",
+    "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% | %.1f%% |",
     as.character(r$phase), 100 * r$retention, r$full_sample_contrast,
     r$subsample_median, r$subsample_p025, r$subsample_p975,
-    r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_converged
+    r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_sign_match_and_p05, r$pct_converged
   ))
 }
 
@@ -808,15 +812,15 @@ logmsg("Saved: ", path_out_fig_h3)
 
 fmt_md_table <- function(sum_out) {
   c(
-    "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % sign+sig match | % converged |",
-    "|---|---|---|---|---|---|---|",
+    "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % same sign and same significance status as the full sample | % same sign and p < 0.05 | % converged |",
+    "|---|---|---|---|---|---|---|---|",
     vapply(seq_len(nrow(sum_out)), function(i) {
       r <- sum_out[i, ]
       sprintf(
-        "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% |",
+        "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% | %.1f%% |",
         as.character(r$phase), 100 * r$retention, r$full_sample_contrast,
         r$subsample_median, r$subsample_p025, r$subsample_p975,
-        r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_converged
+        r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_sign_match_and_p05, r$pct_converged
       )
     }, character(1))
   )

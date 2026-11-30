@@ -382,18 +382,36 @@ summary_rows <- lapply(coef_names, function(nm) {
 })
 summary_df <- dplyr::bind_rows(summary_rows)
 
-# CAR-alone comparison from archived summary table
-car_alone_flag <- c(
-  "1985-1991" = "Yes", "1992-2001" = "Yes",
-  "2002-2007" = "Yes", "2008-2015" = "No"
-)
+# CAR-alone comparison: observed slopes and null verdicts from this run's CAR permutation summary
+# (permutation_bootstrap_FP_between_CAR.R, "Null distribution vs observed (CAR)" table)
+read_car_alone_summary <- function(path, phases) {
+  if (!file.exists(path)) stop("CAR-alone summary not found: ", path, ". Run permutation_bootstrap_FP_between_CAR.R first.")
+  lines <- readLines(path, warn = FALSE)
+  start <- grep("^## Null distribution vs observed", lines)
+  stopifnot(length(start) == 1L)
+  tbl <- lines[seq(start + 1L, length(lines))]
+  tbl <- tbl[seq_len(which(!grepl("^\\||^\\s*$", tbl))[1] - 1L)]
+  out <- lapply(phases, function(ph) {
+    row <- grep(sprintf("^\\| Phase %s FP_between slope \\|", ph), tbl, value = TRUE)
+    if (length(row) != 1L) stop("Phase ", ph, " not found once in ", path)
+    cells <- trimws(strsplit(sub("^\\|", "", sub("\\|\\s*$", "", row)), "\\|")[[1]])
+    inside <- tolower(cells[length(cells)])
+    stopifnot(inside %in% c("yes", "no"))
+    data.frame(phase = ph, obs_car_alone = as.numeric(cells[2]),
+               confounded_car_alone = ifelse(inside == "yes", "No", "Yes"), stringsAsFactors = FALSE)
+  })
+  dplyr::bind_rows(out)
+}
+car_alone <- read_car_alone_summary(path_car_alone_summary, phases)
+logmsg(sprintf("CAR-alone slopes read from %s", basename(path_car_alone_summary)))
 compare_rows <- lapply(phases, function(ph) {
   sc <- slope_col(ph)
   r <- summary_df[summary_df$target == sc, ]
+  ca <- car_alone[car_alone$phase == ph, ]
   data.frame(
     phase = ph,
-    obs_car_alone = c(-0.062797, -0.024352, 0.084112, 0.013256)[match(ph, phases)],
-    confounded_car_alone = car_alone_flag[[ph]],
+    obs_car_alone = ca$obs_car_alone,
+    confounded_car_alone = ca$confounded_car_alone,
     obs_car_spec_a = r$obs_coef,
     null_q025 = r$null_q025,
     null_q975 = r$null_q975,
@@ -466,12 +484,12 @@ if (nrow(results_ok) > 0L) {
 
 any_outside <- any(compare_df$confounded_car_spec_a == "Yes")
 # Does lag clear the CAR-alone flagged phases?
-car_flagged <- phases[car_alone_flag[phases] == "Yes"]
+car_flagged <- compare_df$phase[compare_df$confounded_car_alone == "Yes"]
 cleared <- all(compare_df$confounded_car_spec_a[compare_df$phase %in% car_flagged] == "No")
 headline <- if (cleared) {
   paste0(
     "**Headline (CAR Spec A):** lag term clears all CAR-alone confounded phases ",
-    "(1985–1991, 1992–2001, 2002–2007)."
+    "(", paste(car_flagged, collapse = ", "), ")."
   )
 } else if (!any_outside) {
   paste0(

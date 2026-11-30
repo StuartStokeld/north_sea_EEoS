@@ -141,7 +141,7 @@ logmsg("")
 logmsg("## Primary (RE) fixed effects and phase-specific slopes")
 
 fe_pri <- tidy_fixed_effects(fit_wb, "wb_primary_v2") %>%
-  annotate_wb_fixed_effects()
+  annotate_wb_fixed_effects(ref_phase = "1985-1991")
 write_csv(fe_pri, path_out_fe)
 logmsg("Saved: ", path_out_fe)
 
@@ -193,7 +193,7 @@ if (!has_spamm) {
     }
 
     fe_car <- tidy_fixed_effects_spamm(fit_car, "wb_car_v2") %>%
-      annotate_wb_fixed_effects()
+      annotate_wb_fixed_effects(ref_phase = "1985-1991")
     write_csv(fe_car, path_out_car_fe)
     logmsg("Saved: ", path_out_car_fe)
 
@@ -308,7 +308,7 @@ if (identical(h3_slope_model, "wb_car_v2") && nrow(h3_re) == 4L) {
     left_join(h3_re %>% select(phase, re = fp_slope), by = "phase") %>%
     mutate(abs_diff = abs(car - re))
   logmsg(sprintf(
-    "Max |CAR − RE| FP_within phase slope = %.5f (RE retained as companion).",
+    "Max |CAR − RE| FP_within phase slope = %.5f (glmmTMB random-intercept fits are intermediate steps only; not reported).",
     max(cmp_h3$abs_diff, na.rm = TRUE)
   ))
 }
@@ -364,8 +364,9 @@ prop_metrics <- function(slope, slope_lo, slope_hi, dx, r0) {
     pp_ratio_shift_lo = pp_shift(slope_lo),
     pp_ratio_shift_hi = pp_shift(slope_hi),
     pct_gap_change = pct_gap_change(slope),
-    pct_gap_change_lo = pct_gap_change(slope_lo),
-    pct_gap_change_hi = pct_gap_change(slope_hi),
+    # pct_gap_change() decreases in the slope when r0 > 1 (gap0 < 0, as with |residual|), so order the bounds
+    pct_gap_change_lo = min(pct_gap_change(slope_lo), pct_gap_change(slope_hi)),
+    pct_gap_change_hi = max(pct_gap_change(slope_lo), pct_gap_change(slope_hi)),
     gap_direction = gap_dir(slope)
   )
 }

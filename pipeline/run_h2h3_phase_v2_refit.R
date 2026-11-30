@@ -263,10 +263,10 @@ comparison <- data.frame(
     "rectangle_RE_variance"
   ),
   note = c(
-    "reference-phase main effect (original phase 1985-1988)",
-    "SE of FP_between reference-phase main effect",
-    "reference-phase main effect (original phase 1985-1988)",
-    "SE of FP_within reference-phase main effect",
+    "reference-phase main effect (phase_v2 reference 1985-1991; original-phase column: 1985-1988)",
+    "SE of FP_between reference-phase main effect (phase_v2 reference 1985-1991)",
+    "reference-phase main effect (phase_v2 reference 1985-1991; original-phase column: 1985-1988)",
+    "SE of FP_within reference-phase main effect (phase_v2 reference 1985-1991)",
     "Akaike information criterion (REML)",
     "Bayesian information criterion (REML)",
     "VarCorr (1|stat_rec) intercept variance"
@@ -291,11 +291,6 @@ comparison <- data.frame(
   ),
   stringsAsFactors = FALSE
 )
-# Clarify that v2 reference phase is 1985-1991
-comparison$note[comparison$quantity == "FP_between_coef"] <-
-  "reference-phase main effect (orig 1985-1988; v2 1985-1991)"
-comparison$note[comparison$quantity == "FP_within_coef"] <-
-  "reference-phase main effect (orig 1985-1988; v2 1985-1991)"
 
 write_csv(comparison, path_out_compare)
 logmsg("Saved: ", path_out_compare)
