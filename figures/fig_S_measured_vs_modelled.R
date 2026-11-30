@@ -101,7 +101,7 @@ p_a <- ggplot(d, aes(x = B_obs, y = B_meas)) +
 p_b <- ggplot(d, aes(x = ratio)) +
   geom_histogram(bins = 50, fill = col_pts, colour = NA) +
   geom_vline(xintercept = 1, linetype = "dashed", colour = "grey40") +
-  scale_x_log10(breaks = c(0.25, 0.5, 0.67, 0.8, 1, 1.25, 1.5, 2, 4),
+  scale_x_log10(breaks = c(0.5, 0.8, 1, 1.25, 2),
                 labels = function(x) format(x, drop0trailing = TRUE, trim = TRUE)) +
   labs(x = "Weighed / modelled biomass (log scale)", y = "Hauls", tag = "b") +
   base_theme
