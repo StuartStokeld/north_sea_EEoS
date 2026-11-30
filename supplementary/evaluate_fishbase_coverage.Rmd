@@ -15,6 +15,7 @@ output:
 ---
 
 ```{r setup, message=FALSE, warning=FALSE}
+knitr::opts_knit$set(root.dir = "..")
 library(tidyverse)
 library(rfishbase)
 library(knitr)

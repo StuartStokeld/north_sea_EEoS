@@ -5,6 +5,7 @@ date: "2026-05-31"
 ---
 
 ```{r setup, include=FALSE}
+knitr::opts_knit$set(root.dir = "..")
 library(rfishbase)
 ```
 
