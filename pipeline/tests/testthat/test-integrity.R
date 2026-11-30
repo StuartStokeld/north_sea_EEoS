@@ -104,12 +104,15 @@ test_that("provenance: no hard-coded absolute paths in pipeline code", {
   expect_length(hits, 0L)
 })
 
-test_that("provenance: no home-folder paths in tracked run logs and summaries", {
+test_that("provenance: no home-folder paths in tracked files (.R, .Rmd, .md; .txt under outputs)", {
   root <- audit_repo_root()
-  tracked <- tryCatch(system2("git", c("-C", shQuote(root), "ls-files", "outputs", "exploratory/outputs"),
-                              stdout = TRUE), error = function(e) character(0))
+  tracked <- tryCatch(system2("git", c("-C", shQuote(root), "ls-files"), stdout = TRUE),
+                      error = function(e) character(0))
   skip_if(length(tracked) == 0L, "git not available")
-  files <- file.path(root, tracked[grepl("\\.(md|txt)$", tracked)])
+  keep <- grepl("\\.(R|Rmd|md)$", tracked) |
+    (grepl("^(outputs|exploratory/outputs)/", tracked) & grepl("\\.txt$", tracked))
+  files <- file.path(root, tracked[keep])
+  files <- files[file.exists(files)]
   hits <- unlist(lapply(files, function(f) {
     x <- readLines(f, warn = FALSE)
     if (any(grepl("/(Users|home)/[^/[:space:]]+/", x))) sub(paste0("^", root, "/"), "", f) else NULL

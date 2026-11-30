@@ -1,7 +1,7 @@
 # CLAUDE.md — North Sea EEoS project context
 
 **GitHub:** https://github.com/StuartStokeld/north_sea_EEoS  
-**Local path:** `/Users/stuartstokeld/Projects/north_sea_EEoS`  
+Run all commands from the repository root.  
 **Default branch:** `main`  
 **RStudio project:** `north_sea_eeos.Rproj`
 

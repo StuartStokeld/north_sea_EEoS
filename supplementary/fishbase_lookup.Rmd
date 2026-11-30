@@ -20,14 +20,14 @@ lw_raw <- length_weight(species_list$accepted_name)
 lw_raw <- as.data.frame(lw_raw)
 
 saveRDS(lw_raw, 
-  "/Users/stuartstokeld/north_sea_eeos/outputs/fishbase_lw_raw.rds")
+  "outputs/fishbase_lw_raw.rds")
 ```
 
 ```{r lw-from-fishbase}
 lw_raw <- length_weight(species_list$accepted_name)
 lw_raw <- as.data.frame(lw_raw)
 saveRDS(lw_raw, 
-  "/Users/stuartstokeld/north_sea_eeos/outputs/fishbase_lw_raw.rds")
+  "outputs/fishbase_lw_raw.rds")
 ```
 
 ## R Markdown
@@ -128,9 +128,9 @@ lw_coverage %>%
 
 # Save
 saveRDS(lw_coverage, 
-  "/Users/stuartstokeld/north_sea_eeos/outputs/lw_coverage.rds")
+  "outputs/lw_coverage.rds")
 write.csv(lw_coverage,
-  "/Users/stuartstokeld/north_sea_eeos/outputs/lw_coverage.csv",
+  "outputs/lw_coverage.csv",
   row.names = FALSE)
 ```
 
@@ -261,10 +261,10 @@ lw_final %>%
 
 # Save
 write.csv(lw_final,
-  "/Users/stuartstokeld/north_sea_eeos/outputs/fishbase_lw_lookup_v2.csv",
+  "outputs/fishbase_lw_lookup_v2.csv",
   row.names = FALSE)
 saveRDS(lw_final,
-  "/Users/stuartstokeld/north_sea_eeos/outputs/fishbase_lw_lookup_v2.rds")
+  "outputs/fishbase_lw_lookup_v2.rds")
 
 cat("Saved to outputs/fishbase_lw_lookup_v2\n")
 ```
@@ -309,7 +309,7 @@ head(haul_mean_length)
 
 # Save
 saveRDS(haul_mean_length,
-  "/Users/stuartstokeld/north_sea_eeos/outputs/datras_haul_mean_length.rds")
+  "outputs/datras_haul_mean_length.rds")
 cat("Saved datras_haul_mean_length.rds\n")
 ```
 
@@ -343,7 +343,7 @@ library(dplyr)
 
 # Load LW lookup
 lw_lookup <- read.csv(
-  "/Users/stuartstokeld/north_sea_eeos/outputs/fishbase_lw_lookup_v2.csv",
+  "outputs/fishbase_lw_lookup_v2.csv",
   stringsAsFactors = FALSE
 )
 
@@ -389,16 +389,16 @@ cat("Hauls with E computed:", nrow(haul_E), "\n")
 summary(haul_E$E)
 
 saveRDS(haul_E,
-  "/Users/stuartstokeld/north_sea_eeos/outputs/datras_haul_E.rds")
+  "outputs/datras_haul_E.rds")
 cat("Saved datras_haul_E.rds\n")
 ```
 
 ```{r check}
-list.files("/Users/stuartstokeld/north_sea_eeos/FishGlob_data/outputs/")
-list.files("/Users/stuartstukeld/north_sea_eeos/", pattern = "*.csv")
+list.files("FishGlob_data/outputs/")
+list.files(".", pattern = "*.csv")
 ```
 ```{r check prop}
-load("/Users/stuartstokeld/north_sea_eeos/FishGlob_data/outputs/Cleaned_data/NS-IBTS_clean.RData")
+load("FishGlob_data/outputs/Cleaned_data/NS-IBTS_clean.RData")
 
 # See what objects were loaded
 ls()
