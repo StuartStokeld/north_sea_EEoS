@@ -18,8 +18,16 @@ lngt_midpoint_cm <- function(lngt_code, lngt_class) {
   is1 <- code == "1"
   out[is1] <- cls[is1] + 0.5
 
-  is_mm <- code %in% c("0", ".", "5")
-  out[is_mm] <- (cls[is_mm] + 0.5) / 10
+  # ICES LngtCode vocabulary: "." = 1 mm classes in mm; "0" = 0.5 cm classes in mm;
+  # "1" = 1 cm classes in cm; "5" = 5 cm classes in cm. Midpoint = lower edge + half the class width.
+  is_dot <- code == "."
+  out[is_dot] <- (cls[is_dot] + 0.5) / 10
+
+  is0 <- code == "0"
+  out[is0] <- (cls[is0] + 2.5) / 10
+
+  is5 <- code == "5"
+  out[is5] <- cls[is5] + 2.5
 
   out
 }

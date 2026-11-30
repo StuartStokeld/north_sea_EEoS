@@ -1,7 +1,7 @@
 # Spec A on CAR — Task 1 identifiability diagnostic (single fit)
 #
 # Fit once:
-#   residual ~ FP_between * phase_v2 + FP_between_lag * phase_v2
+#   abs_residual ~ FP_between * phase_v2 + FP_between_lag * phase_v2
 #              + FP_within * phase_v2 + adjacency(1 | stat_rec)
 #
 # Gate: rho stability vs primary CAR, SE inflation on FP_between_lag,
@@ -43,9 +43,8 @@ suppressPackageStartupMessages(library(spaMM))
 PHASE_V2_LEVELS <- c("1985-1991", "1992-2001", "2002-2007", "2008-2015")
 
 path_primary <- file.path(project_root, "outputs", "primary_model_v2.rds")
-path_round2 <- file.path(project_root, "outputs", "h2h3_feasibility_round2_model_objects.rds")
-path_fp_lag <- file.path(project_root, "outputs", "fp_between_lag_rectangle.rds")
-path_spec_a_re <- file.path(project_root, "outputs", "primary_model_v2_spec_a.rds")
+path_adjacency <- file.path(project_root, "outputs", "h2h3_car_adjacency.rds")
+path_out_fp_lag <- file.path(project_root, "outputs", "fp_between_lag_rectangle.rds")
 path_knn <- file.path(project_root, "outputs", "knn_listw_k4.rds")
 
 path_out_fit <- file.path(project_root, "outputs", "primary_model_v2_spec_a_car.rds")
@@ -133,7 +132,7 @@ logmsg(sprintf("spaMM %s", as.character(utils::packageVersion("spaMM"))))
 # ---------------------------------------------------------------------------
 logmsg("")
 logmsg("## Inputs")
-stopifnot(file.exists(path_primary), file.exists(path_round2), file.exists(path_fp_lag))
+stopifnot(file.exists(path_primary), file.exists(path_adjacency), file.exists(path_knn))
 
 primary <- readRDS(path_primary)
 fit_car <- primary$fit_wb_car_v2
@@ -141,11 +140,19 @@ if (is.null(fit_car)) stop("primary_model_v2.rds missing fit_wb_car_v2")
 dat <- primary$data
 if (is.null(dat)) stop("primary_model_v2.rds missing data")
 
-round2 <- readRDS(path_round2)
-adjMatrix <- round2$adjMatrix
-if (is.null(adjMatrix)) stop("round2 RDS missing adjMatrix")
+adj_obj <- readRDS(path_adjacency)
+adjMatrix <- adj_obj$adjMatrix
+if (is.null(adjMatrix)) stop("adjacency RDS missing adjMatrix")
 
-fp_lag <- readRDS(path_fp_lag)
+# FP_between_lag: mean FP_between of the k = 4 nearest rectangles, recomputed here from the CURRENT
+# FP_between (audit finding F-B15: it was previously read from a stale pre-fix file written only by an
+# exploratory script). Saved for the record; downstream reads the copy inside the fit artifact.
+knn_pack <- readRDS(path_knn)
+fp_rect <- unique(as.data.frame(dat)[, c("stat_rec", "FP_between"), drop = FALSE])
+fp_rect$stat_rec <- normalize_stat_rec(as.character(fp_rect$stat_rec))
+stopifnot(!anyDuplicated(fp_rect$stat_rec))
+fp_lag <- build_fp_between_lag_rectangle(fp_rect, knn_pack$nb)
+saveRDS(fp_lag, path_out_fp_lag)
 dat <- join_fp_between_lag_hauls(dat, fp_lag)
 dat$stat_rec <- factor(as.character(normalize_stat_rec(dat$stat_rec)),
                        levels = rownames(adjMatrix))
@@ -153,8 +160,8 @@ if (anyNA(dat$stat_rec)) stop("stat_rec levels do not match adjMatrix")
 dat$phase_v2 <- factor(dat$phase_v2, levels = PHASE_V2_LEVELS)
 
 logmsg("Primary CAR: ", path_primary)
-logmsg("adjMatrix: ", path_round2)
-logmsg("FP_between_lag: ", path_fp_lag)
+logmsg("adjMatrix: ", path_adjacency)
+logmsg("FP_between_lag: recomputed from current FP_between with ", path_knn, "; saved ", path_out_fp_lag)
 logmsg(sprintf("n hauls = %d; n rectangles = %d", nrow(dat), nlevels(dat$stat_rec)))
 
 # Primary CAR rho
@@ -171,7 +178,7 @@ logmsg(sprintf(
 logmsg("")
 logmsg("## Fit CAR + FP_between_lag")
 
-formula_car_lag <- residual ~ FP_between * phase_v2 + FP_between_lag * phase_v2 +
+formula_car_lag <- abs_residual ~ FP_between * phase_v2 + FP_between_lag * phase_v2 +
   FP_within * phase_v2 + adjacency(1 | stat_rec)
 logmsg("Formula: ", paste(deparse(formula_car_lag), collapse = " "))
 
@@ -227,20 +234,8 @@ slopes_lag <- phase_slope_table(fit_car_lag, "FP_between_lag", PHASE_V2_LEVELS)
 # RE Spec A SEs for comparison if available
 se_re_lag <- rep(NA_real_, length(PHASE_V2_LEVELS))
 names(se_re_lag) <- PHASE_V2_LEVELS
-if (file.exists(path_spec_a_re)) {
-  if (!requireNamespace("glmmTMB", quietly = TRUE)) {
-    logmsg("glmmTMB not available — skipping RE Spec A SE comparison")
-  } else {
-    suppressPackageStartupMessages(library(glmmTMB))
-    re_obj <- readRDS(path_spec_a_re)
-    re_fit <- re_obj$primary_model_spec_a
-    re_tab <- extract_wb_phase_slopes(
-      re_fit, "FP_between_lag", "spec_a_re", "lag", phases = PHASE_V2_LEVELS
-    )
-    se_re_lag[re_tab$phase] <- re_tab$fp_slope_se
-    logmsg("Loaded RE Spec A for lag SE comparison")
-  }
-}
+# (RE Spec A SE comparison removed: it read outputs/primary_model_v2_spec_a.rds, written only by an
+# exploratory script; F-B13. Column kept as NA for table compatibility.)
 
 coef_tab <- dplyr::bind_rows(
   slopes_fp %>% mutate(model = "CAR+lag", role = "FP_between"),

@@ -130,15 +130,23 @@ if (n_dropped > 0L) {
 use_python(path_venv_python, required = TRUE)
 source_python(path_biomass_py)
 
+# biomass.py's own constraint check (mete_lambdas, thresh = 0.05) only prints a message, and it tests the
+# signed deviation (con > thresh), so solves that undershoot a constraint pass silently. We therefore
+# recompute the METE constraints after every solve and keep the maximum ABSOLUTE relative deviation
+# (audit finding F-A16). Upstream biomass.py is not modified.
+EEOS_MAX_CONSTRAINT_DEV <- 0.05
+
 py_run_string("
-def predict_biomass(S, N, E):
-    import pandas as pd
+def predict_biomass_checked(S, N, E):
+    import pandas as pd, numpy as np
     s = pd.Series({'S': float(S), 'N': float(N), 'E': float(E)})
-    return biomass(s)
+    b = biomass(s)
+    con = constraints(mete_lambdas(s, thresh=False), s)
+    return [float(b), float(np.max(np.abs(con)))]
 ")
 
 predict_biomass <- function(S, N, E) {
-  py$predict_biomass(S, N, E)
+  unlist(py$predict_biomass_checked(S, N, E))
 }
 
 # ---------------------------------------------------------------------------
@@ -147,9 +155,17 @@ predict_biomass <- function(S, N, E) {
 predict_one_haul <- function(row) {
   tryCatch(
     {
-      B_pred_norm <- predict_biomass(row$S, row$N, row$E)
+      solved <- predict_biomass(row$S, row$N, row$E)
+      B_pred_norm <- solved[1]
+      max_abs_constraint_dev <- solved[2]
       if (!is.finite(B_pred_norm) || B_pred_norm <= 0) {
         stop("Non-finite or non-positive B_pred_norm")
+      }
+      if (!is.finite(max_abs_constraint_dev) || max_abs_constraint_dev > EEOS_MAX_CONSTRAINT_DEV) {
+        stop(sprintf(
+          "EEoS solve failed: max |constraint deviation| = %.4f (> %.2f)",
+          max_abs_constraint_dev, EEOS_MAX_CONSTRAINT_DEV
+        ))
       }
       B_pred <- B_pred_norm * row$m_min
       tibble(
@@ -164,6 +180,7 @@ predict_one_haul <- function(row) {
         B_obs = row$B_obs,
         B_pred_norm = B_pred_norm,
         B_pred = B_pred,
+        max_abs_constraint_dev = max_abs_constraint_dev,
         m_min = row$m_min,
         m_min_method = row$m_min_method,
         min_epsilon = row$min_epsilon,
@@ -186,6 +203,7 @@ predict_one_haul <- function(row) {
         S = row$S,
         N = row$N,
         E = row$E,
+        B_obs = row$B_obs,
         error_msg = conditionMessage(e)
       )
     }
@@ -231,6 +249,13 @@ cat("Total hauls assembled (joined):", n_joined, "\n")
 cat("Hauls passing all filters:", n_filtered, "\n")
 cat("Hauls with successful EEoS prediction:", nrow(haul_predictions), "\n")
 cat("Hauls failed to converge:", nrow(failed_hauls), "\n")
+if (nrow(failed_hauls) > 0) {
+  cat("  of which constraint deviation > ", EEOS_MAX_CONSTRAINT_DEV, ": ",
+      sum(grepl("constraint deviation", failed_hauls$error_msg)), "\n", sep = "")
+  for (i in seq_len(nrow(failed_hauls))) {
+    cat("   ", failed_hauls$haul_id[i], "-", failed_hauls$error_msg[i], "\n")
+  }
+}
 if (n_filtered > 0) {
   cat(
     "Convergence failure rate:",

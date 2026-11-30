@@ -1,7 +1,7 @@
 # Spec A on CAR — Task 2 permutation bootstrap
 #
 # Base model (from Task 1, gate CLEAR):
-#   residual ~ FP_between * phase_v2 + FP_between_lag * phase_v2
+#   abs_residual ~ FP_between * phase_v2 + FP_between_lag * phase_v2
 #              + FP_within * phase_v2 + adjacency(1 | stat_rec)
 #
 # Permutation logic (must recompute lag — not a formula swap on CAR-alone):

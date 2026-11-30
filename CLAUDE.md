@@ -101,7 +101,7 @@ Rscript --vanilla pipeline/run_h2h3_spec_a_car_identifiability.R
 Rscript --vanilla pipeline/permutation_bootstrap_FP_between_CAR_spec_a.R
 ```
 
-Primary H2/H3: `residual ~ FP_between * phase_v2 + FP_within * phase_v2` with RE
+Primary H2/H3: `abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2` (`abs_residual` = |ln B_obs − ln B_pred|; signed `residual` before the audit fixes, branch `fix/audit-code-bugs`) with RE
 `(1|stat_rec)` for **H3** and CAR `adjacency(1|stat_rec)` for **H2**.
 Artifact: `outputs/primary_model_v2.rds`. Full table: `pipeline/README.md`.
 
@@ -113,7 +113,7 @@ Archived (SEM, Spec B, RE Spec A, anisotropy, etc.): `exploratory/`.
 
 | Concept | Convention |
 |---------|------------|
-| Primary residual | `log(B_obs) - log(B_pred)` |
+| Primary residual (H1) | `log(B_obs) - log(B_pred)`; the H2/H3 response is its absolute value |
 | Primary R² | `log_r2()` = 1 − SS_res/SS_tot (**can be negative**); not `cor(log B)²` |
 | `B_obs`, `B_pred` | grams |
 | `E` | normalised metabolic rate `E_raw / m_min^0.75` |
