@@ -25,10 +25,10 @@ Task 1 clears: proceed to Task 2 (CAR+lag permutation bootstrap).
 | 2008-2015 | +0.0445 | 0.0220 | 1.46 | NA |
 
 - Warnings: none
-- Fit time: 0.30 sec
+- Fit time: 0.27 sec
 
 ## Outputs
 
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2_spec_a_car.rds`
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/spec_a_car_identifiability.csv`
+- `./outputs/primary_model_v2_spec_a_car.rds`
+- `./outputs/spec_a_car_identifiability.csv`
 

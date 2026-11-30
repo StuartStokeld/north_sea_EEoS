@@ -1,12 +1,12 @@
 # FP_between spatial confounding bootstrap — CAR Spec A — run log
 
 Task 2: permute FP_between, recompute FP_between_lag from KNN(k=4), refit CAR+lag. Gate CLEAR required from Task 1.
-sessionInfo: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/permutation_bootstrap_FP_between_CAR_spec_a_sessionInfo.txt
+sessionInfo: ./outputs/permutation_bootstrap_FP_between_CAR_spec_a_sessionInfo.txt
 spaMM 4.6.65; N_BOOT=1000; SEED=42; N_CORES=4
 
 ## Inputs
-CAR+lag fit: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2_spec_a_car.rds
-k-NN: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/knn_listw_k4.rds
+CAR+lag fit: ./outputs/primary_model_v2_spec_a_car.rds
+k-NN: ./outputs/knn_listw_k4.rds
 Formula: abs_residual ~ FP_between * phase_v2 + FP_between_lag * phase_v2 +      FP_within * phase_v2 + adjacency(1 | stat_rec)
 n=8938 hauls; 158 rectangles
 

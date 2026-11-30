@@ -22,7 +22,7 @@ rectangle receives which `FP_between` value, then refits the within-between RE m
 - Cores: 1
 - Runtime: 335.3 sec (0.34 sec/replicate)
 - Rectangles: 158; hauls: 10464
-- Source fit: `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2.rds`
+- Source fit: `./outputs/primary_model_v2.rds`
 
 ### Matched permutation procedure
 

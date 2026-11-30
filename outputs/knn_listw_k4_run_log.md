@@ -4,7 +4,7 @@ Spec A: k-nearest-neighbour weights for lagged FP_between.
 k = 4; tie_tol_km = 1.0e-06
 
 ## Inputs
-Panel: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2_rectangle_panel.rds
+Panel: ./outputs/h2_rectangle_panel.rds
 Centroid source: ICES DBF SOUTH/WEST + half cell (0.5° lat × 1° lon)
 Row order: panel$stat_rec (158 rectangles)
 
@@ -31,5 +31,5 @@ Tie-break audit: 15 rectangle(s) with |dist_k - dist_{k+1}| <= tie_tol_km (1.0e-
 Centroid vs Couce mean coordinate offset (degrees): mean=0.0000, max=0.0000
 
 ## Outputs
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/knn_listw_k4.rds
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/knn_listw_k4_audit.csv
+Saved: ./outputs/knn_listw_k4.rds
+Saved: ./outputs/knn_listw_k4_audit.csv

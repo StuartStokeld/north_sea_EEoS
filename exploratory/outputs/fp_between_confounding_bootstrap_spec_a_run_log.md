@@ -3,13 +3,13 @@
 Rectangle-level permutation of FP_between under the Spec A model. FP_between_lag recomputed from shuffled FP_between after each permutation; k-NN neighbour structure fixed. Targets: same FP_between × phase_v2 coefficients as the original bootstrap for comparison.
 
 ## Session
-sessionInfo: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/fp_between_confounding_bootstrap_spec_a_sessionInfo.txt
+sessionInfo: ./outputs/fp_between_confounding_bootstrap_spec_a_sessionInfo.txt
 glmmTMB 1.1.14
 N_BOOT = 1000; SEED = 42; N_CORES = 1
 
 ## Inputs
-Loaded Spec A: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2_spec_a.rds
-k-NN weights: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/knn_listw_k4.rds
+Loaded Spec A: ./outputs/primary_model_v2_spec_a.rds
+k-NN weights: ./outputs/knn_listw_k4.rds
 Phase levels: 1985-1991 | 1992-2001 | 2002-2007 | 2008-2015
 Analysis data: 10464 hauls, 158 rectangles, years 1985–2015
 Formula: residual ~ FP_between * phase_v2 + FP_between_lag * phase_v2 +      FP_within * phase_v2 + (1 | stat_rec)
@@ -46,9 +46,9 @@ Phase 2002-2007: original inside_95=no; Spec A inside_95=yes
 Phase 2008-2015: original inside_95=no; Spec A inside_95=yes
 
 ## Deliverables
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/fp_between_confounding_bootstrap_spec_a_results.csv
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/fp_between_confounding_bootstrap_spec_a_summary.md
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/fp_between_confounding_bootstrap_spec_a_null.png
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/fp_between_confounding_bootstrap_spec_a_objects.rds
+Wrote: ./outputs/fp_between_confounding_bootstrap_spec_a_results.csv
+Wrote: ./outputs/fp_between_confounding_bootstrap_spec_a_summary.md
+Wrote: ./outputs/figures/fp_between_confounding_bootstrap_spec_a_null.png
+Wrote: ./outputs/fp_between_confounding_bootstrap_spec_a_objects.rds
 
 **Headline (Spec A):** all phase-specific `FP_between` slopes fall inside their spatial-permutation null 95% intervals under the lag-augmented model.

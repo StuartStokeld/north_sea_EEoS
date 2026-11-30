@@ -25,9 +25,9 @@ Baselines: Finding 1 BLUP I ≈ 0.552; Spec A BLUP I ≈ 0.532.
 
 ## Outputs
 
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/b_lag_neighbour_rectangle_year.rds`
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2_spec_b.rds`
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2_spec_ab.rds`
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/spec_b_spatial_diagnostic.csv`
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/spec_b_coefficient_comparison.csv`
+- `./outputs/b_lag_neighbour_rectangle_year.rds`
+- `./outputs/primary_model_v2_spec_b.rds`
+- `./outputs/primary_model_v2_spec_ab.rds`
+- `./outputs/spec_b_spatial_diagnostic.csv`
+- `./outputs/spec_b_coefficient_comparison.csv`
 

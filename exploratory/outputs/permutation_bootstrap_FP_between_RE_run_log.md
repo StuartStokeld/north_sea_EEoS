@@ -10,12 +10,12 @@
 Rectangle-level permutation of FP_between under the current primary within-between glmmTMB model. Destroys the spatial arrangement of the H2 covariate while leaving residual, FP_within, the phase factor, and (1 | stat_rec) untouched.
 
 ## Session
-sessionInfo written to: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/fp_between_confounding_bootstrap_sessionInfo.txt
+sessionInfo written to: ./outputs/fp_between_confounding_bootstrap_sessionInfo.txt
 glmmTMB 1.1.14
 N_BOOT = 1000; SEED = 42; N_CORES = 1
 
 ## Inputs
-Loaded: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2.rds
+Loaded: ./outputs/primary_model_v2.rds
 Phase scheme: phase_v2 (column `phase_v2`)
 Phase levels: 1985-1991 | 1992-2001 | 2002-2007 | 2008-2015
 Analysis data: 10464 hauls, 158 rectangles, years 1985–2015
@@ -67,10 +67,10 @@ Phase 2008-2015 FP_between slope: obs=+0.051887; null mean=+0.000146 sd=0.016808
   Interpretation: The rectangle intercept and FP_between are competing for the same spatial signal when FP_between's real spatial arrangement is present. The reported H2 effect is at least partly attributable to this overlap, not purely to the fishing-pressure effect itself.
 
 ## Deliverables
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/fp_between_confounding_bootstrap_results.csv
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/fp_between_confounding_bootstrap_null.png
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/fp_between_confounding_bootstrap_summary.md
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/fp_between_confounding_bootstrap_objects.rds
+Wrote: ./outputs/fp_between_confounding_bootstrap_results.csv
+Wrote: ./outputs/figures/fp_between_confounding_bootstrap_null.png
+Wrote: ./outputs/fp_between_confounding_bootstrap_summary.md
+Wrote: ./outputs/fp_between_confounding_bootstrap_objects.rds
 
 ## Headline
 **Headline (phase-specific H2 slopes, phase_v2):** at least one presented phase-specific `FP_between` slope falls outside its spatial-permutation null 95% interval, indicating that the reported H2 effect depends on the real spatial arrangement of fishing pressure and is at least partly entangled with the rectangle intercept's spatial signal.

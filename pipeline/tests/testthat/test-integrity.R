@@ -104,4 +104,17 @@ test_that("provenance: no hard-coded absolute paths in pipeline code", {
   expect_length(hits, 0L)
 })
 
+test_that("provenance: no home-folder paths in tracked run logs and summaries", {
+  root <- audit_repo_root()
+  tracked <- tryCatch(system2("git", c("-C", shQuote(root), "ls-files", "outputs", "exploratory/outputs"),
+                              stdout = TRUE), error = function(e) character(0))
+  skip_if(length(tracked) == 0L, "git not available")
+  files <- file.path(root, tracked[grepl("\\.(md|txt)$", tracked)])
+  hits <- unlist(lapply(files, function(f) {
+    x <- readLines(f, warn = FALSE)
+    if (any(grepl("/(Users|home)/[^/[:space:]]+/", x))) sub(paste0("^", root, "/"), "", f) else NULL
+  }))
+  expect_length(hits, 0L)
+})
+
 # Determinism checks (seeds, two-run identity) deferred by scope decision (12 Nov 2026).

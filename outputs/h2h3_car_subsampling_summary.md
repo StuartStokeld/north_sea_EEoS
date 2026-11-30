@@ -65,8 +65,8 @@ an iteration; exclusion is optimizer/extract failure only.
 
 ## Figures
 
-- H2: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h2_car_subsampling_contrast_histograms.png
-- H3: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h3_car_subsampling_contrast_histograms.png
+- H2: ./outputs/figures/h2_car_subsampling_contrast_histograms.png
+- H3: ./outputs/figures/h3_car_subsampling_contrast_histograms.png
 
 ### Notes
 

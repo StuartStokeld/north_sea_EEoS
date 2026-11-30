@@ -1,18 +1,18 @@
 # Spec A on CAR — Task 1 identifiability diagnostic
 
-sessionInfo: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/spec_a_car_identifiability_sessionInfo.txt
+sessionInfo: ./outputs/spec_a_car_identifiability_sessionInfo.txt
 spaMM 4.6.65
 
 ## Inputs
-Primary CAR: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2.rds
-adjMatrix: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_car_adjacency.rds
-FP_between_lag: recomputed from current FP_between with /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/knn_listw_k4.rds; saved /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/fp_between_lag_rectangle.rds
+Primary CAR: ./outputs/primary_model_v2.rds
+adjMatrix: ./outputs/h2h3_car_adjacency.rds
+FP_between_lag: recomputed from current FP_between with ./outputs/knn_listw_k4.rds; saved ./outputs/fp_between_lag_rectangle.rds
 n hauls = 8938; n rectangles = 158
 Primary CAR rho = 0.131030 (admissible [-0.263426, 0.131705]); lambda = 0.0092457; phi = 0.064003
 
 ## Fit CAR + FP_between_lag
 Formula: abs_residual ~ FP_between * phase_v2 + FP_between_lag * phase_v2 +      FP_within * phase_v2 + adjacency(1 | stat_rec)
-Fit elapsed: 0.30 sec
+Fit elapsed: 0.27 sec
 Warnings: none
 CAR+lag rho = 0.130980 (admissible [-0.263426, 0.131705]); lambda = 0.00942139; phi = 0.0637977
 Δ rho (lag − primary) = -0.000050; frac of upper bound: primary=0.9983, lag=0.9982

@@ -66,9 +66,9 @@ Relaxing CAR's forced global smoothness via a BYM (adjacency + IID) term does no
 
 ## Outputs
 
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/car_bym_smoothness_check_fp_slopes.csv`
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/car_bym_smoothness_check_vs_car.csv`
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/car_bym_smoothness_check_summary.md`
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/car_bym_smoothness_check_run_log.md`
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/car_bym_smoothness_check_objects.rds`
+- `./outputs/car_bym_smoothness_check_fp_slopes.csv`
+- `./outputs/car_bym_smoothness_check_vs_car.csv`
+- `./outputs/car_bym_smoothness_check_summary.md`
+- `./outputs/car_bym_smoothness_check_run_log.md`
+- `./outputs/car_bym_smoothness_check_objects.rds`
 

@@ -3,14 +3,14 @@
 Refit `adjacency(1|stat_rec)` CAR on global rectangle subsamples (retention 80/60/40%; 1000 iterations each). Paired seeds with RE companion. Deliverable = H2 and H3 from the shared CAR fit.
 
 ## Session
-sessionInfo written to: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_car_subsampling_sessionInfo.txt
+sessionInfo written to: ./outputs/h2h3_car_subsampling_sessionInfo.txt
 spaMM 4.6.65
 N_ITER = 1000; SEED = 42; retention = 80%, 60%, 40%
 IQR convention: fixed full-sample IQR(FP_between) + fixed phase baselines (matches phase_v2 reporting and RE Part B).
 
 ## Inputs
-Loaded: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2.rds
-adjMatrix: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_car_adjacency.rds (158 x 158)
+Loaded: ./outputs/primary_model_v2.rds
+adjMatrix: ./outputs/h2h3_car_adjacency.rds (158 x 158)
 Full sample: 8938 hauls, 158 rectangles; IQR(FP_between)=1.8106 (fixed)
 Formula: abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 +      adjacency(1 | stat_rec)
 H2 reference: wb_car_v2 from phase_v2_proportional_effects_H2.csv
@@ -66,15 +66,15 @@ Projected 3000 fits ≈ 14.1 min sequential (using 80% time)
   iteration 900 / 1000 ...
   iteration 1000 / 1000 ...
 Batch runtime: 275.8 sec (4.60 min; 0.09 sec/fit average)
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_car_subsampling_iterations.csv
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_car_subsampling_convergence_by_retention.csv
+Saved: ./outputs/h2h3_car_subsampling_iterations.csv
+Saved: ./outputs/h2h3_car_subsampling_convergence_by_retention.csv
 
 ### Convergence by retention (isolates logged, not auto-excluded)
   80%: attempted=1000; converged=1000 (100.0%); excluded=0; singular/boundary warns=0; iters with isolates=34 (max isolates=1); min thinnest-phase n_rect=124; min degree=0
   60%: attempted=1000; converged=1000 (100.0%); excluded=0; singular/boundary warns=0; iters with isolates=421 (max isolates=4); min thinnest-phase n_rect=93; min degree=0
   40%: attempted=1000; converged=1000 (100.0%); excluded=0; singular/boundary warns=0; iters with isolates=940 (max isolates=9); min thinnest-phase n_rect=61; min degree=0
 Minimum realized thinnest-phase rectangle count at 40% retention: 61
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_car_subsampling_summary_H2.csv
+Saved: ./outputs/h2h3_car_subsampling_summary_H2.csv
 
 ### H2 summary
 | Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % same sign and same significance status as the full sample | % same sign and p < 0.05 | % converged |
@@ -91,7 +91,7 @@ Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_car_subsampling
 | 2008-2015 | 80% | -13.01% | -10.41% [-16.28, -4.97] | 100.0% | 70.5% | 70.5% | 100.0% |
 | 2008-2015 | 60% | -13.01% | -9.42% [-17.65, -1.94] | 99.6% | 40.5% | 40.5% | 100.0% |
 | 2008-2015 | 40% | -13.01% | -8.46% [-19.94, +1.11] | 95.6% | 23.4% | 23.4% | 100.0% |
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_car_subsampling_summary_H3.csv
+Saved: ./outputs/h2h3_car_subsampling_summary_H3.csv
 
 ### H3 summary
 | Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % same sign and same significance status as the full sample | % same sign and p < 0.05 | % converged |
@@ -108,7 +108,7 @@ Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_car_subsampling
 | 2008-2015 | 80% | +3.98% | +4.09% [+2.58, +5.56] | 100.0% | 93.3% | 93.3% | 100.0% |
 | 2008-2015 | 60% | +3.98% | +4.14% [+1.91, +6.44] | 99.9% | 73.5% | 73.5% | 100.0% |
 | 2008-2015 | 40% | +3.98% | +4.24% [+0.65, +7.79] | 99.3% | 52.7% | 52.7% | 100.0% |
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h2_car_subsampling_contrast_histograms.png
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h3_car_subsampling_contrast_histograms.png
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_car_subsampling_summary.md
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_car_subsampling_objects.rds
+Saved: ./outputs/figures/h2_car_subsampling_contrast_histograms.png
+Saved: ./outputs/figures/h3_car_subsampling_contrast_histograms.png
+Saved: ./outputs/h2h3_car_subsampling_summary.md
+Saved: ./outputs/h2h3_car_subsampling_objects.rds

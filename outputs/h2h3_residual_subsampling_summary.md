@@ -31,8 +31,8 @@ Full-sample reference: `wb_car_v2` slopes × phase IQR(`FP_within`) from `phase_
 
 ## Figures
 
-- H2: `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h2_residual_subsampling_contrast_histograms.png`
-- H3: `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h3_residual_subsampling_contrast_histograms.png`
+- H2: `./outputs/figures/h2_residual_subsampling_contrast_histograms.png`
+- H3: `./outputs/figures/h3_residual_subsampling_contrast_histograms.png`
 
 ### Notes
 

@@ -24,14 +24,14 @@ Full spatial model fit time: 1.6 sec elapsed (1.2 sec user, 0.2 sec system).
 Fitting simpler non-spatial comparison model: residual ~ log_hours_total * phase + mean_ln_B_obs + (1 | stat_rec) ...
 Simpler non-spatial model fit time: 0.7 sec elapsed (0.5 sec user, 0.1 sec system).
 Practicality: the full spatial model takes 2.3x as long to fit as the simpler comparison model.
-Saved fitted model objects (+ analysis data.frame): /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_model_objects.rds
+Saved fitted model objects (+ analysis data.frame): ./outputs/h2h3_feasibility_model_objects.rds
 
 ## 1. Convergence diagnostics
   - full_spatial: optimizer_convergence_code = 0 (0 = converged per nlminb), message = 'relative convergence (4)', Hessian positive-definite = TRUE, max|gradient| = 2.994e-06, any NA std. errors = FALSE
     glmmTMB::diagnose() output: Unusually large Z-statistics (|x|>5): |  | disp~(Intercept)  |        -115.8878  |  | Large Z-statistics (estimate/std err) suggest a *possible* failure of | the Wald approximation - often also associated with parameters that are | at or near the edge of their range (e.g. random-effects standard | deviations approaching 0).  (Alternately, they may simply represent | very well-estimated parameters; intercepts of non-centered models may | fall in this category.) While the Wald p-values and standard errors | listed in summary() may be unreliable, profile confidence intervals | (see ?confint.glmmTMB) and likelihood ratio test p-values derived by | comparing models (e.g. ?drop1) are probably still OK.  (Note that the | LRT is conservative when the null value is on the boundary, e.g. a | variance or zero-inflation value of 0 (Self and Liang 1987; Stram and | Lee 1994; Goldman and Whelan 2000); in simple cases these p-values are | approximately twice as large as they should be.) |  | 
   - simple_nonspatial: optimizer_convergence_code = 0 (0 = converged per nlminb), message = 'relative convergence (4)', Hessian positive-definite = TRUE, max|gradient| = 9.756e-04, any NA std. errors = FALSE
     glmmTMB::diagnose() output: Unusually large Z-statistics (|x|>5): |  |   disp~(Intercept) theta_1|stat_rec.1  |         -115.48934          -30.06111  |  | Large Z-statistics (estimate/std err) suggest a *possible* failure of | the Wald approximation - often also associated with parameters that are | at or near the edge of their range (e.g. random-effects standard | deviations approaching 0).  (Alternately, they may simply represent | very well-estimated parameters; intercepts of non-centered models may | fall in this category.) While the Wald p-values and standard errors | listed in summary() may be unreliable, profile confidence intervals | (see ?confint.glmmTMB) and likelihood ratio test p-values derived by | comparing models (e.g. ?drop1) are probably still OK.  (Note that the | LRT is conservative when the null value is on the boundary, e.g. a | variance or zero-inflation value of 0 (Self and Liang 1987; Stram and | Lee 1994; Goldman and Whelan 2000); in simple cases these p-values are | approximately twice as large as they should be.) |  | 
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_convergence_diagnostics.csv
+Saved: ./outputs/h2h3_feasibility_convergence_diagnostics.csv
 
 ## 2. Variance components
   - full_spatial / rectangle_spatial_sd: estimate = 0.3117, 95% CI = [0.0106, 9.1761], residual SD = 0.4467
@@ -41,7 +41,7 @@ Boundary check (spatial model): range estimate = 17.705 (degrees, since centroid
 Maximum inter-centroid distance in the data (degrees): 13.000
 FLAG: spatial range estimate EXCEEDS the maximum inter-centroid distance in the data — the fitted correlation structure is close to a single shared field across all rectangles, not a locally-decaying one. Reported as a degeneracy flag, not resolved.
 Simple non-spatial model's rectangle random-intercept SD (0.1185) is not near zero — not flagged as singular.
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_variance_components.csv
+Saved: ./outputs/h2h3_feasibility_variance_components.csv
 
 ## 3. Partial pooling check
 Shrinkage measure: shrinkage_ratio = model random intercept / unpooled_intercept, where unpooled_intercept is the per-rectangle mean of (observed residual - the model's OWN population-level [fixed-effects-only, re.form=NA] prediction) — i.e. what each rectangle's intercept would be under NO pooling at all, on the same scale as the random intercept (both are deviations from the SAME fixed-effects prediction). Expected pattern: shrinkage_ratio closer to 0 (heavy shrinkage toward the population mean) for low-haul-count rectangles, closer to 1 (little shrinkage) for high-haul-count rectangles.
@@ -68,8 +68,8 @@ Same rectangles, simple non-spatial model:
   - 40F7: n_hauls = 74, unpooled_intercept = -0.1408, random_intercept = -0.1399, shrinkage_ratio = 0.994
   - 33F3: n_hauls = 82, unpooled_intercept = 0.0411, random_intercept = 0.0008, shrinkage_ratio = 0.019
   - 38F7: n_hauls = 111, unpooled_intercept = -0.1957, random_intercept = -0.1921, shrinkage_ratio = 0.982
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_partial_pooling.csv
-Saved figure: /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_feasibility_partial_pooling.png
+Saved: ./outputs/h2h3_feasibility_partial_pooling.csv
+Saved figure: ./outputs/figures/h2h3_feasibility_partial_pooling.png
 
 ## 4. Fixed effects: full spatial vs simpler non-spatial comparison
 Descriptive only — NOT a formal model-selection test, and NOT an interpretation of the fishing-pressure or interaction terms as answering H2/H3. Reporting how much fixed-effect estimates and SEs shift with vs without the spatial term:
@@ -82,7 +82,7 @@ Descriptive only — NOT a formal model-selection test, and NOT an interpretatio
   - log_hours_total:phase1989-2000: estimate -0.0102 -> -0.0078 (+23.2%); SE 0.0146 -> 0.0146 (-0.5%)
   - log_hours_total:phase2001-2007: estimate 0.0872 -> 0.0877 (+0.6%); SE 0.0146 -> 0.0145 (-0.8%)
   - log_hours_total:phase2008-2015: estimate 0.0579 -> 0.0581 (+0.4%); SE 0.0145 -> 0.0143 (-0.9%)
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_fixed_effects.csv
+Saved: ./outputs/h2h3_feasibility_fixed_effects.csv
 
 ## Feasibility verdict
 Optimizer-level convergence (both models converge per nlminb, positive-definite Hessian): TRUE.
@@ -92,10 +92,10 @@ PLAIN STATEMENT (per the brief — feasible / feasible only in simplified form /
 This verdict is about model FIT BEHAVIOUR only — it does not interpret, and is not based on, the sign, magnitude, or significance of the fishing-pressure or fishing-pressure x phase coefficients.
 
 ## Outputs
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_fixed_effects.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_variance_components.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_partial_pooling.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_convergence_diagnostics.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_model_objects.rds
-- /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_feasibility_partial_pooling.png
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_run_log.md (this file)
+- ./outputs/h2h3_feasibility_fixed_effects.csv
+- ./outputs/h2h3_feasibility_variance_components.csv
+- ./outputs/h2h3_feasibility_partial_pooling.csv
+- ./outputs/h2h3_feasibility_convergence_diagnostics.csv
+- ./outputs/h2h3_feasibility_model_objects.rds
+- ./outputs/figures/h2h3_feasibility_partial_pooling.png
+- ./outputs/h2h3_feasibility_run_log.md (this file)

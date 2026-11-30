@@ -20,7 +20,7 @@ Context (not an exclusion, just distribution): hauls/rectangle/year across all 5
 Rectangles with no Couce et al. (2020) fishing-hours coverage at all (Skagerrak/Kattegat, eastern English Channel per the known structural exclusion): 32 of 197. Excluded from fishing-pressure-dependent visuals/analysis (D, E) only; included in A-C (haul/biomass/residual visuals do not depend on Couce coverage).
 Rectangles usable_for_fishing_analysis (usable_temporal AND has_couce_coverage), i.e. the D.3/E analysis set: 0 of 197.
 Reconciliation note: this 32-rectangle count is taken over the full 197-rectangle universe used in this script's Section A (any haul, no pre-filter). The briefing's stated '26 rectangles' figure (see outputs/step0_exclusion_counts.csv, outputs/step0_robustness_check.md) is computed over a smaller 187-rectangle universe that Step 0 first restricted to >=5 total hauls pooled across all years (a different, coarser threshold to this script's per-year SPARSE_HAUL_THRESHOLD). The two counts are consistent once that universe difference is accounted for; not re-derived further here.
-Saved rectangle usability flags: /Users/stuartstokeld/north_sea_eeos/outputs/h3_pre_rectangle_usability_flags.csv
+Saved rectangle usability flags: ./outputs/h3_pre_rectangle_usability_flags.csv
 
 ## Section B — predicted vs observed biomass over time
 12069 of 12117 Q1 hauls (99.6%) have a successful EEoS prediction (existing H1 pipeline output, outputs/haul_eeos_predictions.rds); 48 hauls lack B_pred and are excluded from the B/C biomass and residual visuals below. Itemised H1 exclusion reasons are not re-derived here — see outputs/h1_dropout_summary.csv and outputs/h1_filter_exclusions.csv for the existing audit trail.
@@ -41,7 +41,7 @@ D.3: fitted fishing-pressure slope for 0 of 0 usable_for_fishing_analysis rectan
 E restricted to the 0 rectangles flagged usable_for_fishing_analysis (usable_temporal AND has_couce_coverage) — the same rectangle set is used for fishing pressure AND both residual decompositions below, so the three ICC values are directly comparable.
 E.1 fishing-pressure input: 0 rectangle-year rows across 0 rectangles (all available Couce years used, not restricted to qualifying survey years, since Couce coverage is a modelled reconstruction independent of haul sparsity).
 E.2 residual input: 0 rectangle-year rows across 0 rectangles, restricted to qualifying years (n_hauls >= SPARSE_HAUL_THRESHOLD), consistent with A.3/C.3.
-Saved variance decomposition summary (E.1-E.3 combined): /Users/stuartstokeld/north_sea_eeos/outputs/h3_pre_variance_decomposition.csv
+Saved variance decomposition summary (E.1-E.3 combined): ./outputs/h3_pre_variance_decomposition.csv
 ICC values (uninterpreted): 
   - fishing_pressure_hours_total: ICC = NA, n_rectangles = 0, sd_within/sd_between = NA
   - residual_magnitude: ICC = NA, n_rectangles = 0, sd_within/sd_between = NA
@@ -68,7 +68,7 @@ ICC values (uninterpreted):
 - **B.2** SKIPPED — no figure produced (see Section B note above).
 
 ## Outputs
-- /Users/stuartstokeld/north_sea_eeos/outputs/h3_pre_rectangle_usability_flags.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h3_pre_variance_decomposition.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h3_pre_exploration_run_log.md (this file)
-- 9 figures in /Users/stuartstokeld/north_sea_eeos/outputs/figures (h3_pre_*.png)
+- ./outputs/h3_pre_rectangle_usability_flags.csv
+- ./outputs/h3_pre_variance_decomposition.csv
+- ./outputs/h3_pre_exploration_run_log.md (this file)
+- 9 figures in ./outputs/figures (h3_pre_*.png)

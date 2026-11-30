@@ -3,7 +3,7 @@
 Single fit only. Relaxes CAR's forced-global-smoothness assumption by adding an unstructured rectangle intercept alongside adjacency(1|stat_rec). Not a primary-model candidate. No permutation layer.
 
 ## Session
-sessionInfo: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/car_bym_smoothness_check_sessionInfo.txt
+sessionInfo: ./outputs/car_bym_smoothness_check_sessionInfo.txt
 spaMM 4.6.65
 
 ## Inputs
@@ -24,12 +24,12 @@ CAR rho = 0.131292 (admissible [-0.263426, 0.131705]; fraction of upper bound = 
 Interpretation of φ: near 1 → estimated structure is almost fully spatial (global-smoothness end of the spectrum); little support for local IID rectangle intercepts beyond the CAR term.
 
 ## Phase-specific FP_between slopes (BYM)
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/car_bym_smoothness_check_fp_slopes.csv
+Wrote: ./outputs/car_bym_smoothness_check_fp_slopes.csv
   1985-1991: -0.062797 (SE 0.015917; 95% CI [-0.093994, -0.031599]; p = 7.973e-05)
   1992-2001: -0.024352 (SE 0.014719; 95% CI [-0.053202, +0.004497]; p = 0.09804)
   2002-2007: +0.084112 (SE 0.015919; 95% CI [+0.052910, +0.115314]; p = 1.267e-07)
   2008-2015: +0.013256 (SE 0.015114; 95% CI [-0.016368, +0.042879]; p = 0.3805)
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/car_bym_smoothness_check_vs_car.csv
+Wrote: ./outputs/car_bym_smoothness_check_vs_car.csv
 
 ## CAR vs BYM comparison
   1985-1991: CAR -0.0628 (confounded=TRUE) | BYM -0.0628 | Δ=+1.41e-07
@@ -39,5 +39,5 @@ Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/car_bym_smoothness_c
 
 ## Interpretation
 Relaxing CAR's forced global smoothness via a BYM (adjacency + IID) term does not change the H2 conclusion. The estimated mixing proportion φ = 1.0000 sits at the fully-spatial end of the spectrum (IID variance numerically zero), and phase-specific FP_between coefficients match primary CAR to < 1.0e-04. The data do not support extra local unstructured intercepts beyond the CAR term, so the three-confounded / one-clean CAR pattern is not an artifact of forcing global smoothness. Caveat: this check is REML/spaMM BYM, not Bayesian Leroux/BYM2; confounding flags were not re-tested by permutation (per scope).
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/car_bym_smoothness_check_summary.md
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/car_bym_smoothness_check_objects.rds
+Wrote: ./outputs/car_bym_smoothness_check_summary.md
+Wrote: ./outputs/car_bym_smoothness_check_objects.rds

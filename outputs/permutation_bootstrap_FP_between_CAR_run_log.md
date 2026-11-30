@@ -3,14 +3,14 @@
 Rectangle-level permutation of FP_between under the primary CAR within-between model. Destroys the spatial arrangement of the H2 covariate while leaving residual, FP_within, phase_v2, rectangle IDs, and the queen-contiguity adjacency matrix untouched.
 
 ## Session
-sessionInfo written to: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/permutation_bootstrap_FP_between_CAR_sessionInfo.txt
+sessionInfo written to: ./outputs/permutation_bootstrap_FP_between_CAR_sessionInfo.txt
 spaMM 4.6.65
 N_BOOT = 1000; SEED = 42; N_CORES = 1
 
 ## Inputs
 Adjacency: loaded from h2h3_car_adjacency.rds$adjMatrix; confirmed identical to phase_v2_reporting_model_objects.rds$adjMatrix
 adjMatrix dim = 158 x 158; class = matrix/array
-Loaded data from: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2.rds
+Loaded data from: ./outputs/primary_model_v2.rds
 Phase scheme: phase_v2 (column `phase_v2`)
 Phase levels: 1985-1991 | 1992-2001 | 2002-2007 | 2008-2015
 Analysis data: 8938 hauls, 158 rectangles, years 1985–2015
@@ -55,11 +55,11 @@ Phase 2008-2015 FP_between slope: obs=+0.035887; null mean=-0.000028 sd=0.008943
   Interpretation: The CAR spatial intercept and FP_between are competing for the same spatial signal when FP_between's real spatial arrangement is present. The reported H2 effect is at least partly attributable to this overlap, not purely to the fishing-pressure effect itself.
 
 ## Deliverables
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/permutation_bootstrap_FP_between_CAR_results.csv
+Wrote: ./outputs/permutation_bootstrap_FP_between_CAR_results.csv
 Results CSV retains all 1000 iterations (converged + failed); failed not dropped.
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/permutation_bootstrap_FP_between_CAR_null.png
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/permutation_bootstrap_FP_between_CAR_summary.md
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/permutation_bootstrap_FP_between_CAR_objects.rds
+Wrote: ./outputs/figures/permutation_bootstrap_FP_between_CAR_null.png
+Wrote: ./outputs/permutation_bootstrap_FP_between_CAR_summary.md
+Wrote: ./outputs/permutation_bootstrap_FP_between_CAR_objects.rds
 
 ## Headline
 **Headline (phase-specific H2 slopes, phase_v2, CAR):** at least one presented phase-specific `FP_between` slope falls outside its spatial-permutation null 95% interval under the CAR model, indicating that the reported H2 effect depends on the real spatial arrangement of fishing pressure and is at least partly entangled with the CAR spatial term's signal.

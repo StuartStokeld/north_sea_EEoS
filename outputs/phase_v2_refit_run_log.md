@@ -3,11 +3,11 @@
 Refits the primary within-between model with policy-anchored phase breakpoints (1992 / 2002 / 2008) instead of the data-driven structural breaks (1989 / 2001 / 2008). Original `phase` column retained for comparison. No bootstrap or bathymetry logic.
 
 ## Session
-sessionInfo written to: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_refit_sessionInfo.txt
+sessionInfo written to: ./outputs/phase_v2_refit_sessionInfo.txt
 glmmTMB 1.1.14
 
 ## Inputs
-Loaded original primary model: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_wb_model_objects.rds (formula: abs_residual ~ FP_between * phase + FP_within * phase + (1 |      stat_rec)).
+Loaded original primary model: ./outputs/h2h3_wb_model_objects.rds (formula: abs_residual ~ FP_between * phase + FP_within * phase + (1 |      stat_rec)).
 Analysis data: 8938 hauls, 158 rectangles, years 1985–2015.
 Original phase levels: 1985-1988 | 1989-2000 | 2001-2007 | 2008-2015.
 
@@ -36,7 +36,7 @@ Refit elapsed: 0.29 sec.
 Fitted formula: abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 +      (1 | stat_rec)
 
 ## Step 2 — Compare against original model (values from saved fit)
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_vs_original_comparison.csv
+Saved: ./outputs/phase_v2_vs_original_comparison.csv
 
 | Quantity | Original (phase) | Revised (phase_v2) |
 |---|---|---|
@@ -52,7 +52,7 @@ Delta AIC (v2 − original) = -35.347; Delta BIC = -35.347.
 ## Step 3 — BLUP Moran / Geary diagnostic
 No persisted listw RDS exists in outputs/. Reusing the established 158-rectangle queen-contiguity construction from run_h2h3_primary_spatial_autocorr_check.R (ICES DBF SOUTH/WEST grid; style W; zero.policy=TRUE) — identical to the weights that produced the archived original BLUP Moran I ≈ 0.552 / Geary C ≈ 0.441. Not a new weights scheme.
 listw: N=158; n_isolated=0; mean degree=6.911.
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_blup_diagnostic.csv
+Saved: ./outputs/phase_v2_blup_diagnostic.csv
 
 | Model | Moran's I | Geary's C | p (Moran) | p (Geary) | N |
 |---|---|---|---|---|---|
@@ -60,10 +60,10 @@ Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_blup_diagno
 | phase_v2 | 0.4941 | 0.4980 | <0.001 | <0.001 | 158 |
 
 ## Outputs
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2.rds
-- /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_vs_original_comparison.csv
-- /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_blup_diagnostic.csv
-- /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_refit_sessionInfo.txt
-- /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_refit_run_log.md (this file)
+Saved: ./outputs/primary_model_v2.rds
+- ./outputs/phase_v2_vs_original_comparison.csv
+- ./outputs/phase_v2_blup_diagnostic.csv
+- ./outputs/phase_v2_refit_sessionInfo.txt
+- ./outputs/phase_v2_refit_run_log.md (this file)
 
 Note: original `phase` and `h2h3_wb_model_objects.rds` are unchanged. `primary_model_v2.rds` is the policy-anchored primary refit.

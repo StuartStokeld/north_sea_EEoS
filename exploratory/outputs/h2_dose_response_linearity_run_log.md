@@ -3,11 +3,11 @@
 Additive diagnostic only. Does not modify `primary_model_v2` or any downstream Moran / permutation / KNN pipeline. H3 left parametric.
 
 ## Session
-sessionInfo written to: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2_dose_response_linearity_sessionInfo.txt
+sessionInfo written to: ./outputs/h2_dose_response_linearity_sessionInfo.txt
 mgcv 1.9.4
 
 ## Inputs
-Loaded /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2.rds — 10464 hauls, 158 rectangles, years 1985–2015.
+Loaded ./outputs/primary_model_v2.rds — 10464 hauls, 158 rectangles, years 1985–2015.
 phase_v2 levels: 1985-1991 | 1992-2001 | 2002-2007 | 2008-2015
 FP_between (rectangle means): min=6.223, p25=8.100, median=8.966, p75=9.855, max=10.881 (n_unique=158).
 Production formula (unchanged): residual ~ FP_between * phase_v2 + FP_within * phase_v2 + (1 |      stat_rec)
@@ -41,10 +41,10 @@ Model 2: residual ~ phase_v2 + s(FP_between, by = phase_v2, k = K_SMOOTH) +
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 Extracted: Df=8.411, deviance/Chi=7.689, p=7.609e-06
 Production glmmTMB REML AIC (reference only) = 13256.71
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2_dose_response_linearity_model_comparison.csv
+Wrote: ./outputs/h2_dose_response_linearity_model_comparison.csv
 
 ## Per-phase smooth diagnostics
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2_dose_response_linearity_by_phase.csv
+Wrote: ./outputs/h2_dose_response_linearity_by_phase.csv
 Per-phase edf:
   1985-1991: edf=1.001 (Ref.df=1.001); F=2.360; approx p(vs zero)=0.1244; phase_linearity_held=TRUE
   1992-2001: edf=1.000 (Ref.df=1.001); F=1.237; approx p(vs zero)=0.2661; phase_linearity_held=TRUE
@@ -53,12 +53,12 @@ Per-phase edf:
 Note: summary.gam p-values test the smooth against a zero function, not against a linear null. The linearity gate uses edf + nested AIC/anova.
 
 ## Marginal-effect curves
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2_dose_response_linearity_curves.csv
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h2_dose_response_linearity_by_phase.png
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h2_dose_response_linearity_1985_1991.png
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h2_dose_response_linearity_1992_2001.png
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h2_dose_response_linearity_2002_2007.png
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h2_dose_response_linearity_2008_2015.png
+Wrote: ./outputs/h2_dose_response_linearity_curves.csv
+Wrote: ./outputs/figures/h2_dose_response_linearity_by_phase.png
+Wrote: ./outputs/figures/h2_dose_response_linearity_1985_1991.png
+Wrote: ./outputs/figures/h2_dose_response_linearity_1992_2001.png
+Wrote: ./outputs/figures/h2_dose_response_linearity_2002_2007.png
+Wrote: ./outputs/figures/h2_dose_response_linearity_2008_2015.png
 
 ## Decision gate
 Decision flag: NONLINEARITY_DETECTED
@@ -69,5 +69,5 @@ H2 dose-response linearity diagnostic (mgcv, same haul data and (1|stat_rec) str
 
 ### Recommended next step (do not implement here)
 STOP — do not respecify the production model from this script. Review the phase-wise curves (threshold vs saturation vs non-monotonic) before any redesign of the fixed-effect form, phase interaction, or re-running the Moran / permutation / KNN residual pipeline.
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2_dose_response_linearity_summary.md
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2_dose_response_linearity_model_objects.rds
+Wrote: ./outputs/h2_dose_response_linearity_summary.md
+Wrote: ./outputs/h2_dose_response_linearity_model_objects.rds

@@ -27,7 +27,7 @@ Task 3 branch A candidate: promote Spec A (CAR-scoped) as mechanism check.
 
 ## Outputs
 
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/permutation_bootstrap_FP_between_CAR_spec_a_results.csv`
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/permutation_bootstrap_FP_between_CAR_spec_a_summary.md`
-- `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/permutation_bootstrap_FP_between_CAR_vs_CAR_spec_a.csv`
+- `./outputs/permutation_bootstrap_FP_between_CAR_spec_a_results.csv`
+- `./outputs/permutation_bootstrap_FP_between_CAR_spec_a_summary.md`
+- `./outputs/permutation_bootstrap_FP_between_CAR_vs_CAR_spec_a.csv`
 

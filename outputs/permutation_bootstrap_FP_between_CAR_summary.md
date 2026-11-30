@@ -22,7 +22,7 @@ The superseded RE `(1 | stat_rec)` bootstrap is archived at
 - Runtime: 150.5 sec (0.15 sec/replicate; 2.51 min total)
 - Rectangles: 158; hauls: 8938
 - Observed CAR source: `primary_model_v2.rds$fit_wb_car_v2`
-- adjMatrix source: `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_car_adjacency.rds`
+- adjMatrix source: `./outputs/h2h3_car_adjacency.rds`
 
 ### Matched permutation procedure
 
@@ -113,8 +113,8 @@ Per-target statements:
 
 ## Outputs
 
-- Results CSV: `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/permutation_bootstrap_FP_between_CAR_results.csv`
-- Null figure: `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/permutation_bootstrap_FP_between_CAR_null.png`
-- Run log: `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/permutation_bootstrap_FP_between_CAR_run_log.md`
-- Session info: `/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/permutation_bootstrap_FP_between_CAR_sessionInfo.txt`
+- Results CSV: `./outputs/permutation_bootstrap_FP_between_CAR_results.csv`
+- Null figure: `./outputs/figures/permutation_bootstrap_FP_between_CAR_null.png`
+- Run log: `./outputs/permutation_bootstrap_FP_between_CAR_run_log.md`
+- Session info: `./outputs/permutation_bootstrap_FP_between_CAR_sessionInfo.txt`
 
