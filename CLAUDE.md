@@ -28,17 +28,26 @@ EEoS Python implementation: [micbru/equation_of_state](https://github.com/micbru
 
 ## Headline results (presented)
 
-> **Superseded pending interpretation after DataType fix (Nov 2026).** The figures below are from the
-> pipeline before the DATRAS haul-effort fix (branch `fix/haul-effort-datatype`): DataType C counts
-> (per hour) were used as raw counts and hauls of any duration were kept. Old vs exactly-30-min (primary)
-> vs 26–34-min (sensitivity) results: `outputs/effort_fix_comparison.md`. Current sample sizes are under
-> *Key scientific conventions → haul selection* below. The text is kept unchanged until it is re-interpreted.
+> **Current numbers: B2** (branch `fix/audit-data-definitions`, Nov 2026): effort-aligned exactly-30-min hauls,
+> in-house B_obs (Σ raw count × a·L^b from DATRAS HL, the same rows and FishBase 26.06 table as E), H2/H3 response
+> |ln B_obs − ln B_pred|. Full statistics with sources: `outputs/results_stats_B2.md`. Interpretation pending
+> supervisor sign-off; the narrative docs in `display_discussion/` still describe earlier runs.
 
-**H1** (n = 12,069 hauls): EEoS does **not** predict absolute haul biomass.  
-`log_r² = −0.223` (worse than mean) vs productivity 1:1 baseline `0.736`; `cor² = 0.926` with systematic **~3.7–4.1× overprediction** that grows with biomass magnitude. Relative productivity-ratio structure resembles Harte’s “disturbed systems.” Dominance / “big shoals” is a second, smaller failure source.
+**H1** (n = 10,399 hauls, 194 rectangles): EEoS does **not** predict absolute haul biomass on the strict 1:1 line,
+but it tracks relative biomass closely. 1:1 log R² = **0.563** (productivity 1:1 baseline 0.400); Pearson r² = 0.982;
+median B_pred/B_obs = **2.15** (99.2% of hauls over-predicted; the offset grows with biomass, 1.66× → 2.87× from the
+lowest to the highest B_obs quartile); bias-removed R² = 0.941. Null (uniform ln B_obs): median log R² −1.43, p ≤ 0.001.
+Measured-catch-weight check (38% of hauls reliable): weighed/modelled B_obs median 0.98, r² 0.99
+(`outputs/h1_measured_weight_check/`).
 
-**H2/H3** (shared model; n = 10,464 hauls, 158 rectangles): within-between fishing-pressure decomposition, one shared biomass-free CAR model for H2 and H3; policy-anchored phases **1992 / 2002 / 2008** (`phase_v2`: 1985–1991 / 1992–2001 / 2002–2007 / 2008–2015).  
-Neither H2 nor H3 shows a single uniform disturbance signal. Marginal R² ≈ **0.051**. Fishing pressure × phase effects flip direction across periods.
+**H2/H3** (one shared CAR model; n = 8,938 hauls, 158 rectangles; `phase_v2` 1985–1991 / 1992–2001 / 2002–2007 /
+2008–2015): no single uniform disturbance signal. Bonferroni-significant: H2 FP_between 2008–2015 (+0.036,
+p_bonf 0.008); H3 FP_within 1985–1991 (+0.029, p_bonf 0.004) and 2008–2015 (−0.023, p_bonf 0.011). Signs flip
+across phases. Marginal R² ≈ **0.022**, conditional 0.297; CAR ρ = 0.131 sits at its upper bound (0.1317).
+
+Earlier runs, for reference: pre-effort-fix H1 n = 12,069 (log R² −0.223, ~3.7–4.1× over-prediction), H2/H3
+10,464 hauls; Branch A H1 n = 10,123 (log R² 0.655), H2/H3 8,665. Comparisons: `outputs/effort_fix_comparison.md`,
+`outputs/audit_fix_comparison.md`.
 
 Narrative one-pager: `display_discussion/One page read me.md`  
 Live script / output list: `outputs/live_pipeline_run_log.md`  
@@ -86,6 +95,7 @@ Rscript pipeline/run_h1_harte_baseline.R
 Rscript pipeline/run_h1_lne_reference.R
 Rscript pipeline/run_h1_null_model.R
 Rscript pipeline/run_pipeline_diagnostics.R
+Rscript pipeline/run_h1_measured_weight_check.R   # weighed catch vs modelled B_obs (needs the raw DATRAS CSV)
 ```
 
 ### H2/H3 primary + methods robustness
@@ -102,6 +112,14 @@ Rscript --vanilla pipeline/run_h2h3_rectangle_subsampling_car_refit.R
 Rscript --vanilla pipeline/build_knn_spatial_weights.R
 Rscript --vanilla pipeline/run_h2h3_spec_a_car_identifiability.R
 Rscript --vanilla pipeline/permutation_bootstrap_FP_between_CAR_spec_a.R
+```
+
+### Figures (after the pipeline)
+
+`figures/` holds presentation-only scripts that read pipeline outputs (no analysis); they write to `figures/output/`.
+
+```bash
+for f in figures/*.R; do Rscript "$f"; done   # e.g. Figure S1: fig_S_measured_vs_modelled.R
 ```
 
 Variants (Branch B, `fix/audit-data-definitions`): set before every script of a run.
@@ -138,8 +156,8 @@ Archived (SEM, Spec B, RE Spec A, anisotropy, etc.): `exploratory/`.
 | Headline productivity baseline | `E_calibrated = E × m_min` (not raw `E_raw`) |
 | Survey | NS-IBTS Q1, years 1985–2015 |
 | Haul selection (effort alignment) | DATRAS HL joined to HH haul records; keep `HaulVal == "V"`, DataType C/R/P/S, and **`HaulDur == 30` exactly (primary)**. Sensitivity: 26–34 min (`EEOS_HAUL_DUR_MIN=26 EEOS_HAUL_DUR_MAX=34`). Constants in `pipeline/R/datras_constants.R` |
-| Count conversion | Raw count per length bin = `HLNoAtLngt × SubFactor × f`, `f = HaulDur/60` for DataType C (counts reported per hour; SubFactor = 1), `f = 1` for R/P/S. No rescaling to a common duration (S cannot be rescaled); `B_obs` (FishGlob raw haul weight) unchanged |
-| Sample sizes (exactly 30 min) | H1 **10,128** hauls (C 8,493 / R 1,543 / P 92); H2/H3 **8,670** hauls, 158 rectangles. 26–34 sensitivity: 11,027 / 9,482. Pre-fix: 12,069 / 10,464 |
+| Count conversion | Raw count per length bin = `HLNoAtLngt × SubFactor × f`, `f = HaulDur/60` for DataType C (counts reported per hour; SubFactor = 1), `f = 1` for R/P/S. No rescaling to a common duration (S cannot be rescaled). B2 `B_obs` = Σ raw count × a·L^b from the same bins (FishGlob raw haul weight only in the B1 sensitivity, `EEOS_BOBS_SOURCE=fishglob`) |
+| Sample sizes (B2, exactly 30 min) | H1 **10,399** hauls (C 8,767 / R 1,540 / P 92), 194 rectangles; H2/H3 **8,938** hauls, 158 rectangles. Branch A: 10,123 / 8,665. 26–34 sensitivity (before the audit fixes, not re-run): 11,027 / 9,482. Pre-fix: 12,069 / 10,464 |
 | Fishing pressure | Couce et al. rectangle-year trawling hours |
 | H2 term | `FP_between` — rectangle long-run mean fishing pressure |
 | H3 term | `FP_within` — year deviation from that rectangle’s mean |
@@ -218,10 +236,11 @@ Details: `local_env_upload_28-7/README.md`.
 
 | Workstream | Status |
 |------------|--------|
-| DATRAS DataType / haul-duration fix | Pipeline re-run Nov 2026 (exactly 30 min primary; 26–34 sensitivity); results pending interpretation — `outputs/effort_fix_comparison.md` |
-| H1 haul-level EEoS | Re-run after DataType fix; interpretation pending |
+| DATRAS DataType / haul-duration fix | Done (exactly 30 min primary); 26–34 sensitivity not re-run after the audit fixes — `outputs/effort_fix_comparison.md` |
+| Audit fixes A (code) + B (data definitions, B2) | Full pipeline re-run on B2 into `outputs/` (Nov 2026); PRs open, awaiting supervisor sign-off — `outputs/audit_fix_comparison.md`, `outputs/results_stats_B2.md` |
+| H1 haul-level EEoS | Re-run on B2; interpretation pending (figures 1–3 to regenerate) |
 | H2 rectangle SEM (earlier) | Complete; fishing not robust after spatial correction; biomass confound documented |
-| H2/H3 within-between (primary) | Re-run after DataType fix; interpretation pending |
+| H2/H3 within-between (primary) | Re-run on B2; interpretation pending (ρ at its upper bound) |
 | Zone schemes / blended-term + GAM | Superseded → `exploratory/` |
 
 ---

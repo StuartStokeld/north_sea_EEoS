@@ -1,20 +1,19 @@
-item,value,detail
-input run,NA,outputs/variants/B2
-hauls in H1,10399,NA
-hauls with complete measured weight (n),5270,NA
-hauls with complete measured weight (%),50.67794980286566,NA
-complete % DE,45.981308411214954,984 of 2140
-complete % DK,68.08510638297872,704 of 1034
-complete % FR,76.10520425293788,1360 of 1787
-complete % GB,19.48955916473318,84 of 431
-complete % GB-SCT,10.279329608938548,92 of 895
-complete % NL,15.583700440528634,283 of 1816
-complete % NO,79.97946611909651,779 of 974
-complete % SE,74.43267776096823,984 of 1322
-hauls in x10 blocks,90,"4 country-years; NO 2010,2011,2014,2015"
-hauls in x100 blocks,1262,"66 country-years; DE 1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003; DK 1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999; GB 1985,1986,1987,1988,1989,1990,2001,2002,2003; NO 1989,1990,1991,1992,1993,1994,1995,1996,1998,1999,2000,2001,2002; SE 1985,1986,1987,1988,1989,1990,1993,1994,1995,1996,1997,1998,1999,2000,2001"
-ok hauls,3918,NA
-ok: median B_meas/B_obs,0.9816582407739896,NA
-ok: 5% B_meas/B_obs,0.8546017839262499,NA
-ok: 95% B_meas/B_obs,1.1257219879938924,NA
-ok: Pearson r2 ln B_meas vs ln B_obs,0.9901762725647393,NA
+section,item,n,pct_of_H1_hauls,value,detail
+input,input run,NA,NA,NA,outputs
+hauls,H1 hauls,10399,100,NA,NA
+hauls,incomplete weighed catch,5129,49.32205019713434,NA,NA
+hauls,"complete, flagged block x10",90,0.8654678334455236,NA,"4 country-years; NO 2010,2011,2014,2015"
+hauls,"complete, flagged block x100",1262,12.135782286758342,NA,"66 country-years; DE 1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003; DK 1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999; GB 1985,1986,1987,1988,1989,1990,2001,2002,2003; NO 1989,1990,1991,1992,1993,1994,1995,1996,1998,1999,2000,2001,2002; SE 1985,1986,1987,1988,1989,1990,1993,1994,1995,1996,1997,1998,1999,2000,2001"
+hauls,complete and reliable (ok),3918,37.67669968266179,NA,NA
+ok hauls,median B_meas/B_obs,NA,NA,0.9816582407739896,NA
+ok hauls,5% B_meas/B_obs,NA,NA,0.8546017839262499,NA
+ok hauls,95% B_meas/B_obs,NA,NA,1.1257219879938924,NA
+ok hauls,Pearson r2 ln B_meas vs ln B_obs,NA,NA,0.9901762725647393,NA
+complete weighed catch by country,DE,984,9.462448312337726,45.981308411214954,% of the country's 2140 H1 hauls
+complete weighed catch by country,DK,704,6.769881719396095,68.08510638297872,% of the country's 1034 H1 hauls
+complete weighed catch by country,FR,1360,13.078180594287913,76.10520425293788,% of the country's 1787 H1 hauls
+complete weighed catch by country,GB,84,0.8077699778824887,19.48955916473318,% of the country's 431 H1 hauls
+complete weighed catch by country,GB-SCT,92,0.8847004519665352,10.279329608938548,% of the country's 895 H1 hauls
+complete weighed catch by country,NL,283,2.7214155207231463,15.583700440528634,% of the country's 1816 H1 hauls
+complete weighed catch by country,NO,779,7.491104913934032,79.97946611909651,% of the country's 974 H1 hauls
+complete weighed catch by country,SE,984,9.462448312337726,74.43267776096823,% of the country's 1322 H1 hauls

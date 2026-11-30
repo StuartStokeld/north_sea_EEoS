@@ -52,6 +52,7 @@ Archived scripts/outputs: [`../exploratory/`](../exploratory/).
 | 2a′ | `run_h1_presentation_figures.R` | `figures/h1_presentation_*.png` — **stale** (not re-run after DataType fix) |
 | 2b | `run_h1_lne_reference.R` | `h1_model_comparison.csv`, `h1_lne_coefficients.csv` |
 | 3 | `run_h1_null_model.R` | `null_summary.rds`, `null_distribution_summary.csv` |
+| 4 | `run_h1_measured_weight_check.R` | `h1_measured_weight_check/` (`summary.csv`, `h1_metrics.csv`, `per_haul.csv`, `country_year_blocks.csv`): weighed catch (`CatCatchWgt`) vs modelled B_obs, ×10 / ×100 unit flags; needs the raw 9 Nov DATRAS CSV |
 | — | `explore_h1_catchability_scaling.R` | `h1_catchability_*.csv` — **stale** |
 | — | `explore_h1_haul_dominance.R` / `explore_h1_dominance_partial_r2.R` | `h1_dominance_*.csv` — **stale** (`explore_h1_haul_dominance.R` still builds counts from unaligned HL) |
 | — | `run_h1_dropout_diagnosis.R` / `run_pipeline_diagnostics.R` | dropout / audit tables |
@@ -62,6 +63,7 @@ Rscript pipeline/build_eeos_predictions.R
 Rscript pipeline/run_h1_harte_baseline.R
 Rscript pipeline/run_h1_lne_reference.R
 Rscript pipeline/run_h1_null_model.R
+Rscript pipeline/run_h1_measured_weight_check.R
 ```
 
 ### H2/H3 inputs → primary → robustness
@@ -97,6 +99,19 @@ Rscript --vanilla pipeline/permutation_bootstrap_FP_between_CAR_spec_a.R
 ```
 
 Use `Rscript --vanilla` for glmmTMB / spaMM scripts.
+
+### Figures (after the pipeline)
+
+`figures/` (repo root) holds presentation-only scripts: they read pipeline outputs, do no analysis, and write to
+`figures/output/`.
+
+```bash
+for f in figures/*.R; do Rscript "$f"; done
+```
+
+| Script | Reads | Writes |
+|---|---|---|
+| `figures/fig_S_measured_vs_modelled.R` | `outputs/h1_measured_weight_check/per_haul.csv` | `figures/output/fig_S_measured_vs_modelled.png`, `.pdf` (Figure S1) |
 
 **Stale after the DataType fix:** scripts marked **stale** above (and `fig_state_variable_distributions.R`)
 were not re-run on branch `fix/haul-effort-datatype`; their outputs still describe the pre-fix haul set.

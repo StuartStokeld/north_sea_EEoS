@@ -12,11 +12,13 @@
 #    - complete hauls only: every taxon/category has a valid weight (not NA, not -9, > 0).
 # 2. Units: per country-year median(B_meas / B_obs) over complete hauls -> ok, x10 (0.05-0.2) or x100 (< 0.05).
 #    Nothing is dropped here except in the metrics, which use the ok hauls.
-# 3. Outputs to outputs/h1_measured_weight_check/: summary.csv, h1_metrics.csv, per_haul.csv, country_year_blocks.csv,
-#    figure_S_measured_vs_modelled.png.
+# 3. Outputs to outputs/h1_measured_weight_check/: summary.csv (haul breakdown as n and % of H1 hauls: incomplete;
+#    complete in an x10 / x100 block; complete and ok; ratio statistics on ok hauls), h1_metrics.csv (ok hauls),
+#    per_haul.csv (B_meas, B_obs, ratio, unit_flag; read by figures/fig_S_measured_vs_modelled.R),
+#    country_year_blocks.csv. The figure is drawn by figures/fig_S_measured_vs_modelled.R.
 #
-# Run from the repo root (B2): EEOS_OUTPUT_DIR=outputs/variants/B2 Rscript pipeline/run_h1_measured_weight_check.R
-suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(readr); library(ggplot2) })
+# Run from the repo root after the H1 scripts: Rscript pipeline/run_h1_measured_weight_check.R
+suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(readr) })
 for (f in c("h1_common.R", "datras_constants.R", "datras_hl_helpers.R", "datras_state_helpers.R",
             "datras_csv_import.R", "datras_hh_helpers.R")) source(file.path("pipeline", "R", f))
 
@@ -27,7 +29,7 @@ X10_MAX <- 0.2; X100_MAX <- 0.05
 
 pred <- readRDS(file.path(in_dir, "haul_eeos_predictions.rds"))
 if (!"B_obs_source" %in% names(pred) || !all(pred$B_obs_source == "inhouse"))
-  stop("Expected a B2 run (in-house B_obs) in ", in_dir, "; set EEOS_OUTPUT_DIR=outputs/variants/B2")
+  stop("Expected a B2 run (in-house B_obs) in ", in_dir, "; run the default (B2) pipeline first")
 
 # ---- S/N/E taxa per haul (same alignment, row filters and LW lookup as B2) -- from measured_bobs_sensitivity.R ----
 al <- suppressMessages(load_aligned_hl("."))
@@ -80,31 +82,34 @@ write_csv(cy, file.path(out, "country_year_blocks.csv"))
 h <- h %>% left_join(cy %>% select(Country, year, unit_flag), by = c("Country", "year"))
 write_csv(h, file.path(out, "per_haul.csv"))
 
-# ---- 3a. summary.csv ------------------------------------------------------------------------------------------------
-row <- function(item, value, detail = NA_character_) tibble(item = item, value = value, detail = detail)
+# ---- 3a. summary.csv: haul breakdown (n, % of H1 hauls), then ratio statistics on the ok hauls ------------------
 cmp <- h %>% filter(complete)
 ok <- cmp %>% filter(unit_flag == "ok")
-by_cty <- h %>% group_by(Country) %>% summarise(n = n(), n_c = sum(complete), .groups = "drop")
+n_h1 <- nrow(h)
+row <- function(section, item, n = NA_integer_, value = NA_real_, detail = NA_character_)
+  tibble(section = section, item = item, n = n, pct_of_H1_hauls = 100 * n / n_h1, value = value, detail = detail)
 blk <- function(flag) {
   b <- cy %>% filter(unit_flag == flag)
   yrs <- b %>% group_by(Country) %>% summarise(y = paste(year, collapse = ","), .groups = "drop")
-  row(sprintf("hauls in %s blocks", flag), sum(b$complete_hauls),
-      sprintf("%d country-years; %s", nrow(b), paste0(yrs$Country, " ", yrs$y, collapse = "; ")))
+  row("hauls", sprintf("complete, flagged block %s", flag), sum(b$complete_hauls),
+      detail = sprintf("%d country-years; %s", nrow(b), paste0(yrs$Country, " ", yrs$y, collapse = "; ")))
 }
+by_cty <- h %>% group_by(Country) %>% summarise(n = n(), n_c = sum(complete), .groups = "drop")
 summary_tbl <- bind_rows(
-  row("input run", NA, sub(paste0("^", normalizePath("."), "/"), "", in_dir)),
-  row("hauls in H1", nrow(h)),
-  row("hauls with complete measured weight (n)", nrow(cmp)),
-  row("hauls with complete measured weight (%)", 100 * nrow(cmp) / nrow(h)),
-  bind_rows(lapply(seq_len(nrow(by_cty)), function(i)
-    row(sprintf("complete %% %s", by_cty$Country[i]), 100 * by_cty$n_c[i] / by_cty$n[i],
-        sprintf("%d of %d", by_cty$n_c[i], by_cty$n[i])))),
+  row("input", "input run", detail = sub("^\\./", "", sub(paste0("^", normalizePath("."), "/"), "", in_dir))),
+  row("hauls", "H1 hauls", n_h1),
+  row("hauls", "incomplete weighed catch", sum(!h$complete)),
   blk("x10"), blk("x100"),
-  row("ok hauls", nrow(ok)),
-  row("ok: median B_meas/B_obs", median(ok$ratio)),
-  row("ok: 5% B_meas/B_obs", unname(quantile(ok$ratio, 0.05))),
-  row("ok: 95% B_meas/B_obs", unname(quantile(ok$ratio, 0.95))),
-  row("ok: Pearson r2 ln B_meas vs ln B_obs", cor(log(ok$B_meas), log(ok$B_obs))^2))
+  row("hauls", "complete and reliable (ok)", nrow(ok)),
+  row("ok hauls", "median B_meas/B_obs", value = median(ok$ratio)),
+  row("ok hauls", "5% B_meas/B_obs", value = unname(quantile(ok$ratio, 0.05))),
+  row("ok hauls", "95% B_meas/B_obs", value = unname(quantile(ok$ratio, 0.95))),
+  row("ok hauls", "Pearson r2 ln B_meas vs ln B_obs", value = cor(log(ok$B_meas), log(ok$B_obs))^2),
+  bind_rows(lapply(seq_len(nrow(by_cty)), function(i)
+    row("complete weighed catch by country", by_cty$Country[i], by_cty$n_c[i],
+        value = 100 * by_cty$n_c[i] / by_cty$n[i], detail = sprintf("%% of the country's %d H1 hauls", by_cty$n[i])))))
+hb <- summary_tbl %>% filter(section == "hauls", item != "H1 hauls")
+stopifnot(sum(hb$n) == n_h1)   # incomplete + x10 + x100 + ok = all H1 hauls
 write_csv(summary_tbl, file.path(out, "summary.csv"))
 
 # ---- 3b. h1_metrics.csv (ok hauls) ----------------------------------------------------------------------------------
@@ -114,32 +119,8 @@ h1m <- function(obs, prd, label) {
          mean_log_bias = mean(lo - lp), median_B_pred_over_B_obs = median(prd / obs))
 }
 metrics <- bind_rows(h1m(ok$B_meas, ok$B_pred, "B_meas (measured catch weight)"),
-                     h1m(ok$B_obs, ok$B_pred, "B_obs (B2 in-house), same hauls"))
+                     h1m(ok$B_obs, ok$B_pred, "B_obs (in-house, modelled), same hauls"))
 write_csv(metrics, file.path(out, "h1_metrics.csv"))
-
-# ---- 3c. Figure -----------------------------------------------------------------------------------------------------
-cols <- c(ok = "#4269d0", x10 = "#efb118", x100 = "#ff725c")
-lab <- c(ok = sprintf("ok (n = %s)", format(sum(cmp$unit_flag == "ok"), big.mark = ",")),
-         x10 = sprintf("x10 block (n = %s)", format(sum(cmp$unit_flag == "x10"), big.mark = ",")),
-         x100 = sprintf("x100 block (n = %s)", format(sum(cmp$unit_flag == "x100"), big.mark = ",")))
-fd <- cmp %>% mutate(unit_flag = factor(unit_flag, levels = names(cols)))
-pa <- ggplot(fd, aes(log10(B_obs), log10(B_meas), colour = unit_flag)) +
-  geom_abline(slope = 1, intercept = 0, colour = "grey30", linewidth = 0.4) +
-  geom_point(size = 0.7, alpha = 0.5, stroke = 0) +
-  scale_colour_manual(values = cols, labels = lab, name = NULL, drop = FALSE) +
-  coord_equal() +
-  labs(tag = "a", x = expression(log[10]~B[obs]~"(g, modelled from lengths)"),
-       y = expression(log[10]~B[meas]~"(g, measured catch weight)")) +
-  guides(colour = "none")   # one shared legend (panel b)
-pb <- ggplot(fd, aes(log10(ratio), fill = unit_flag)) +
-  geom_histogram(binwidth = 0.025, boundary = 0, position = "stack") +
-  geom_vline(xintercept = c(0, -1, -2), linetype = "dashed", colour = "grey30", linewidth = 0.4) +
-  scale_fill_manual(values = cols, labels = lab, name = NULL, drop = FALSE) +
-  labs(tag = "b", x = expression(log[10](B[meas]/B[obs])), y = "Hauls")
-th <- theme_classic(base_size = 10) + theme(legend.position = "bottom")
-ggsave(file.path(out, "figure_S_measured_vs_modelled.png"),
-       patchwork::wrap_plots(pa + th, pb + th, ncol = 2) + patchwork::plot_layout(guides = "collect") &
-         theme(legend.position = "bottom"), width = 10, height = 5.2, dpi = 300)
 
 options(width = 200)
 print(as.data.frame(summary_tbl), digits = 4)

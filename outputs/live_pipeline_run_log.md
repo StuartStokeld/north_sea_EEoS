@@ -3,8 +3,25 @@
 Scripts that produce **presented** results (methods model list).
 Superseded work: [`exploratory/`](../exploratory/).
 
-Updated: 2026-11-10 (DATRAS DataType / haul-duration fix; primary = hauls of exactly 30 min).
+Updated: 2026-11-30 (audit fixes A + B: full live pipeline re-run on B2 into `outputs/`).
+Previous: 2026-11-10 (DATRAS DataType / haul-duration fix; primary = hauls of exactly 30 min).
 Previous: 2026-08-19 (H3 reported from CAR; H2/H3 share `wb_car_v2`).
+
+---
+
+## Audit fixes A + B, B2 (branches `fix/audit-code-bugs`, `fix/audit-data-definitions`, 2026-11-30)
+
+Tracked `outputs/` now hold **B2**: in-house B_obs (Σ raw count × a·L^b from the same DATRAS HL rows and FishBase
+26.06 table as E), H2/H3 response |ln B_obs − ln B_pred|. All live scripts in the CLAUDE.md order were re-run with
+default settings (17 scripts, exit 0) and match the B2 variant run (`outputs/variants/B2/`, local) exactly.
+
+- Samples: H1 10,399 hauls (194 rectangles); H2/H3 8,938 hauls, 158 rectangles.
+- Statistics with sources: [`results_stats_B2.md`](results_stats_B2.md); comparison current / A / B2:
+  [`audit_fix_comparison.md`](audit_fix_comparison.md).
+- New H1 check: `pipeline/run_h1_measured_weight_check.R` → `h1_measured_weight_check/` (weighed catch vs
+  modelled B_obs; 38% of H1 hauls reliable). Figure S1: `figures/fig_S_measured_vs_modelled.R` →
+  `figures/output/` (presentation-only scripts live in `figures/`).
+- Stale on B2: H1 presentation figures (figures 1–3) and the scripts listed as stale below.
 
 ---
 
@@ -55,12 +72,13 @@ C counts per hour) and must not be read as current:
 | `pipeline/import_datras_hh.R` | HH haul records → `datras_hh_raw.rds` (only if missing) |
 | `pipeline/validate_haul_effort_alignment.R` | Effort-alignment checks → `datras_effort_validation/` (optional) |
 | `pipeline/build_datras_state_variables.R` | HL→HH effort alignment; S, N, E_raw, m_min |
-| `pipeline/build_eeos_predictions.R` | FishGlob join + EEoS B_pred + residuals |
+| `pipeline/build_eeos_predictions.R` | B_obs (in-house by default; FishGlob with `EEOS_BOBS_SOURCE=fishglob`) + EEoS B_pred + residuals |
 | `pipeline/run_h1_harte_baseline.R` | Unfitted EEoS + productivity 1:1 + Harte Fig. 2 |
 | `pipeline/run_h1_presentation_figures.R` | Presentation figures — **stale** |
 | `pipeline/fig_state_variable_distributions.R` | Methods 4-panel S/N/E/B_obs distributions — **stale** |
 | `pipeline/run_h1_lne_reference.R` | ln(E) OLS + model comparison |
 | `pipeline/run_h1_null_model.R` | Uniform-draw null |
+| `pipeline/run_h1_measured_weight_check.R` | Weighed catch (`CatCatchWgt`) vs modelled B_obs on the H1 hauls; ×10 / ×100 unit flags; H1 metrics on reliable hauls → `h1_measured_weight_check/` |
 | `pipeline/explore_h1_catchability_scaling.R` | Quartile ratios / scalar reject — **stale** |
 | `pipeline/explore_h1_haul_dominance.R` | D + size_CV — **stale** |
 | `pipeline/explore_h1_dominance_partial_r2.R` | Partial R² beyond biomass — **stale** |
