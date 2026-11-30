@@ -54,6 +54,7 @@ Hypothesis notes: `display_discussion/H2_results_draft.md`, `H3_results_draft.md
 | `pipeline/` | **Live** H1 + H2/H3 scripts and helpers |
 | `outputs/` | Live results (RDS, CSV, figures) + `live_pipeline_run_log.md` |
 | `display_discussion/` | Design docs, results drafts, presentation figures |
+| `figures/` | Presentation-only figure scripts that read pipeline outputs (no analysis); images in `figures/output/` |
 | `exploratory/` | **Superseded** work — do not treat as presented results |
 | `H1_results/` | Shareable H1 package for supervisors |
 | `supplementary/` | Legacy notebooks / one-off tools |
