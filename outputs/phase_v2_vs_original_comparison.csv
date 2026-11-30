@@ -1,8 +1,8 @@
 quantity,note,original_phase,revised_phase_v2
-FP_between_coef,reference-phase main effect (orig 1985-1988; v2 1985-1991),-0.015343759728029633,-0.016667566591438032
-FP_between_SE,SE of FP_between reference-phase main effect,0.012687103730013933,0.01118035738263493
-FP_within_coef,reference-phase main effect (orig 1985-1988; v2 1985-1991),0.015738382874495516,0.010324378170539007
-FP_within_SE,SE of FP_within reference-phase main effect,0.011643503846062345,0.00934449929822112
-AIC,Akaike information criterion (REML),1647.8998940897081,1574.0173412366132
-BIC,Bayesian information criterion (REML),1746.838554919804,1672.956002066709
-rectangle_RE_variance,VarCorr (1|stat_rec) intercept variance,0.017659563544338872,0.017820939756201852
+FP_between_coef,reference-phase main effect (phase_v2 reference 1985-1991; original-phase column: 1985-1988),-0.01628515714117274,-0.015393148846436059
+FP_between_SE,SE of FP_between reference-phase main effect (phase_v2 reference 1985-1991),0.01215884975008348,0.010995858991459058
+FP_within_coef,reference-phase main effect (phase_v2 reference 1985-1991; original-phase column: 1985-1988),0.028052002375286267,0.03027516953727282
+FP_within_SE,SE of FP_within reference-phase main effect (phase_v2 reference 1985-1991),0.010583689464652806,0.008694002459954102
+AIC,Akaike information criterion (REML),1383.6411837832952,1348.2944637219432
+BIC,Bayesian information criterion (REML),1483.0141235962028,1447.6674035348508
+rectangle_RE_variance,VarCorr (1|stat_rec) intercept variance,0.017652186960234056,0.01769659966008218

@@ -8,7 +8,7 @@ glmmTMB 1.1.14
 
 ## Inputs
 Loaded original primary model: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_wb_model_objects.rds (formula: abs_residual ~ FP_between * phase + FP_within * phase + (1 |      stat_rec)).
-Analysis data: 8665 hauls, 158 rectangles, years 1985–2015.
+Analysis data: 8938 hauls, 158 rectangles, years 1985–2015.
 Original phase levels: 1985-1988 | 1989-2000 | 2001-2007 | 2008-2015.
 
 ## phase_v2 definition (policy-anchored)
@@ -24,7 +24,7 @@ Anchors: pre-reform baseline; 1992 CFP reform; 2002 CFP reform (in force Jan 200
   year 2008 → phase_v2 2008-2015 (expected 2008-2015) OK
 
 ### Phase sizes (expect roughly 7 / 10 / 6 / 8 years)
-  1985-1991: n_years=7, n_obs=2191 (years 1985–1991)
+  1985-1991: n_years=7, n_obs=2464 (years 1985–1991)
   1992-2001: n_years=10, n_obs=2683 (years 1992–2001)
   2002-2007: n_years=6, n_obs=1744 (years 2002–2007)
   2008-2015: n_years=8, n_obs=2047 (years 2008–2015)
@@ -32,7 +32,7 @@ Anchors: pre-reform baseline; 1992 CFP reform; 2002 CFP reform (in force Jan 200
 ## Step 1 — Refit primary model with phase_v2
 Target formula: abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + (1 | stat_rec) [REML]
 Note: stats::update(. ~ . - phase + phase_v2) leaves interaction terms on the old `phase` factor; refitting explicitly with the full formula.
-Refit elapsed: 0.25 sec.
+Refit elapsed: 0.29 sec.
 Fitted formula: abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 +      (1 | stat_rec)
 
 ## Step 2 — Compare against original model (values from saved fit)
@@ -40,14 +40,14 @@ Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_vs_original
 
 | Quantity | Original (phase) | Revised (phase_v2) |
 |---|---|---|
-| FP_between_coef | -0.0153438 | -0.0166676 |
-| FP_between_SE | 0.0126871 | 0.0111804 |
-| FP_within_coef | 0.0157384 | 0.0103244 |
-| FP_within_SE | 0.0116435 | 0.0093445 |
-| AIC | 1647.9 | 1574.02 |
-| BIC | 1746.84 | 1672.96 |
-| rectangle_RE_variance | 0.0176596 | 0.0178209 |
-Delta AIC (v2 − original) = -73.883; Delta BIC = -73.883.
+| FP_between_coef | -0.0162852 | -0.0153931 |
+| FP_between_SE | 0.0121588 | 0.0109959 |
+| FP_within_coef | 0.028052 | 0.0302752 |
+| FP_within_SE | 0.0105837 | 0.008694 |
+| AIC | 1383.64 | 1348.29 |
+| BIC | 1483.01 | 1447.67 |
+| rectangle_RE_variance | 0.0176522 | 0.0176966 |
+Delta AIC (v2 − original) = -35.347; Delta BIC = -35.347.
 
 ## Step 3 — BLUP Moran / Geary diagnostic
 No persisted listw RDS exists in outputs/. Reusing the established 158-rectangle queen-contiguity construction from run_h2h3_primary_spatial_autocorr_check.R (ICES DBF SOUTH/WEST grid; style W; zero.policy=TRUE) — identical to the weights that produced the archived original BLUP Moran I ≈ 0.552 / Geary C ≈ 0.441. Not a new weights scheme.
@@ -56,8 +56,8 @@ Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/phase_v2_blup_diagno
 
 | Model | Moran's I | Geary's C | p (Moran) | p (Geary) | N |
 |---|---|---|---|---|---|
-| original_phase | 0.5075 | 0.4746 | <0.001 | <0.001 | 158 |
-| phase_v2 | 0.5097 | 0.4719 | <0.001 | <0.001 | 158 |
+| original_phase | 0.4942 | 0.4984 | <0.001 | <0.001 | 158 |
+| phase_v2 | 0.4941 | 0.4980 | <0.001 | <0.001 | 158 |
 
 ## Outputs
 Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/primary_model_v2.rds
