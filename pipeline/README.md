@@ -106,7 +106,7 @@ Use `Rscript --vanilla` for glmmTMB / spaMM scripts.
 
 | Step | Script | Main outputs |
 |------|--------|--------------|
-| RS | `run_results_stats.R` | `results_stats/`: sample, H1 metrics not in `h1_model_comparison.csv` (Pearson r, bias, bias-removed R², ratio by B_obs quartile), CAR ρ / variance components / R², signed vs absolute slopes, subsampling sign + p < 0.05, spatial-lag Wald p, FishGlob B_obs comparison (section E). Cited in `outputs/results_stats.md` |
+| RS | `run_results_stats.R` | `results_stats/`: sample, H1 metrics not in `h1_model_comparison.csv` (Pearson r, bias, bias-removed R², ratio by B_obs quartile), CAR ρ / variance components / R², signed vs absolute slopes, subsampling sign + p < 0.05, spatial-lag Wald p, FishGlob B_obs comparison (section E); figure inputs (section G): pooled FP_between (stored fit) and pooled FP_within (one CAR fit) slopes, CAR fitted lines with 95% bands, trawling hours per year, per-haul H2/H3 set. Cited in `outputs/results_stats.md` |
 | LW1 | `run_lw_fallback_summary.R` | `lw_fallback/`: genus / family fallback share, length-type mismatches (F-A11), b outside 2.5–3.5 |
 | LW2 | v2-lookup run (commands below) | `variants/B2_v2/`: H1 and the primary CAR model with `EEOS_LW_LOOKUP=v2` |
 | LW3 | `run_lw_lookup_sensitivity.R` | `lw_lookup_sensitivity/`: v3 vs v2 lookup (H1 metrics, CAR slopes, B_pred ratio and share within ±5%) |
@@ -146,9 +146,15 @@ for f in pipeline/figures/*.R; do Rscript "$f"; done
 | Figure | Script | Input | Output |
 |---|---|---|---|
 | 1 | `figures/fig1_eeos_biomass_predictions.R` | `outputs/haul_eeos_predictions.rds` | `figures/fig1.png`, `fig1.pdf` |
-| 2 | to come (H2: FP_between by phase) | — | — |
-| 3 | to come (H3: FP_within by phase) | — | — |
+| 2 (A) | `figures/fig2a_spatial.R`: maps of FP_between and mean \|residual\|; rectangle mean \|residual\| vs FP_between with the pooled CAR line | `outputs/results_stats/G_*.csv` | `figures/fig2a.png`, `fig2a.pdf` |
+| 2 (C) | `figures/fig2c_spatial.R`: as 2a plus the four FP_between CAR phase slopes | as 2a + `outputs/phase_v2_fp_slopes_by_phase.csv` | `figures/fig2c.png`, `fig2c.pdf` |
+| 3 | `figures/fig3_temporal.R`: \|residual\| by year, trawling hours by year, FP_within CAR phase slopes + pooled slope | as 2c | `figures/fig3.png`, `fig3.pdf` |
 | S1 | `figures/figS1_measured_vs_modelled.R` | `outputs/h1_measured_weight_check/per_haul.csv` | `figures/figS1.png`, `figS1.pdf` |
+| S2 | `figures/figS2_h2_by_phase.R`: rectangle × phase mean \|residual\| vs FP_between, phase CAR lines | as 2c | `figures/figS2.png`, `figS2.pdf` |
+| S3 | `figures/figS3_h3_by_phase.R`: rectangle-year mean \|residual\| vs FP_within, phase CAR lines | as 2c | `figures/figS3.png`, `figS3.pdf` |
+
+Script paths are relative to `pipeline/`. Figures 2, 3, S2 and S3 share `figures/R/fig_style.R` and need
+`run_results_stats.R` (section G) first; all their lines, bands and slopes come from the CAR models.
 
 **Stale after the DataType fix:** scripts marked **stale** above (and `fig_state_variable_distributions.R`)
 were not re-run on branch `fix/haul-effort-datatype`; their outputs still describe the pre-fix haul set.

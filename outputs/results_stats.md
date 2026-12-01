@@ -6,7 +6,8 @@ H2/H3 response |ln B_obs − ln B_pred|, one shared CAR model for H2 and H3. Bra
 Sources:
 - `B2/` = `outputs/` (the B2 run; identical to the variant run in `outputs/variants/B2/`).
 - `RS/` = `outputs/results_stats/`, written by `pipeline/run_results_stats.R` from the saved H1 and H2/H3 objects. Used
-  only where no other pipeline output holds the number.
+  only where no other pipeline output holds the number. Section G (`G_*.csv`) holds the pooled slopes, CAR fitted
+  lines, trawling hours and per-haul analysis set that the H2/H3 figures read.
 - Sensitivities (section F): `outputs/fp_weighting_sensitivity/` (`pipeline/run_fp_weighting_sensitivity.R`) and
   `outputs/lw_lookup_sensitivity/` (`pipeline/run_lw_lookup_sensitivity.R`).
 
@@ -101,8 +102,20 @@ Sources:
 | FP_within (H3) | 2002–2007 | +0.0262 | 0.0106 | 2.48 | 0.0131 | 0.0523 | no (raw p < 0.05) |
 | FP_within (H3) | 2008–2015 | −0.0227 | 0.0076 | −2.99 | 0.0028 | 0.0112 | **yes** |
 
-Pooled FP_between (no phase interaction; H2 contrast): +0.0036, SE 0.0109, z 0.33, p 0.744
-(`B2/phase_v2_pooled_between_coef.csv` → `estimate`, `std_error`, `statistic`, `p_value`).
+**Pooled slopes (no phase interaction on the pooled term; same data, adjacency and REML;** `RS/G_pooled_slopes.csv`
+→ `slope`, `se`, `z`, `p`**):**
+
+| Term | Formula | Slope | SE | z | p |
+|---|---|---|---|---|---|
+| FP_between (H2) | `abs_residual ~ FP_between + FP_within * phase_v2 + adjacency(1 \| stat_rec)` | +0.0036 | 0.0109 | 0.33 | 0.744 |
+| FP_within (H3) | `abs_residual ~ FP_between * phase_v2 + FP_within + adjacency(1 \| stat_rec)` | +0.0007 | 0.0043 | 0.15 | 0.877 |
+
+The pooled FP_between fit is the one stored by `run_h2h3_phase_v2_reporting.R` (also in
+`B2/phase_v2_pooled_between_coef.csv`, identical); the pooled FP_within fit is its mirror image, fitted in
+`run_results_stats.R` section G. Neither pooled slope differs from zero: the phase-specific slopes of opposite sign
+cancel when pooled. Fitted lines with fixed-effect 95% bands (other model-matrix columns at their means; phases
+averaged by haul share for the pooled lines, the phase's own hauls for the phase lines) are in `RS/G_pooled_lines.csv`
+and `RS/G_phase_lines.csv`; Figures 2, 3, S2 and S3 read them.
 
 **Signed residual (diagnostic).** This is the same data, adjacency and formula, with response ln B_obs − ln B_pred
 (`RS/C_car_signed_vs_abs.csv` → `slope`, `se`, `p_raw`, `p_bonf`).
@@ -254,18 +267,24 @@ hard-coded old values (code note 5).
 
 ## E. Figures
 
-Figure numbers follow the manuscript: 1 = H1 scatter, 2 = FP_between by phase, 3 = FP_within by phase,
-S1 = measured weight. Scripts are in `pipeline/figures/`; images go to `figures/`.
+Figure numbers follow the manuscript. Scripts are in `pipeline/figures/` (shared style and inputs in
+`pipeline/figures/R/`); images go to `figures/`. Every line, band and slope in Figures 2, 3, S2 and S3 comes from the
+CAR models (section C and `RS/G_*`); points and lines both use |ln B_obs − ln B_pred|, on the 8,938 H2/H3 hauls.
 
-| Figure | Script | Status |
+| Figure | Script | Content and plotted statistics |
 |---|---|---|
-| 1 | `pipeline/figures/fig1_eeos_biomass_predictions.R` (reads `B2/haul_eeos_predictions.rds`) | Done: `figures/fig1.png`, `.pdf`. Titles: EEoS 1:1 R² 0.56, r² 0.98, bias −0.77; metabolism alone 0.40, 0.95, +0.92 |
-| 2 | to come | The old presentation script (`pipeline/run_h2_presentation_car_scatter_by_phase.R`) hard-codes `outputs/` paths, plots the rectangle mean of the **signed** `residual` against the CAR fit of `abs_residual` (points and fitted line on different responses), and copies to `display_discussion/figures/` |
-| 3 | to come | The old script (`pipeline/run_h3_presentation_re_scatter_by_phase.R`) has the same signed-residual issue and needs inputs written only by `run_h2h3_car_reporting_diagnostics.R`, which is not in the run order |
-| S1 | `pipeline/figures/figS1_measured_vs_modelled.R` (reads `B2/h1_measured_weight_check/per_haul.csv`) | Done: `figures/figS1.png`, `.pdf` |
+| 1 | `fig1_eeos_biomass_predictions.R` (reads `B2/haul_eeos_predictions.rds`) | H1 scatter. Titles: EEoS 1:1 R² 0.56, r² 0.98, bias −0.77; metabolism alone 0.40, 0.95, +0.92 |
+| 2a | `fig2a_spatial.R` | (a) map of FP_between, (b) map of haul-weighted mean \|residual\| (158 rectangles; Natural Earth 1:50m coastline), (c) rectangle mean \|residual\| vs FP_between with the pooled CAR line: slope +0.0036, p 0.744 |
+| 2c | `fig2c_spatial.R` | as 2a plus (d) the four FP_between phase slopes with 95% CIs; 2008–2015 highlighted (p_bonf 0.008) |
+| 3 | `fig3_temporal.R` | (a) rectangle-year mean \|residual\| by year and the annual haul-weighted mean, (b) total trawling hours per year over the 158 rectangles (`RS/G_hours_by_year.csv`; 3.45 million in 1991 to 1.20 million in 2015), (c) FP_within phase slopes with 95% CI bands; 1985–1991 (p_bonf 0.004) and 2008–2015 (0.011) highlighted; pooled FP_within +0.0007 (p 0.877) dashed |
+| S1 | `figS1_measured_vs_modelled.R` (reads `B2/h1_measured_weight_check/per_haul.csv`) | Weighed catch vs modelled B_obs |
+| S2 | `figS2_h2_by_phase.R` | Rectangle × phase mean \|residual\| vs FP_between, phase CAR lines; 2008–2015 panel tinted |
+| S3 | `figS3_h3_by_phase.R` | Rectangle-year mean \|residual\| vs FP_within, phase CAR lines; 1985–1991 and 2008–2015 panels tinted |
 
-The gap-change figures written by the reporting script (`B2/figures/phase_v2_presentation_H2/H3_gap_change_by_phase.png`)
-run on B2, but see code note 2 below.
+S2 and S3 replace `run_h2_presentation_car_scatter_by_phase.R` and `run_h3_presentation_re_scatter_by_phase.R`
+(local scripts, never tracked in git), which plotted the signed residual against the CAR fit of the absolute residual. The gap-change figures
+written by the reporting script (`B2/figures/phase_v2_presentation_H2/H3_gap_change_by_phase.png`) run on B2, but see
+code note 2 below.
 
 ---
 

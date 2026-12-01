@@ -1,5 +1,5 @@
 # Results statistics that no other pipeline script writes, recomputed from the saved H1 and H2/H3 objects.
-# Cited in outputs/results_stats.md. One extra CAR fit (signed residual); no other refits.
+# Cited in outputs/results_stats.md. Two extra CAR fits (signed residual; pooled FP_within); no other refits.
 #
 #   A  sample: hauls, rectangles and years (H1, H2/H3); H2/H3 hauls per phase
 #   B  H1: 1:1 log R², Pearson r / r², mean log bias, bias-removed R², over-prediction share; ratio by B_obs quartile;
@@ -8,10 +8,13 @@
 #      phase slopes for the signed residual (diagnostic) vs the absolute residual (primary), with Bonferroni p
 #   D  robustness: subsampling sign and sign + raw p < 0.05 shares; spatial-lag (Spec A) Wald z and p
 #   E  B_obs source: H1 on the hauls FishGlob also has; in-house / FishGlob B_obs ratio (overall and by country)
+#   G  figure inputs (Figures 2, 3, S2, S3): pooled FP_between (stored fit) and pooled FP_within (one extra CAR fit)
+#      slopes; CAR fitted lines with fixed-effect 95% bands (pooled and phase-specific); trawling hours per year;
+#      the per-haul H2/H3 analysis set
 #
 # Inputs from eeos_output_dir() (EEOS_OUTPUT_DIR; unset = outputs/): haul_eeos_predictions.rds,
 # haul_h1_benchmarks.rds, phase_v2_reporting_model_objects.rds, phase_v2_fp_slopes_by_phase.csv,
-# h2h3_car_subsampling_iterations.csv, spec_a_car_identifiability_coefs.csv.
+# h2h3_car_subsampling_iterations.csv, spec_a_car_identifiability_coefs.csv, h2_couce_year_effort.rds.
 # Outputs: <eeos_output_dir()>/results_stats/*.csv.
 #
 # Run from the repo root after the H1, H2/H3 and robustness scripts: Rscript --vanilla pipeline/run_results_stats.R
@@ -153,9 +156,70 @@ e3 <- matched %>% mutate(ratio = B_obs / B_obs_fishglob, Country = country(haul_
             .groups = "drop")
 write_csv(e3, file.path(out, "E_bobs_inhouse_over_fishglob_by_country.csv"))
 
+
+# ---- G. Figure inputs: pooled slopes, CAR fitted lines, trawling hours ------------------------------------------------
+# Pooled FP_between: the fit stored by run_h2h3_phase_v2_reporting.R (no refit). Pooled FP_within: its mirror image,
+# fitted here on the same data, adjacency and REML. Fitted lines are fixed-effect predictions (rectangle effects at 0)
+# with 95% bands from the fixed-effect covariance; every other model-matrix column is held at its mean over the hauls
+# used (all hauls for the pooled lines, so phases are averaged by their haul shares; the phase's hauls for the
+# phase-specific lines of the primary model).
+fit_pb <- rep_obj$fit_pooled_between_car_v2
+form_pw <- abs_residual ~ FP_between * phase_v2 + FP_within + adjacency(1 | stat_rec)
+fit_pw <- spaMM::fitme(form_pw, data = d, adjMatrix = W, method = "REML")
+formula_text <- function(f) paste(deparse(stats::formula(f), width.cutoff = 500L), collapse = "")
+pooled_row <- function(f, term, model) {
+  b <- spaMM::fixef(f)[[term]]; se <- sqrt(diag(as.matrix(stats::vcov(f))))[[term]]
+  tibble(model = model, formula = formula_text(f), term = term, slope = b, se = se, z = b / se,
+         p = 2 * pnorm(-abs(b / se)), ci_lo = b - 1.96 * se, ci_hi = b + 1.96 * se,
+         hauls = nrow(d), rectangles = nlevels(droplevels(d$stat_rec)))
+}
+g1 <- bind_rows(pooled_row(fit_pb, "FP_between", "pooled FP_between (H2)"),
+                pooled_row(fit_pw, "FP_within", "pooled FP_within (H3)"))
+write_csv(g1, file.path(out, "G_pooled_slopes.csv"))
+
+# Fixed-effect prediction over a grid of `pred` values: rows = hauls in `rows`, model matrix linear in `pred`.
+car_line <- function(f, rows, pred, n = 101) {
+  rhs <- stats::delete.response(stats::terms(stats::update(stats::formula(f), . ~ . - adjacency(1 | stat_rec))))
+  mm <- function(v) { nd <- d[rows, ]; nd[[pred]] <- v; stats::model.matrix(rhs, nd) }
+  X0 <- colMeans(mm(0)); dX <- colMeans(mm(1)) - X0
+  beta <- spaMM::fixef(f); V <- as.matrix(stats::vcov(f))
+  stopifnot(identical(names(X0), names(beta)),
+            isTRUE(all.equal(stats::model.matrix(rhs, d[rows, ]), stats::model.matrix(f)[rows, , drop = FALSE],
+                             check.attributes = FALSE)))   # same design as the fit
+  x <- seq(min(d[rows, pred]), max(d[rows, pred]), length.out = n)
+  X <- outer(x, dX) + matrix(X0, n, length(X0), byrow = TRUE)
+  fit_v <- as.vector(X %*% beta); se <- sqrt(rowSums((X %*% V) * X))
+  tibble(predictor = pred, x = x, fit = fit_v, se = se, lo = fit_v - 1.96 * se, hi = fit_v + 1.96 * se,
+         slope_check = sum(dX * beta))
+}
+all_rows <- seq_len(nrow(d))
+g2 <- bind_rows(car_line(fit_pb, all_rows, "FP_between") %>% mutate(model = "pooled FP_between (H2)"),
+                car_line(fit_pw, all_rows, "FP_within") %>% mutate(model = "pooled FP_within (H3)")) %>%
+  relocate(model)
+write_csv(g2, file.path(out, "G_pooled_lines.csv"))
+g3 <- bind_rows(lapply(ph, function(p) bind_rows(
+  car_line(fit, which(d$phase_v2 == p), "FP_between"), car_line(fit, which(d$phase_v2 == p), "FP_within")
+) %>% mutate(phase = p))) %>% relocate(phase)
+write_csv(g3, file.path(out, "G_phase_lines.csv"))
+
+# Couce trawling hours per year, summed over the rectangles of the H2/H3 analysis set (all of them, whether or not
+# they had a haul that year)
+rects <- levels(droplevels(d$stat_rec))
+g4 <- readRDS(file.path(in_dir, "h2_couce_year_effort.rds")) %>%
+  filter(stat_rec %in% rects, year >= min(d$year), year <= max(d$year)) %>%
+  group_by(year) %>%
+  summarise(hours_total = sum(hours_total, na.rm = TRUE), rectangles_with_record = n_distinct(stat_rec),
+            .groups = "drop")
+write_csv(g4, file.path(out, "G_hours_by_year.csv"))
+
+# Per-haul H2/H3 analysis set (the rows the CAR models were fitted to), for the figure scripts
+g5 <- d %>% transmute(haul_key, year, stat_rec = as.character(stat_rec), phase_v2 = as.character(phase_v2),
+                      rect_lon, rect_lat, abs_residual, FP_between, FP_within, hours_total)
+write_csv(g5, file.path(out, "G_h2h3_hauls.csv"))
+
 # ---- Print --------------------------------------------------------------------------------------------------------
 cat("Input:", in_dir, "\n\n")
-for (nm in c("a", "a_phase", "b1", "b2", "b3", "c1", "c2", "d1", "lag", "e1", "e2")) {
+for (nm in c("a", "a_phase", "b1", "b2", "b3", "c1", "c2", "d1", "lag", "e1", "e2", "g1", "g4")) {
   cat("--", nm, "\n"); print(as.data.frame(get(nm)), digits = 4); cat("\n")
 }
 cat("Saved:", out, "\n")

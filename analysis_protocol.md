@@ -367,7 +367,7 @@ Run from the repository root in this order. Each step reads the previous step's 
 8. H2/H3 (with `Rscript --vanilla`): `run_h2h3_within_between.R` and `run_h2h3_phase_v2_refit.R` (intermediate steps: they prepare the analysis data; their `glmmTMB` random-intercept fits are not reported), then `run_h2h3_phase_v2_reporting.R` (primary CAR model, H2 and H3).
 9. Robustness: subsampling, permutation, `build_knn_spatial_weights.R`, the spatial-lag scripts and `run_fp_weighting_sensitivity.R`, as listed in `CLAUDE.md`.
 10. `Rscript pipeline/run_h1_measured_weight_check.R`: measured catch weight vs modelled B_obs.
-11. Results statistics and length–weight summary: `Rscript --vanilla pipeline/run_results_stats.R`, `Rscript pipeline/run_lw_fallback_summary.R`.
+11. Results statistics and length–weight summary: `Rscript --vanilla pipeline/run_results_stats.R` (includes the pooled FP_between / FP_within CAR slopes and the fitted lines the figures read, section G), `Rscript pipeline/run_lw_fallback_summary.R`.
 12. v2-lookup run (H1 and the primary CAR model with the previous FishBase lookup, into `outputs/variants/B2_v2/`):
 
     ```bash
@@ -385,7 +385,19 @@ Run from the repository root in this order. Each step reads the previous step's 
 
     Shared inputs (HL, HH, both lookups) are read from `outputs/`; everything else is read from and written to `EEOS_OUTPUT_DIR`, so the Couce import is re-run there too. `outputs/variants/` is not tracked in git, so a fresh clone must run this step; `run_lw_lookup_sensitivity.R` stops with a pointer here if the folder is missing.
 13. `Rscript --vanilla pipeline/run_lw_lookup_sensitivity.R`: v3 vs v2 lookup (length–weight sensitivity, 2.4).
-14. Figures: `for f in pipeline/figures/*.R; do Rscript "$f"; done` writes Figures 1 and S1 to `figures/` (Figures 2 and 3 to come).
+14. Figures: `for f in pipeline/figures/*.R; do Rscript "$f"; done` writes to `figures/` (PNG 300 dpi + PDF, 180 mm wide for Figures 2, 3, S2, S3):
+
+    | Figure | Script (`pipeline/figures/`) | Content |
+    | --- | --- | --- |
+    | 1 | `fig1_eeos_biomass_predictions.R` | H1: ln B_pred, ln(E × m_min) and mean ln B_obs vs ln B_obs |
+    | 2 (A) | `fig2a_spatial.R` | H2: maps of FP_between and mean \|residual\|; rectangle mean \|residual\| vs FP_between with the pooled FP_between CAR line and 95% band |
+    | 2 (C) | `fig2c_spatial.R` | as 2 (A) plus the four FP_between phase slopes of the primary CAR model |
+    | 3 | `fig3_temporal.R` | H3: \|residual\| by year, trawling hours by year, FP_within phase slopes (primary CAR) and the pooled FP_within slope |
+    | S1 | `figS1_measured_vs_modelled.R` | Weighed catch vs modelled B_obs |
+    | S2 | `figS2_h2_by_phase.R` | Rectangle × phase mean \|residual\| vs FP_between, phase-specific CAR lines |
+    | S3 | `figS3_h3_by_phase.R` | Rectangle-year mean \|residual\| vs FP_within, phase-specific CAR lines |
+
+    All lines, bands and slopes in Figures 2, 3, S2 and S3 come from the CAR models (`run_results_stats.R` section G), never from a plain regression; points and lines both use the absolute residual. Pooled models: FP_between `abs_residual ~ FP_between + FP_within * phase_v2 + adjacency(1 | stat_rec)`; FP_within `abs_residual ~ FP_between * phase_v2 + FP_within + adjacency(1 | stat_rec)` (REML, same data and adjacency as the primary model).
 15. `testthat` suite: `Rscript pipeline/tests/run_all.R`.
 
 | Checkpoint | Expected |

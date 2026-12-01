@@ -119,7 +119,8 @@ Rscript --vanilla pipeline/run_fp_weighting_sensitivity.R   # Table S6: year- vs
 
 ### Results statistics and length–weight checks (after H1 and H2/H3)
 
-1. `Rscript --vanilla pipeline/run_results_stats.R`: statistics no other script writes → `outputs/results_stats/`.
+1. `Rscript --vanilla pipeline/run_results_stats.R`: statistics no other script writes, plus the figure inputs (pooled
+   FP_between / FP_within CAR slopes and fitted lines, section G) → `outputs/results_stats/`.
 2. `Rscript pipeline/run_lw_fallback_summary.R`: fallback / length-type / b-range summary → `outputs/lw_fallback/`.
 3. **v2-lookup run** (H1 + primary CAR model with the previous FishBase lookup) → `outputs/variants/B2_v2/`:
 
@@ -154,9 +155,17 @@ for f in pipeline/figures/*.R; do Rscript "$f"; done
 | Figure | Script | Input | Output |
 |---|---|---|---|
 | 1 | `pipeline/figures/fig1_eeos_biomass_predictions.R`: ln B_pred (EEoS), ln(E × m_min) (metabolism alone) and mean ln B_obs vs ln B_obs; titles give 1:1 R², Pearson r² and bias = mean(ln B_obs − ln B_pred) | `outputs/haul_eeos_predictions.rds` | `figures/fig1.png`, `fig1.pdf` |
-| 2 | to come (H2: FP_between by phase) | — | — |
-| 3 | to come (H3: FP_within by phase) | — | — |
+| 2 (A) | `pipeline/figures/fig2a_spatial.R`: (a) map of FP_between, (b) map of haul-weighted mean \|residual\|, (c) rectangle mean \|residual\| vs FP_between with the pooled CAR line and 95% band | `outputs/results_stats/G_*.csv` | `figures/fig2a.png`, `fig2a.pdf` |
+| 2 (C) | `pipeline/figures/fig2c_spatial.R`: as 2a plus (d) the four FP_between CAR phase slopes with 95% CIs | as 2a + `outputs/phase_v2_fp_slopes_by_phase.csv` | `figures/fig2c.png`, `fig2c.pdf` |
+| 3 | `pipeline/figures/fig3_temporal.R`: (a) rectangle-year mean \|residual\| by year, (b) trawling hours per year, (c) FP_within CAR phase slopes and the pooled FP_within slope, on one year axis | as 2c | `figures/fig3.png`, `fig3.pdf` |
 | S1 | `pipeline/figures/figS1_measured_vs_modelled.R`: weighed catch vs modelled B_obs | `outputs/h1_measured_weight_check/per_haul.csv` | `figures/figS1.png`, `figS1.pdf` |
+| S2 | `pipeline/figures/figS2_h2_by_phase.R`: rectangle × phase mean \|residual\| vs FP_between, phase-specific CAR line and 95% band per phase | as 2c | `figures/figS2.png`, `figS2.pdf` |
+| S3 | `pipeline/figures/figS3_h3_by_phase.R`: rectangle-year mean \|residual\| vs FP_within, phase-specific CAR line and 95% band per phase | as 2c | `figures/figS3.png`, `figS3.pdf` |
+
+Figures 2, 3, S2 and S3 share `pipeline/figures/R/fig_style.R` (style, inputs) and read only pipeline outputs: every
+line, band and slope comes from the CAR models (`run_results_stats.R` section G: pooled FP_between and FP_within
+slopes, fitted lines, trawling hours, per-haul analysis set). Significant phases (p_bonf < 0.05) are drawn in #D55E00
+in every figure. Run `run_results_stats.R` first.
 
 Variants (Branch B, `fix/audit-data-definitions`): set before every script of a run.
 
@@ -274,7 +283,7 @@ Details: `local_env_upload_28-7/README.md`.
 |------------|--------|
 | DATRAS DataType / haul-duration fix | Done (exactly 30 min primary); 26–34 sensitivity not re-run after the audit fixes — `outputs/effort_fix_comparison.md` |
 | Audit fixes A (code) + B (data definitions, B2) | Full pipeline re-run on B2 into `outputs/` (Nov 2026); PRs open, awaiting supervisor sign-off — `AUDIT.md`, `outputs/results_stats.md` |
-| H1 haul-level EEoS | Re-run on B2; interpretation pending (figures 1–3 to regenerate) |
+| H1 haul-level EEoS | Re-run on B2; interpretation pending (Figures 1–3 and S1–S3 drawn from B2, Dec 2026) |
 | H2 rectangle SEM (earlier) | Complete; fishing not robust after spatial correction; biomass confound documented |
 | H2/H3 within-between (primary) | Re-run on B2; interpretation pending (ρ at its upper bound) |
 | Zone schemes / blended-term + GAM | Superseded → `exploratory/` |
