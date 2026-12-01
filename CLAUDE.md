@@ -122,6 +122,11 @@ Rscript --vanilla pipeline/permutation_bootstrap_FP_between_CAR_spec_a.R
 for f in figures/*.R; do Rscript "$f"; done   # e.g. Figure S1: fig_S_measured_vs_modelled.R
 ```
 
+| Script | Figure | Reads |
+|---|---|---|
+| `figures/fig_1_eeos_biomass_predictions.R` | Figure 1: ln B_pred (EEoS), ln(E × m_min) (metabolism alone) and mean ln B_obs vs ln B_obs; titles give 1:1 R², Pearson r² and bias = mean(ln B_obs − ln B_pred) | `outputs/haul_eeos_predictions.rds` |
+| `figures/fig_S_measured_vs_modelled.R` | Figure S1: weighed catch vs modelled B_obs | `outputs/h1_measured_weight_check/` |
+
 Variants (Branch B, `fix/audit-data-definitions`): set before every script of a run.
 
 | Variable | Values | Meaning |
