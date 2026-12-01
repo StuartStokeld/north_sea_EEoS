@@ -3,8 +3,33 @@
 Scripts that produce **presented** results (methods model list).
 Superseded work: [`exploratory/`](../exploratory/).
 
-Updated: 2026-11-10 (DATRAS DataType / haul-duration fix; primary = hauls of exactly 30 min).
+Updated: 2026-11-30 (audit fixes A + B: full live pipeline re-run on B2 into `outputs/`).
+Previous: 2026-11-10 (DATRAS DataType / haul-duration fix; primary = hauls of exactly 30 min).
 Previous: 2026-08-19 (H3 reported from CAR; H2/H3 share `wb_car_v2`).
+
+---
+
+## Audit fixes A + B, B2 (branches `fix/audit-code-bugs`, `fix/audit-data-definitions`, 2026-11-30)
+
+Tracked `outputs/` now hold **B2**: in-house B_obs (Σ raw count × a·L^b from the same DATRAS HL rows and FishBase
+26.06 table as E), H2/H3 response |ln B_obs − ln B_pred|. All live scripts in the CLAUDE.md order were re-run with
+default settings (17 scripts, exit 0) and match the B2 variant run (`outputs/variants/B2/`, local) exactly.
+
+- Samples: H1 10,399 hauls (194 rectangles); H2/H3 8,938 hauls, 158 rectangles.
+- Statistics with sources: [`results_stats.md`](results_stats.md). Audit summary and effect of the fixes:
+  [`../AUDIT.md`](../AUDIT.md) (full record in tag `audit-record-2026-11`).
+- New H1 check: `pipeline/run_h1_measured_weight_check.R` → `h1_measured_weight_check/` (weighed catch vs
+  modelled B_obs; 38% of H1 hauls reliable).
+- 2026-12-01: the repo reproduces the manuscript without the audit folder. New live scripts:
+  `run_results_stats.R` → `results_stats/`, `run_lw_fallback_summary.R` → `lw_fallback/`,
+  `run_lw_lookup_sensitivity.R` → `lw_lookup_sensitivity/`, `run_fp_weighting_sensitivity.R` →
+  `fp_weighting_sensitivity/` (Table S6). Outputs reproduce the audit versions exactly.
+- Figures: scripts in `pipeline/figures/` (`fig1_eeos_biomass_predictions.R`, `fig2_spatial.R`,
+  `fig3_temporal.R`, `figS1_measured_vs_modelled.R`, `figS2_h2_by_phase.R`, `figS3_h3_by_phase.R`; shared
+  `pipeline/figures/R/`) write `figures/fig1.*`, `fig2.*`, `fig3.*`, `figS1.*`, `figS2.*`, `figS3.*`.
+  Figures S2 and S3 supersede `run_h2_presentation_car_scatter_by_phase.R` and `run_h3_presentation_re_scatter_by_phase.R`
+  (local scripts, never tracked in git; not in the run order).
+- Stale on B2: the old H1/H2/H3 presentation figure scripts and the scripts listed as stale below.
 
 ---
 
@@ -55,12 +80,13 @@ C counts per hour) and must not be read as current:
 | `pipeline/import_datras_hh.R` | HH haul records → `datras_hh_raw.rds` (only if missing) |
 | `pipeline/validate_haul_effort_alignment.R` | Effort-alignment checks → `datras_effort_validation/` (optional) |
 | `pipeline/build_datras_state_variables.R` | HL→HH effort alignment; S, N, E_raw, m_min |
-| `pipeline/build_eeos_predictions.R` | FishGlob join + EEoS B_pred + residuals |
+| `pipeline/build_eeos_predictions.R` | B_obs (in-house by default; FishGlob with `EEOS_BOBS_SOURCE=fishglob`) + EEoS B_pred + residuals |
 | `pipeline/run_h1_harte_baseline.R` | Unfitted EEoS + productivity 1:1 + Harte Fig. 2 |
 | `pipeline/run_h1_presentation_figures.R` | Presentation figures — **stale** |
 | `pipeline/fig_state_variable_distributions.R` | Methods 4-panel S/N/E/B_obs distributions — **stale** |
 | `pipeline/run_h1_lne_reference.R` | ln(E) OLS + model comparison |
 | `pipeline/run_h1_null_model.R` | Uniform-draw null |
+| `pipeline/run_h1_measured_weight_check.R` | Weighed catch (`CatCatchWgt`) vs modelled B_obs on the H1 hauls; ×10 / ×100 unit flags; H1 metrics on reliable hauls → `h1_measured_weight_check/` |
 | `pipeline/explore_h1_catchability_scaling.R` | Quartile ratios / scalar reject — **stale** |
 | `pipeline/explore_h1_haul_dominance.R` | D + size_CV — **stale** |
 | `pipeline/explore_h1_dominance_partial_r2.R` | Partial R² beyond biomass — **stale** |
@@ -83,16 +109,17 @@ C counts per hour) and must not be read as current:
 | Script | Role |
 |--------|------|
 | `pipeline/run_h2h3_within_between.R` | Prerequisite: original-phase stack → `h2h3_wb_model_objects.rds` |
-| `pipeline/run_h2h3_phase_v2_refit.R` | Companion RE `wb_primary_v2` (feeds reporting; not H3 source) |
+| `pipeline/run_h2h3_phase_v2_refit.R` | Intermediate: phase_v2 data → `primary_model_v2.rds` (its glmmTMB fit `wb_primary_v2` is not reported) |
 | `pipeline/run_h2h3_phase_v2_reporting.R` | **Primary CAR** `wb_car_v2` (H2 + H3 slopes) + proportional effects + pooled contrast + figs |
 | `pipeline/run_h2h3_car_reporting_diagnostics.R` | CAR supplement: leave-one-rectangle-out, Nakagawa R², signed vs unsigned audit (reads `fit_car`; does not change primary) — **stale** |
 | `pipeline/run_h2h3_h2_multiplicity_subsampling.R` | Bonferroni m=4 for H2 and H3 families |
 | `pipeline/permutation_bootstrap_FP_between_CAR.R` | FP_between spatial permutation (CAR) |
-| `pipeline/run_h2h3_rectangle_subsampling_refit.R` | Rectangle subsample RE (companion) |
 | `pipeline/run_h2h3_rectangle_subsampling_car_refit.R` | Rectangle subsample CAR (H2 + H3 write-up) |
 | `pipeline/build_knn_spatial_weights.R` | k-NN k=4 weights (Spec A) |
 | `pipeline/run_h2h3_spec_a_car_identifiability.R` | Spec A on CAR |
 | `pipeline/permutation_bootstrap_FP_between_CAR_spec_a.R` | Spec A permutation |
+
+`run_h2h3_rectangle_subsampling_refit.R` (rectangle subsampling of the glmmTMB random-intercept model) is no longer in the run order; the file is kept. Rectangle subsampling is reported from the CAR model only (`run_h2h3_rectangle_subsampling_car_refit.R`).
 
 Helpers: `pipeline/R/h2h3_within_between_helpers.R`, `h2h3_feasibility_helpers.R`,
 `h2h3_results_helpers.R`, `h2h3_knn_spatial_helpers.R`, `h2h3_spatial_autocorr_helpers.R`.

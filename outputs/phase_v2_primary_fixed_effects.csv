@@ -1,13 +1,13 @@
 model_id,term,estimate,std_error,statistic,p_value,hypothesis,hypothesis_group,term_plain
-wb_primary_v2,(Intercept),0.759921626359785,0.10170936958079853,7.47150070334571,7.928534487142782e-14,control (intercept),control,Intercept
-wb_primary_v2,FP_between,-0.016667566591438032,0.01118035738263493,-1.4907901439112945,0.13601660024650883,"H2 (between-rectangle FP, reference phase 1985-1988)",H2_spatial_between,"Between-rectangle FP (rectangle mean log(hours+1)), phase 1985-1988"
-wb_primary_v2,phase_v21992-2001,0.30619375132485255,0.07364641058352749,4.157619480688432,3.215810927076104e-5,control (phase main effect),control,phase_v21992-2001
-wb_primary_v2,phase_v22002-2007,0.18051206894627142,0.0793201126177878,2.27574146063165,0.02286148828278507,control (phase main effect),control,phase_v22002-2007
-wb_primary_v2,phase_v22008-2015,-0.20328221277022998,0.07654764539943382,-2.655629859148268,0.0079160448617469,control (phase main effect),control,phase_v22008-2015
-wb_primary_v2,FP_within,0.010324378170539007,0.00934449929822112,1.1048615705396245,0.26921957646711075,"H3 (within-rectangle FP deviation, reference phase 1985-1988)",H3_temporal_within,"Within-rectangle FP deviation (year - rectangle mean), phase 1985-1988"
-wb_primary_v2,FP_between:phase_v21992-2001,-0.02233931665311072,0.007840535076541415,-2.8492081771241753,0.004382819226668813,H2 (between-rectangle FP x phase interaction vs reference),H2_spatial_between,FP_between:phase_v21992-2001
-wb_primary_v2,FP_between:phase_v22002-2007,-0.013734245071447704,0.008539758786655187,-1.6082708440090578,0.10777587328715453,H2 (between-rectangle FP x phase interaction vs reference),H2_spatial_between,FP_between:phase_v22002-2007
-wb_primary_v2,FP_between:phase_v22008-2015,0.023088303604891305,0.008153367374909853,2.8317506795953222,0.004629392992886894,H2 (between-rectangle FP x phase interaction vs reference),H2_spatial_between,FP_between:phase_v22008-2015
-wb_primary_v2,phase_v21992-2001:FP_within,-0.045226345841747465,0.014184684975191092,-3.1883926869611843,0.0014306610233276726,H3 (within-rectangle FP x phase interaction vs reference),H3_temporal_within,phase_v21992-2001:FP_within
-wb_primary_v2,phase_v22002-2007:FP_within,0.015617725353155016,0.014887928275793482,1.0490193842851945,0.2941691969477121,H3 (within-rectangle FP x phase interaction vs reference),H3_temporal_within,phase_v22002-2007:FP_within
-wb_primary_v2,phase_v22008-2015:FP_within,-0.0422563296980955,0.012798941558039371,-3.3015487653002933,9.615261889004263e-4,H3 (within-rectangle FP x phase interaction vs reference),H3_temporal_within,phase_v22008-2015:FP_within
+wb_primary_v2,(Intercept),0.8367428448572211,0.09986267882922809,8.37893449952517,5.340898483391627e-17,control (intercept),control,Intercept
+wb_primary_v2,FP_between,-0.015393148846436059,0.010995858991459058,-1.3999041692324865,0.16154201738852234,"H2 (between-rectangle FP, reference phase 1985-1991)",H2_spatial_between,"Between-rectangle FP (rectangle mean log(hours+1)), phase 1985-1991"
+wb_primary_v2,phase_v21992-2001,0.32415957394726835,0.0701445300116868,4.621309372138641,3.81325625567569e-6,control (phase main effect),control,phase_v21992-2001
+wb_primary_v2,phase_v22002-2007,0.09232900650757565,0.07610015735357979,1.2132564467454738,0.2250317889371996,control (phase main effect),control,phase_v22002-2007
+wb_primary_v2,phase_v22008-2015,-0.286506115725452,0.07316080749437574,-3.916114727786147,8.998743747333047e-5,control (phase main effect),control,phase_v22008-2015
+wb_primary_v2,FP_within,0.03027516953727282,0.008694002459954102,3.4823051496390596,4.971168545253327e-4,"H3 (within-rectangle FP deviation, reference phase 1985-1991)",H3_temporal_within,"Within-rectangle FP deviation (year - rectangle mean), phase 1985-1991"
+wb_primary_v2,FP_between:phase_v21992-2001,-0.023937278387991666,0.007477377102553871,-3.201293456206184,0.0013681211962693791,H2 (between-rectangle FP x phase interaction vs reference),H2_spatial_between,FP_between:phase_v21992-2001
+wb_primary_v2,FP_between:phase_v22002-2007,-0.002978952251301893,0.00820335123406695,-0.3631384499216459,0.7165014633634422,H2 (between-rectangle FP x phase interaction vs reference),H2_spatial_between,FP_between:phase_v22002-2007
+wb_primary_v2,FP_between:phase_v22008-2015,0.034322100022566984,0.007800137300911263,4.400191778490521,1.0815524991722579e-5,H2 (between-rectangle FP x phase interaction vs reference),H2_spatial_between,FP_between:phase_v22008-2015
+wb_primary_v2,phase_v21992-2001:FP_within,-0.054928772843795395,0.013752633246605837,-3.9940549463392307,6.495280094422004e-5,H3 (within-rectangle FP x phase interaction vs reference),H3_temporal_within,phase_v21992-2001:FP_within
+wb_primary_v2,phase_v22002-2007:FP_within,-0.0059101827831827495,0.014251307020950843,-0.4147116313257578,0.6783530165914523,H3 (within-rectangle FP x phase interaction vs reference),H3_temporal_within,phase_v22002-2007:FP_within
+wb_primary_v2,phase_v22008-2015:FP_within,-0.054207630349461786,0.012181251966408697,-4.45008694499925,8.583553238875582e-6,H3 (within-rectangle FP x phase interaction vs reference),H3_temporal_within,phase_v22008-2015:FP_within

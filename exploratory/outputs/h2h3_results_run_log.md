@@ -5,7 +5,7 @@ RESULTS RUN (not a feasibility check). Fishing-pressure and fishing-pressure x p
 CORRECTION / RE-RUN: biomass (`mean_ln_B_obs`) has been REMOVED from the primary model and both sensitivity models. Corrected fixed effects = `log_hours_total * phase` only. This re-run overwrites the previous with-biomass results outputs; a before/after comparison of headline numbers is logged below.
 
 ## Session and package versions
-Full sessionInfo() written to: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_sessionInfo.txt
+Full sessionInfo() written to: ./outputs/h2h3_results_sessionInfo.txt
 Key packages: R 4.4.3; glmmTMB 1.1.14; spaMM 4.6.1; mgcv 1.9.1; DHARMa 0.4.7 (available = TRUE).
 Environment note (unchanged from feasibility): glmmTMB and spaMM were installed ad hoc into the ambient/user library, NOT added to renv.lock. This script MUST be run with `Rscript --vanilla pipeline/run_h2h3_shared_model_results.R`.
 
@@ -44,7 +44,7 @@ Confirmed: mean_ln_B_obs absent from all three fitted formulas.
 
 ## Specification note
 Biomass removed from primary and both sensitivities relative to the immediately preceding results run. Otherwise unchanged: plain RE primary; CAR and varying-coefficient GAM sensitivities; phase breaks 1989/2001/2008; canonical residual; 158-rectangle H2 panel.
-Saved model objects: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_model_objects.rds
+Saved model objects: ./outputs/h2h3_results_model_objects.rds
 
 ## 1. Primary model — full fixed-effects table
 Primary formula: residual ~ log_hours_total * phase + (1 | stat_rec) [REML; no biomass]
@@ -57,7 +57,7 @@ Fixed effects (estimate, SE, z, p) with H2/H3 labels:
   - log_hours_total:phase1989-2000            est = -0.0048  SE = 0.0147  z = -0.329  p = 7.424e-01  [H3 (FP x phase interaction vs reference)]
   - log_hours_total:phase2001-2007            est = +0.0893  SE = 0.0147  z = +6.076  p = 1.232e-09  [H3 (FP x phase interaction vs reference)]
   - log_hours_total:phase2008-2015            est = +0.0588  SE = 0.0145  z = +4.051  p = 5.109e-05  [H3 (FP x phase interaction vs reference)]
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_primary_fixed_effects.csv
+Saved: ./outputs/h2h3_results_primary_fixed_effects.csv
 
 ## Phase-specific fishing-pressure slopes (derived; used for H2 reporting)
 Per-phase FP slopes (primary):
@@ -65,10 +65,10 @@ Per-phase FP slopes (primary):
   - 1989-2000: slope = -0.0056, SE = 0.0091, 95% CI = [-0.0234, +0.0122]
   - 2001-2007: slope = +0.0885, SE = 0.0079, 95% CI = [+0.0731, +0.1039]
   - 2008-2015: slope = +0.0580, SE = 0.0071, 95% CI = [+0.0441, +0.0719]
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_fp_slopes_by_phase.csv
+Saved: ./outputs/h2h3_results_fp_slopes_by_phase.csv
 Joint Wald H3 (all FP x phase interactions = 0): chi2(3) = 113.045, p = 2.427e-24
 Joint Wald H2-style (FP slope = 0 in every phase): chi2(4) = 200.576, p = 2.825e-42
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_wald_tests.csv
+Saved: ./outputs/h2h3_results_wald_tests.csv
 
 ## 2. Side-by-side sensitivity comparison
 Comparison table has two blocks: (1) parametric fixed effects shared by primary and CAR (GAM columns filled only where the GAM has a matching parametric term — typically Intercept only under the no-biomass GAM; phase terms are NA for GAM by design); (2) phase-specific FP slopes for all three models (GAM = mean of year-by-year by-smooth within each phase).
@@ -86,22 +86,22 @@ Phase-slope block:
   - fp_slope:1989-2000: primary -0.0056 | CAR -0.0138 | GAM(mean) -0.0043
   - fp_slope:2001-2007: primary +0.0885 | CAR +0.0817 | GAM(mean) +0.1084
   - fp_slope:2008-2015: primary +0.0580 | CAR +0.0520 | GAM(mean) +0.0582
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_sensitivity_comparison.csv
+Saved: ./outputs/h2h3_results_sensitivity_comparison.csv
 
 ## 3. Effect visualisation: FP effect by phase (primary) + GAM overlay
-Saved figure: /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_results_fp_effect_by_phase.png
-Saved year-grid slopes: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_fp_slopes_by_year.csv
+Saved figure: ./outputs/figures/h2h3_results_fp_effect_by_phase.png
+Saved year-grid slopes: ./outputs/h2h3_results_fp_slopes_by_year.csv
 
 ## 4. Random-effects summary (partial pooling)
 Rectangle random-intercept SD and partial pooling for the primary model: Spearman cor log(n_hauls) vs shrinkage_ratio = 0.440 across 158 rectangles (positive = more hauls, less shrinkage — expected pattern).
 Rectangle intercept SD = 0.1679 (95% CI [0.1484, 0.1899]); residual SD = 0.4470.
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_partial_pooling.csv
-Saved figure: /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_results_partial_pooling.png
+Saved: ./outputs/h2h3_results_partial_pooling.csv
+Saved figure: ./outputs/figures/h2h3_results_partial_pooling.png
 
 ## 5. Model diagnostics
 Primary model fit: Nakagawa R2 marginal = 0.0469, conditional = 0.1647 (manual Nakagawa–Schielzeth implementation — performance/MuMIn not installed). logLik = -6630.5, AIC = 13280.9, BIC = 13353.5.
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_model_fit.csv
-Saved residual diagnostics figure: /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_results_residual_diagnostics.png
+Saved: ./outputs/h2h3_results_model_fit.csv
+Saved residual diagnostics figure: ./outputs/figures/h2h3_results_residual_diagnostics.png
 DHARMa simulated-residual screen (primary model; n = 250 simulations):
   - Uniformity (KS): D = 0.0737, p = 7.698e-50
   - Dispersion: ratio/stat = 0.9976, p = 9.200e-01
@@ -112,7 +112,7 @@ Influence screen (approximate Cook's D using FE hat matrix): flag if (Cook's D >
   - row 1056, 44E7, year 1987: cooks_approx = 0.0044, hat = 0.0025, pearson = +3.758
   - row 7934, 42E8, year 2007: cooks_approx = 0.0040, hat = 0.0079, pearson = +1.990
   - row 648, 49E8, year 1986: cooks_approx = 0.0031, hat = 0.0130, pearson = +1.357
-Saved flagged observations: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_influence_flags.csv
+Saved flagged observations: ./outputs/h2h3_results_influence_flags.csv
 NOTE: Cook's D here is approximate (ignores random-effect structure in the hat matrix). Use as a screen for write-up caveats, not as a formal deletion diagnostic.
 Convergence (primary): code = 0, Hessian PD = TRUE, max|grad| = 1.633e-07, any NA SE = FALSE.
 
@@ -158,17 +158,17 @@ Nakagawa R2 (previous -> this): marginal 0.1042 -> 0.0469; conditional 0.1630 ->
 Sensitivity phase-slope correlations this re-run: primary-CAR = 1.000; primary-GAM = 0.988 (previous with-biomass run: primary-CAR ≈ 1.000, primary-GAM ≈ 0.989).
 
 ## Outputs
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_primary_fixed_effects.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_sensitivity_comparison.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_fp_slopes_by_phase.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_fp_slopes_by_year.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_partial_pooling.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_model_fit.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_influence_flags.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_wald_tests.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_model_objects.rds
-- /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_results_fp_effect_by_phase.png
-- /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_results_partial_pooling.png
-- /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_results_residual_diagnostics.png
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_sessionInfo.txt
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_run_log.md (this file)
+- ./outputs/h2h3_results_primary_fixed_effects.csv
+- ./outputs/h2h3_results_sensitivity_comparison.csv
+- ./outputs/h2h3_results_fp_slopes_by_phase.csv
+- ./outputs/h2h3_results_fp_slopes_by_year.csv
+- ./outputs/h2h3_results_partial_pooling.csv
+- ./outputs/h2h3_results_model_fit.csv
+- ./outputs/h2h3_results_influence_flags.csv
+- ./outputs/h2h3_results_wald_tests.csv
+- ./outputs/h2h3_results_model_objects.rds
+- ./outputs/figures/h2h3_results_fp_effect_by_phase.png
+- ./outputs/figures/h2h3_results_partial_pooling.png
+- ./outputs/figures/h2h3_results_residual_diagnostics.png
+- ./outputs/h2h3_results_sessionInfo.txt
+- ./outputs/h2h3_results_run_log.md (this file)

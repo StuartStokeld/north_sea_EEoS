@@ -7,11 +7,11 @@ Package: strucchange (version 1.5.4, Bai & Perron dynamic-programming least-squa
 Model: `mean_hours ~ year` — breaks allow BOTH the intercept and the linear slope (hours/year) to change at each breakpoint, matching how Section A's within-phase trends (A3) are themselves framed (separate linear fits per phase), rather than a pure mean-shift ('~1') model. This is a method/formula choice, not a value dictated by the briefing, so it is surfaced explicitly here.
 
 ## Data
-Read /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_designA1_year_fishing_summary.csv directly (31 year rows, 1985-2015), NOT recomputed from raw Couce data — same full 215-rectangle Couce universe as Section A. Series used: `mean_hours` (mean annual Couce fishing hours across all rectangles with coverage that year).
+Read ./outputs/h2h3_designA1_year_fishing_summary.csv directly (31 year rows, 1985-2015), NOT recomputed from raw Couce data — same full 215-rectangle Couce universe as Section A. Series used: `mean_hours` (mean annual Couce fishing hours across all rectangles with coverage that year).
 
 ## Break-count model-selection criterion (item 2)
 `h` = 0.15 (package default; minimum segment length = h*n = 4.65 ~= 5 observations) determines the maximum number of breaks the dynamic program can evaluate for n=31 observations: max feasible = 6 breaks (>= the 5 the briefing asked for; all 7 candidate counts from 0 to 6 are reported below, not just 0-5).
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_designA4_structbreak_criterion.csv
+Saved: ./outputs/h2h3_designA4_structbreak_criterion.csv
   - m=0 breaks: RSS=1.499e+08, BIC=575.4027
   - m=1 breaks: RSS=1.717e+07, BIC=518.5399
   - m=2 breaks: RSS=8.784e+06, BIC=508.0669
@@ -22,7 +22,7 @@ Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_designA4_structbreak_cri
 BIC-optimal break count = 4. NOTE: BIC at m=4 (487.9123) is only marginally lower than at m=3 (489.1390) — reported as a numeric fact about how decisive the BIC minimum is, not interpreted further.
 
 ## Selected break year(s) at the BIC-optimal count, with 95% CIs (item 3)
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_designA4_structbreak_years.csv
+Saved: ./outputs/h2h3_designA4_structbreak_years.csv
   - break 1: year = 1989, 95% CI = [1988, 1990]
   - break 2: year = 1997, 95% CI = [1996, 1998]
   - break 3: year = 2001, 95% CI = [2000, 2002]
@@ -39,10 +39,10 @@ Visual boundaries (from the briefing, eyeballed from h3_pre_D1/D3 and Section A)
   - [statistical_break_to_nearest_visual_boundary] 2008 -> nearest 2010 (|diff| = 2 years)
 
 ## Figure
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_designA4_structbreak_series.png
+Saved: ./outputs/figures/h2h3_designA4_structbreak_series.png
 
 ## Outputs
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_designA4_structbreak_criterion.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_designA4_structbreak_years.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_designA4_structbreak_series.png
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_designA4_structbreak_run_log.md (this file)
+- ./outputs/h2h3_designA4_structbreak_criterion.csv
+- ./outputs/h2h3_designA4_structbreak_years.csv
+- ./outputs/figures/h2h3_designA4_structbreak_series.png
+- ./outputs/h2h3_designA4_structbreak_run_log.md (this file)

@@ -15,6 +15,7 @@ output:
 ---
 
 ```{r setup, message=FALSE, warning=FALSE}
+knitr::opts_knit$set(root.dir = "..")
 library(tidyverse)
 library(rfishbase)
 library(knitr)
@@ -36,7 +37,7 @@ Supported formats: `.csv`, `.rds`.
 
 ```{r config}
 # ── USER SETTINGS ─────────────────────────────────────────────────────────────
-FISHGLOB_PATH <- "/Users/stuartstokeld/north_sea_eeos/FishGlob_data/outputs/Cleaned_data/NS-IBTS_clean.RData"
+FISHGLOB_PATH <- "FishGlob_data/outputs/Cleaned_data/NS-IBTS_clean.RData"
 MIN_YEAR      <- 1983
 SURVEY_FILTER <- "NS-IBTS"   # value in the 'survey' column; set NULL to skip
 QUARTER       <- 1            # Q1 only; set NULL to skip quarter filter

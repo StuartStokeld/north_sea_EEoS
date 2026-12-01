@@ -36,7 +36,7 @@ B_4tier: 45 of 49 units have data in both periods for mean residual; 49 of 49 fo
   Sample-size adequacy (Scheme B (pressure zones) / 4-tier): n_cells=94, n_hauls=10498, ICC=0.1250 (haul-level residual variance between-cell vs within-cell); required n/cell for reliability 0.7/0.8/0.9 -> 17/28/63.
 
 ## Feasibility summary
-Saved feasibility summary: /Users/stuartstokeld/north_sea_eeos/outputs/h3_policy_feasibility_summary.csv
+Saved feasibility summary: ./outputs/h3_policy_feasibility_summary.csv
   - Scheme A (block merge) / 2x2: n_units=62, n_units_usable_both_periods=55 (>= 5 hauls in both periods); pre mean/median/min = 114.9/141.5/0; post mean/median/min = 80.5/94.5/0
   - Scheme A (block merge) / 3x3: n_units=34, n_units_usable_both_periods=29 (>= 5 hauls in both periods); pre mean/median/min = 209.5/182.0/0; post mean/median/min = 146.9/151.0/2
   - Scheme B (pressure zones) / 3-tier: n_units=22, n_units_usable_both_periods=21 (>= 5 hauls in both periods); pre mean/median/min = 287.6/41.0/4; post mean/median/min = 191.6/30.5/0
@@ -46,12 +46,12 @@ Best-performing combination by n_units_usable_both_periods (at the exploratory M
 
 ## Sample-size adequacy for MIN_HAULS_PER_CELL (statistically defensible thresholds)
 The exploratory MIN_HAULS_PER_CELL = 5 gate above is a reference point only, not the primary feasibility filter. Method: for each scheme/parameter combination, label every haul with its cell (spatial unit x pre/post period), then decompose the haul-level residual's variance into between-cell and within-cell (haul-to-haul) components (one-way random-effects ANOVA, method-of-moments estimator for unbalanced groups — R/h3_pre_exploration_helpers.R::variance_components_anova(), same estimator used in the pre-H3 task's Section E). The resulting ICC (intraclass correlation = between-cell variance / total variance) is the fraction of haul-to-haul residual variation that reflects genuine between-cell signal rather than sampling noise. Inverting the Spearman-Brown formula (reliability of an n-haul cell mean = n*ICC / (1+(n-1)*ICC)) gives the number of hauls a cell needs for its mean to reach a target reliability — this is the same logic used to decide how many test items or raters are 'enough' in measurement theory, applied here to deciding how many hauls are 'enough' for one cell mean. If ICC <= 0 (no detectable between-cell signal at all), required n is reported as Inf — no amount of extra replication manufactures a signal that isn't there.
-Saved sample-size adequacy table: /Users/stuartstokeld/north_sea_eeos/outputs/h3_policy_sample_size_adequacy.csv
+Saved sample-size adequacy table: ./outputs/h3_policy_sample_size_adequacy.csv
   - Scheme A (block merge) / 2x2: n_cells=117, n_hauls=12069, ICC=0.1774 (var_between=0.0424, var_within=0.1968); R0.7->n=11, R0.8->n=19, R0.9->n=42
   - Scheme A (block merge) / 3x3: n_cells=64, n_hauls=12069, ICC=0.1513 (var_between=0.0362, var_within=0.2034); R0.7->n=14, R0.8->n=23, R0.9->n=51
   - Scheme B (pressure zones) / 3-tier: n_cells=43, n_hauls=10498, ICC=0.0975 (var_between=0.0236, var_within=0.2181); R0.7->n=22, R0.8->n=38, R0.9->n=84
   - Scheme B (pressure zones) / 4-tier: n_cells=94, n_hauls=10498, ICC=0.1250 (var_between=0.0300, var_within=0.2102); R0.7->n=17, R0.8->n=28, R0.9->n=63
-Saved feasibility-by-threshold sensitivity table: /Users/stuartstokeld/north_sea_eeos/outputs/h3_policy_feasibility_by_threshold.csv
+Saved feasibility-by-threshold sensitivity table: ./outputs/h3_policy_feasibility_by_threshold.csv
 This table repeats the n_units_usable_both_periods calculation across the fixed candidate grid (1, 2, 3, 5, 10, 15, 20, 30, 40, 50) AND each combo's own reliability-derived threshold(s) — the full 'explore beyond >=5 hauls' picture, not a single number.
 
 ## Secondary/robustness variant (symmetric trimmed window)
@@ -74,8 +74,8 @@ Symmetric window: 13 years either side of 2003 (pre = 1990-2002, post = 2003-201
 - **sample_size_sensitivity** `h3_policy_sample_size_sensitivity.png` — Percent of spatial units usable in both periods vs haul-count threshold, one line per scheme/parameter, with each combo's reliability-derived thresholds marked.
 
 ## Outputs
-- /Users/stuartstokeld/north_sea_eeos/outputs/h3_policy_feasibility_summary.csv (single-threshold reference table, MIN_HAULS_PER_CELL=5 only — exploratory)
-- /Users/stuartstokeld/north_sea_eeos/outputs/h3_policy_sample_size_adequacy.csv (variance decomposition + reliability-derived required-n per combo — statistically grounded)
-- /Users/stuartstokeld/north_sea_eeos/outputs/h3_policy_feasibility_by_threshold.csv (feasibility sensitivity across the full threshold grid — the primary deliverable for this question)
-- /Users/stuartstokeld/north_sea_eeos/outputs/h3_policy_run_log.md (this file)
-- 13 figures in /Users/stuartstokeld/north_sea_eeos/outputs/figures (h3_policy_*.png)
+- ./outputs/h3_policy_feasibility_summary.csv (single-threshold reference table, MIN_HAULS_PER_CELL=5 only — exploratory)
+- ./outputs/h3_policy_sample_size_adequacy.csv (variance decomposition + reliability-derived required-n per combo — statistically grounded)
+- ./outputs/h3_policy_feasibility_by_threshold.csv (feasibility sensitivity across the full threshold grid — the primary deliverable for this question)
+- ./outputs/h3_policy_run_log.md (this file)
+- 13 figures in ./outputs/figures (h3_policy_*.png)

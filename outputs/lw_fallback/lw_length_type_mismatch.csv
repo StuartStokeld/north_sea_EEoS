@@ -1,0 +1,9 @@
+aphia_id,individuals,biomass_g,hauls,accepted_name,fallback_level,Type,a_final,b_final,share_individuals,share_biomass
+126754,20,241532.69907105848,6,Gymnammodytes semisquamatus,type_unknown,NA,6e-4,3.476,3.1682710871186375e-7,8.674086789737968e-5
+126925,2621,3497.701120000002,39,Pomatoschistus lozanoi,SL_needs_conversion,SL,0.01024,3,4.1520192596689745e-5,1.2561182480107146e-6
+126449,129.5,1562.784051296668,52,Ciliata septentrionalis,SL_needs_conversion,SL,0.0089,3.131,2.051455528909318e-6,5.612376521564702e-7
+158960,4,1093.52576,4,Coryphaenoides rupestris,SL_needs_conversion,SL,0.00164,3,6.336542174237275e-8,3.927144186081241e-7
+274100,10,126.30545,2,Lycodes gracilis,SL_needs_conversion,SL,0.00355,3,1.5841355435593188e-7,4.535967343264733e-8
+127193,1,3.935571573892347,1,Artediellus atlanticus,other_review,NG,0.0763,2.1066,1.5841355435593188e-8,1.4133692676172466e-9
+126785,0,0,0,Pterycombus brama,SL_needs_conversion,SL,0.03837,3,0,0
+126451,0,0,0,Gaidropsarus argentatus,SL_needs_conversion,SL,0.01009,3,0,0

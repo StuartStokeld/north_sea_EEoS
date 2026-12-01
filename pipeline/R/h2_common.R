@@ -32,7 +32,7 @@ h2_ices_shapefile_path <- function(project_root) {
 }
 
 h2_output_paths <- function(project_root) {
-  out <- file.path(project_root, "outputs")
+  out <- file.path(eeos_output_dir(project_root))
   fig <- file.path(out, "figures")
   list(
     couce_year = file.path(out, "h2_couce_year_effort.rds"),

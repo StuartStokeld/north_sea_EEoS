@@ -61,37 +61,28 @@ suppressPackageStartupMessages(library(spaMM))
 # ---------------------------------------------------------------------------
 # Paths / settings
 # ---------------------------------------------------------------------------
-path_models_v2 <- file.path(project_root, "outputs", "primary_model_v2.rds")
-path_adjacency <- file.path(
-  project_root, "outputs", "h2h3_car_adjacency.rds"
+path_models_v2 <- file.path(eeos_output_dir(project_root), "primary_model_v2.rds")
+path_adjacency <- file.path(eeos_output_dir(project_root), "h2h3_car_adjacency.rds"
 )
-path_prop_h2 <- file.path(
-  project_root, "outputs", "phase_v2_proportional_effects_H2.csv"
+path_prop_h2 <- file.path(eeos_output_dir(project_root), "phase_v2_proportional_effects_H2.csv"
 )
-path_prop_h3 <- file.path(
-  project_root, "outputs", "phase_v2_proportional_effects_H3.csv"
+path_prop_h3 <- file.path(eeos_output_dir(project_root), "phase_v2_proportional_effects_H3.csv"
 )
-path_slopes <- file.path(
-  project_root, "outputs", "phase_v2_fp_slopes_by_phase.csv"
+path_slopes <- file.path(eeos_output_dir(project_root), "phase_v2_fp_slopes_by_phase.csv"
 )
 
-fig_dir <- file.path(project_root, "outputs", "figures")
+fig_dir <- file.path(eeos_output_dir(project_root), "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
-path_out_iter <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_iterations.csv"
+path_out_iter <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_iterations.csv"
 )
-path_out_sum_h2 <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_summary_H2.csv"
+path_out_sum_h2 <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_summary_H2.csv"
 )
-path_out_sum_h3 <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_summary_H3.csv"
+path_out_sum_h3 <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_summary_H3.csv"
 )
-path_out_conv <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_convergence_by_retention.csv"
+path_out_conv <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_convergence_by_retention.csv"
 )
-path_out_sum_md <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_summary.md"
+path_out_sum_md <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_summary.md"
 )
 path_out_fig_h2 <- file.path(
   fig_dir, "h2_car_subsampling_contrast_histograms.png"
@@ -99,14 +90,11 @@ path_out_fig_h2 <- file.path(
 path_out_fig_h3 <- file.path(
   fig_dir, "h3_car_subsampling_contrast_histograms.png"
 )
-path_out_run_log <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_run_log.md"
+path_out_run_log <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_run_log.md"
 )
-path_out_session <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_sessionInfo.txt"
+path_out_session <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_sessionInfo.txt"
 )
-path_out_rds <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_objects.rds"
+path_out_rds <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_objects.rds"
 )
 
 PHASE_V2 <- c("1985-1991", "1992-2001", "2002-2007", "2008-2015")
@@ -328,6 +316,7 @@ summarise_h2 <- function(ok_df, ref_df, phases, keep_frac, n_attempted, n_conver
         subsample_p975 = NA_real_,
         pct_sign_match = NA_real_,
         pct_sign_and_sig_match = NA_real_,
+        pct_sign_match_and_p05 = NA_real_,
         n_ok = 0L,
         n_attempted = n_attempted,
         n_converged = n_converged,
@@ -349,7 +338,10 @@ summarise_h2 <- function(ok_df, ref_df, phases, keep_frac, n_attempted, n_conver
       subsample_p025 = as.numeric(stats::quantile(sub$contrast, 0.025, na.rm = TRUE)),
       subsample_p975 = as.numeric(stats::quantile(sub$contrast, 0.975, na.rm = TRUE)),
       pct_sign_match = 100 * mean(same_sign),
+      # same sign and same significance status (p < 0.05 or not) as the full sample
       pct_sign_and_sig_match = 100 * mean(same_sign & same_sig),
+      # same sign and p < 0.05 (the Methods definition)
+      pct_sign_match_and_p05 = 100 * mean(same_sign & sub$p_value < ALPHA),
       n_ok = nrow(sub),
       n_attempted = n_attempted,
       n_converged = n_converged,
@@ -715,16 +707,16 @@ logmsg("Saved: ", path_out_sum_h2)
 logmsg("")
 logmsg("### H2 summary")
 logmsg(
-  "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % sign+sig match | % converged |"
+  "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % same sign and same significance status as the full sample | % same sign and p < 0.05 | % converged |"
 )
-logmsg("|---|---|---|---|---|---|---|")
+logmsg("|---|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(sum_h2_out))) {
   r <- sum_h2_out[i, ]
   logmsg(sprintf(
-    "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% |",
+    "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% | %.1f%% |",
     as.character(r$phase), 100 * r$retention, r$full_sample_contrast,
     r$subsample_median, r$subsample_p025, r$subsample_p975,
-    r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_converged
+    r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_sign_match_and_p05, r$pct_converged
   ))
 }
 
@@ -755,16 +747,16 @@ logmsg("Saved: ", path_out_sum_h3)
 logmsg("")
 logmsg("### H3 summary")
 logmsg(
-  "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % sign+sig match | % converged |"
+  "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % same sign and same significance status as the full sample | % same sign and p < 0.05 | % converged |"
 )
-logmsg("|---|---|---|---|---|---|---|")
+logmsg("|---|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(sum_h3_out))) {
   r <- sum_h3_out[i, ]
   logmsg(sprintf(
-    "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% |",
+    "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% | %.1f%% |",
     as.character(r$phase), 100 * r$retention, r$full_sample_contrast,
     r$subsample_median, r$subsample_p025, r$subsample_p975,
-    r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_converged
+    r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_sign_match_and_p05, r$pct_converged
   ))
 }
 
@@ -820,15 +812,15 @@ logmsg("Saved: ", path_out_fig_h3)
 
 fmt_md_table <- function(sum_out) {
   c(
-    "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % sign+sig match | % converged |",
-    "|---|---|---|---|---|---|---|",
+    "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % same sign and same significance status as the full sample | % same sign and p < 0.05 | % converged |",
+    "|---|---|---|---|---|---|---|---|",
     vapply(seq_len(nrow(sum_out)), function(i) {
       r <- sum_out[i, ]
       sprintf(
-        "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% |",
+        "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% | %.1f%% |",
         as.character(r$phase), 100 * r$retention, r$full_sample_contrast,
         r$subsample_median, r$subsample_p025, r$subsample_p975,
-        r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_converged
+        r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_sign_match_and_p05, r$pct_converged
       )
     }, character(1))
   )

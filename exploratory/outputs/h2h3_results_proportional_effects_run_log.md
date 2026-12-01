@@ -12,7 +12,7 @@ Why median: residual is left-skewed within phases; median is the typical haul an
   - 2008-2015: n=2501; median residual=-1.2747 (ratio=0.2795); mean residual=-1.1791 (ratio=0.3076); log(hours+1) IQR=2.209 (hours Q25–Q75: 1222–11131)
 
 ## Table
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_proportional_effects.csv
+Saved: ./outputs/h2h3_results_proportional_effects.csv
 
 Column groups:
   - pct_ratio_change_* : percent change in B_obs/B_pred (= (exp(slope*Δx)-1)*100)
@@ -34,10 +34,10 @@ Column groups:
   - 2008-2015: Δx(IQR)=2.209; % ratio change=+13.67% [+10.23, +17.22]; ratio 28.0% → 31.8% (+3.82 pp); gap closed=+5.30% [+3.97, +6.68]
 
 ## Figure
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_results_gap_closed_by_phase.png
+Saved: ./outputs/figures/h2h3_results_gap_closed_by_phase.png
 Percent-of-gap-closed (doubling) by phase with CI bars; year-midpoint x-axis and break-year markers match the absolute-scale FP-effect figure layout.
 
 ## Outputs
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_proportional_effects.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_results_gap_closed_by_phase.png
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_results_proportional_effects_run_log.md (this file)
+- ./outputs/h2h3_results_proportional_effects.csv
+- ./outputs/figures/h2h3_results_gap_closed_by_phase.png
+- ./outputs/h2h3_results_proportional_effects_run_log.md (this file)

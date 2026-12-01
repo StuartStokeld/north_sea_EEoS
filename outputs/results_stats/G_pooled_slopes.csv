@@ -1,0 +1,3 @@
+model,formula,term,slope,se,z,p,ci_lo,ci_hi,hauls,rectangles
+pooled FP_between (H2),abs_residual ~ FP_between + FP_within * phase_v2 + adjacency(1 | stat_rec),FP_between,0.0035502384645995934,0.010856516310928127,0.3270145194758228,0.743656903486841,-0.017728533504819538,0.024829010434018722,8938,158
+pooled FP_within (H3),abs_residual ~ FP_between * phase_v2 + FP_within + adjacency(1 | stat_rec),FP_within,6.671276471731005e-4,0.004322803973204097,0.15432752706540614,0.8773514938499467,-0.007805568140306929,0.00913982343465313,8938,158

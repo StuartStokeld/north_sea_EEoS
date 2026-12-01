@@ -11,13 +11,16 @@ h1_rebuild <- function() {
   }
   fg_path <- skip_if_no_file("FishGlob_data", "outputs", "Cleaned_data", "NS-IBTS_clean.RData")
   al <- suppressMessages(load_aligned_hl(root))
-  lw <- read.csv(file.path(root, "outputs", "fishbase_lw_lookup_v2.csv"))
-  st <- build_state_from_hl(al$hl, lw)$haul_state %>% filter_valid_haul_state() %>% normalize_haul_E()
+  lw <- read.csv(file.path(root, "outputs", "fishbase_lw_lookup_v3.csv"))
+  st <- build_state_from_hl(al$hl, lw)$haul_state %>%
+    left_join(al$hauls %>% select(haul_key, DataType, HaulDur, effort_f, StatRec, Gear, StNo), by = "haul_key") %>%
+    filter_valid_haul_state() %>% normalize_haul_E()
   ready <- prepare_datras_for_join(st)
   fg <- build_fishglob_haul_table(fg_path)
-  joined <- join_fishglob_datras(fg, ready)
-  eeos <- filter_eeos_inputs(joined)
-  .audit_cache$h1 <- list(al = al, st = st, ready = ready, fg = fg, joined = joined, eeos = eeos)
+  joined <- join_fishglob_datras(fg, ready)          # FishGlob-matched subset (B1 / comparisons)
+  inhouse <- build_inhouse_haul_table(ready, fg)     # primary B_obs (EEOS_BOBS_SOURCE = inhouse)
+  eeos <- filter_eeos_inputs(inhouse)
+  .audit_cache$h1 <- list(al = al, st = st, ready = ready, fg = fg, joined = joined, inhouse = inhouse, eeos = eeos)
   .audit_cache$h1
 }
 
@@ -36,18 +39,20 @@ test_that("accounting: every HL haul ends in exactly one effort bucket; counts r
   expect_setequal(unique(h$al$hl$haul_key), h$al$hauls$haul_key[h$al$hauls$effort_reason == "kept"])
 })
 
-test_that("accounting: H1 stage counts 10,406 -> 10,172 -> 10,128 -> 10,123 solved, and the outputs match the rebuild", {
+test_that("accounting: H1 (in-house B_obs) = effort-kept hauls -> valid state -> EEoS filters -> solved, and the outputs match the rebuild", {
+  # Counts are pinned after the Branch B pipeline run; before it, outputs/ holds the Branch A run.
   h <- h1_rebuild()
   expect_equal(nrow(h$st), 10406L)
-  expect_equal(nrow(h$joined), 10172L)
-  expect_equal(nrow(h$eeos), 10128L)
+  expect_equal(nrow(h$joined), 10172L) # FishGlob-matched subset, unchanged by the 9 Nov HL
   pred <- cached_rds("outputs", "haul_eeos_predictions.rds")
   failed <- cached_rds("outputs", "eeos_failed_hauls.rds")
+  expect_true(all(pred$B_obs_source == "inhouse"))
+  expect_equal(nrow(h$eeos), 10404L)
+  expect_equal(nrow(pred), 10399L)
   expect_equal(nrow(pred) + nrow(failed), nrow(h$eeos)) # failed solves (F-A16) are the only further loss
-  expect_equal(nrow(failed), 5L)
-  expect_setequal(c(pred$haul_id, failed$haul_id), h$eeos$haul_id)
-  m <- inner_join(h$eeos %>% select(haul_id, S, N, E, B_obs, m_min),
-                  pred %>% select(haul_id, S, N, E, B_obs, m_min), by = "haul_id")
+  expect_setequal(c(pred$haul_key, failed$haul_key), h$eeos$haul_key)
+  m <- inner_join(h$eeos %>% select(haul_key, S, N, E, B_obs, m_min),
+                  pred %>% select(haul_key, S, N, E, B_obs, m_min), by = "haul_key")
   expect_equal(m$S.x, m$S.y)
   expect_equal(m$N.x, m$N.y)
   expect_equal(m$E.x, m$E.y)
@@ -62,10 +67,12 @@ test_that("joins neither duplicate nor lose rows", {
   expect_false(anyDuplicated(h$joined$join_key) > 0)
 })
 
-test_that("accounting: H2/H3 panel = 8,665 hauls in 158 rectangles, each with >= 10 H1 hauls", {
+# Branch B primary (B2: in-house B_obs, v3 lookup). Run the suite on the B2 folder:
+#   EEOS_OUTPUT_DIR=outputs/variants/B2 Rscript pipeline/tests/run_all.R
+test_that("accounting: H2/H3 panel = 8,938 hauls in 158 rectangles, each with >= 10 H1 hauls", {
   v2 <- cached_rds("outputs", "primary_model_v2.rds")
   d <- v2$data
-  expect_equal(nrow(d), 8665L)
+  expect_equal(nrow(d), 8938L)
   expect_equal(length(unique(d$stat_rec)), 158L)
   pred <- cached_rds("outputs", "haul_eeos_predictions.rds")
   n_h1 <- table(pred$stat_rec)[unique(as.character(d$stat_rec))]
@@ -93,6 +100,22 @@ test_that("provenance: no hard-coded absolute paths in pipeline code", {
   hits <- unlist(lapply(files, function(f) {
     x <- readLines(f, warn = FALSE)
     if (any(grepl("/Users/|C:\\\\", x))) basename(f) else NULL
+  }))
+  expect_length(hits, 0L)
+})
+
+test_that("provenance: no home-folder paths in tracked files (.R, .Rmd, .md; .txt under outputs)", {
+  root <- audit_repo_root()
+  tracked <- tryCatch(system2("git", c("-C", shQuote(root), "ls-files"), stdout = TRUE),
+                      error = function(e) character(0))
+  skip_if(length(tracked) == 0L, "git not available")
+  keep <- grepl("\\.(R|Rmd|md)$", tracked) |
+    (grepl("^(outputs|exploratory/outputs)/", tracked) & grepl("\\.txt$", tracked))
+  files <- file.path(root, tracked[keep])
+  files <- files[file.exists(files)]
+  hits <- unlist(lapply(files, function(f) {
+    x <- readLines(f, warn = FALSE)
+    if (any(grepl("/(Users|home)/[^/[:space:]]+/", x))) sub(paste0("^", root, "/"), "", f) else NULL
   }))
   expect_length(hits, 0L)
 })

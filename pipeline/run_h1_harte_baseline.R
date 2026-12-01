@@ -14,10 +14,10 @@ source(file.path(r_dir, "h1_common.R"))
 source(file.path(r_dir, "h1_harte_baseline_helpers.R"))
 project_root <- get_project_root_from(script_dir)
 
-path_preds <- file.path(project_root, "outputs", "haul_eeos_predictions.rds")
-path_metrics_csv <- file.path(project_root, "outputs", "h1_harte_baseline_metrics.csv")
-path_out_rds <- file.path(project_root, "outputs", "h1_harte_baseline.rds")
-path_fig_dir <- file.path(project_root, "outputs", "figures")
+path_preds <- file.path(eeos_output_dir(project_root), "haul_eeos_predictions.rds")
+path_metrics_csv <- file.path(eeos_output_dir(project_root), "h1_harte_baseline_metrics.csv")
+path_out_rds <- file.path(eeos_output_dir(project_root), "h1_harte_baseline.rds")
+path_fig_dir <- file.path(eeos_output_dir(project_root), "figures")
 
 stopifnot(file.exists(path_preds))
 
@@ -25,7 +25,7 @@ haul <- readRDS(path_preds)
 haul <- augment_haul_harte_baseline(haul, project_root)
 metrics <- harte_baseline_metrics(haul)
 fig2_lev <- fig2_leverage_diagnostic(haul, n_exclude = 2L)
-path_fig2_lev <- file.path(project_root, "outputs", "h1_fig2_leverage_hauls.csv")
+path_fig2_lev <- file.path(eeos_output_dir(project_root), "h1_fig2_leverage_hauls.csv")
 
 dir.create(dirname(path_metrics_csv), recursive = TRUE, showWarnings = FALSE)
 write.csv(metrics, path_metrics_csv, row.names = FALSE)

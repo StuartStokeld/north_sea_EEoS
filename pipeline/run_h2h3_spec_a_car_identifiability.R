@@ -42,16 +42,17 @@ suppressPackageStartupMessages(library(spaMM))
 
 PHASE_V2_LEVELS <- c("1985-1991", "1992-2001", "2002-2007", "2008-2015")
 
-path_primary <- file.path(project_root, "outputs", "primary_model_v2.rds")
-path_adjacency <- file.path(project_root, "outputs", "h2h3_car_adjacency.rds")
-path_out_fp_lag <- file.path(project_root, "outputs", "fp_between_lag_rectangle.rds")
-path_knn <- file.path(project_root, "outputs", "knn_listw_k4.rds")
+path_primary <- file.path(eeos_output_dir(project_root), "primary_model_v2.rds")
+path_adjacency <- file.path(eeos_output_dir(project_root), "h2h3_car_adjacency.rds")
+path_out_fp_lag <- file.path(eeos_output_dir(project_root), "fp_between_lag_rectangle.rds")
+path_knn <- file.path(eeos_output_dir(project_root), "knn_listw_k4.rds")
 
-path_out_fit <- file.path(project_root, "outputs", "primary_model_v2_spec_a_car.rds")
-path_out_diag <- file.path(project_root, "outputs", "spec_a_car_identifiability.csv")
-path_out_md <- file.path(project_root, "outputs", "spec_a_car_identifiability.md")
-path_out_run_log <- file.path(project_root, "outputs", "spec_a_car_identifiability_run_log.md")
-path_out_session <- file.path(project_root, "outputs", "spec_a_car_identifiability_sessionInfo.txt")
+path_out_fit <- file.path(eeos_output_dir(project_root), "primary_model_v2_spec_a_car.rds")
+path_out_diag <- file.path(eeos_output_dir(project_root), "spec_a_car_identifiability.csv")
+path_out_coefs <- file.path(eeos_output_dir(project_root), "spec_a_car_identifiability_coefs.csv")
+path_out_md <- file.path(eeos_output_dir(project_root), "spec_a_car_identifiability.md")
+path_out_run_log <- file.path(eeos_output_dir(project_root), "spec_a_car_identifiability_run_log.md")
+path_out_session <- file.path(eeos_output_dir(project_root), "spec_a_car_identifiability_sessionInfo.txt")
 
 run_log <- character(0)
 logmsg <- function(...) {
@@ -378,7 +379,7 @@ diag_row <- data.frame(
   stringsAsFactors = FALSE
 )
 write_csv(diag_row, path_out_diag)
-write_csv(coef_tab, sub("identifiability.csv", "identifiability_coefs.csv", path_out_diag))
+write_csv(coef_tab, path_out_coefs)
 
 saveRDS(
   list(

@@ -20,7 +20,7 @@ H3 IQR benchmark: phase-specific IQR(FP_within) among hauls in that phase (reali
 H3 doubling convention: NOT APPLICABLE. FP_within is a mean-zero deviation (can be negative); 'doubling fishing hours' is not a meaningful contrast on this scale. Only the IQR-of-deviation benchmark is reported for H3.
 
 ## H2 table (FP_between, CAR)
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_proportional_effects_H2.csv
+Saved: ./outputs/h2h3_wb_proportional_effects_H2.csv
 Gap labelling: positive pct_gap_change = gap closed/narrowed; negative = gap widened.
   - 1985-1988: slope=-0.0434; doubling: ratio change=-2.96%, gap widened by 0.97% [-1.74, -0.17]; IQR(Δx=1.755): ratio change=-7.34%, gap widened by 2.39%
   - 1989-2000: slope=-0.0518; doubling: ratio change=-3.53%, gap widened by 1.08% [-1.65, -0.49]; IQR(Δx=1.755): ratio change=-8.69%, gap widened by 2.65%
@@ -28,7 +28,7 @@ Gap labelling: positive pct_gap_change = gap closed/narrowed; negative = gap wid
   - 2008-2015: slope=+0.0133; doubling: ratio change=+0.93%, gap closed by 0.36% [-0.44, 1.17]; IQR(Δx=1.755): ratio change=+2.36%, gap closed by 0.92%
 
 ## H3 table (FP_within, primary) — IQR-of-deviation only
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_proportional_effects_H3.csv
+Saved: ./outputs/h2h3_wb_proportional_effects_H3.csv
 NOTE: No doubling-convention columns for H3. FP_within is mean-zero by construction; a doubling benchmark does not apply. See doubling_note column in the CSV.
   - 1985-1988: slope=+0.0317; IQR(Δx=1.072): ratio change=+3.46% [-0.42, +7.49]; ratio 24.6% → 25.4% (+0.85 pp); gap closed by 1.13% [-0.14, 2.44]
   - 1989-2000: slope=+0.0415; IQR(Δx=0.530): ratio change=+2.23% [+0.60, +3.87]; ratio 23.4% → 23.9% (+0.52 pp); gap closed by 0.68% [0.18, 1.18]
@@ -36,11 +36,11 @@ NOTE: No doubling-convention columns for H3. FP_within is mean-zero by construct
   - 2008-2015: slope=+0.0571; IQR(Δx=0.890): ratio change=+5.21% [+3.00, +7.48]; ratio 28.0% → 29.4% (+1.46 pp); gap closed by 2.02% [1.16, 2.90]
 
 ## Figure
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_wb_gap_change_by_phase.png
+Saved: ./outputs/figures/h2h3_wb_gap_change_by_phase.png
 Two series: H2 gap-change under doubling; H3 gap-change under phase IQR(FP_within). Sign convention labelled on the y-axis (closed vs widened).
 
 ## Outputs
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_proportional_effects_H2.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_proportional_effects_H3.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_wb_gap_change_by_phase.png
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_proportional_effects_run_log.md (this file)
+- ./outputs/h2h3_wb_proportional_effects_H2.csv
+- ./outputs/h2h3_wb_proportional_effects_H3.csv
+- ./outputs/figures/h2h3_wb_gap_change_by_phase.png
+- ./outputs/h2h3_wb_proportional_effects_run_log.md (this file)

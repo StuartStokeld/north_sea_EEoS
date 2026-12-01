@@ -14,18 +14,18 @@ Built the raw binary (0/1) adjacency matrix from this SAME reused neighbour list
 10464 hauls across 158 rectangles — same universe, same fixed-effect construction as Round 1 (see that run log for the full breakdown of the H2-panel/Couce-year join).
 
 ## Reusing Round 1's plain non-spatial comparison model
-Loaded fit_plain (residual ~ log_hours_total * phase + mean_ln_B_obs + (1 | stat_rec)) directly from /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_model_objects.rds — NOT refit here, per the brief.
+Loaded fit_plain (residual ~ log_hours_total * phase + mean_ln_B_obs + (1 | stat_rec)) directly from ./outputs/h2h3_feasibility_model_objects.rds — NOT refit here, per the brief.
 
 ## Model fitting
 Fitting CAR model: residual ~ log_hours_total * phase + mean_ln_B_obs + adjacency(1 | stat_rec) via spaMM::fitme(..., method = "REML") ...
 CAR model fit time: 0.94 sec elapsed (0.71 sec user, 0.04 sec system).
 Fit-time comparison (all reused times parsed directly from outputs/h2h3_feasibility_run_log.md, not refit): CAR adjacency model (spaMM, this script) = 0.94 sec elapsed; Round 1 plain (1 | stat_rec) model (glmmTMB) = 0.70 sec elapsed; Round 1 full continuous-spatial exp() model (glmmTMB) = 1.60 sec elapsed. All three are fast (single-digit seconds); the CAR model here is comparable to or faster than both Round 1 models, consistent with spaMM's non-MCMC REML fitting on this modestly-sized (158 x 158) adjacency matrix — fit time is not a practical obstacle to iterating on this model during further development.
-Saved fitted model objects (+ analysis data.frame + adjacency matrix): /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_round2_model_objects.rds
+Saved fitted model objects (+ analysis data.frame + adjacency matrix): ./outputs/h2h3_feasibility_round2_model_objects.rds
 
 ## 1. Convergence diagnostics
 spaMM's fitme() does not expose an iterative-optimizer status code the way glmmTMB does (no MCMC either — REML/ML via TMB-free internal likelihood maximisation). Reporting what IS available: (a) any warnings/errors captured during the fit, (b) a robustness check refitting from 3 different starting values for rho spanning the admissible range [-0.2634, 0.1317] and confirming they converge to the same estimate (a standard local-optimum check), and (c) whether all fixed-effect standard errors are finite.
   - car_adjacency: warnings during fit = 0 (none); refits from near-lower/zero/near-upper starting rho all converge to rho = 0.130881 (robust to starting value = TRUE); any non-finite fixed-effect SE = FALSE.
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_round2_convergence_diagnostics.csv
+Saved: ./outputs/h2h3_feasibility_round2_convergence_diagnostics.csv
 
 ## 2. Spatial autocorrelation parameter (rho) identification
 rho estimate = 0.130881. Admissible range for this adjacency matrix (from its eigenvalues, 1/lambda_min to 1/lambda_max) = [-0.263426, 0.131705]. 95% parametric bootstrap CI (percentile method, 99 replicates, seed = 123) = [0.082114, 0.131576]. Rho lies 99.8% of the way from the lower bound to the upper bound of the admissible range (i.e. 0.2% of the range's width from the UPPER bound).
@@ -57,8 +57,8 @@ Same rectangles, simple non-spatial model (reused from Round 1):
   - 40F7: n_hauls = 74, unpooled_intercept = -0.1408, random_intercept = -0.1399, shrinkage_ratio = 0.994
   - 39F4: n_hauls = 82, unpooled_intercept = -0.0497, random_intercept = -0.0583, shrinkage_ratio = 1.173
   - 38F7: n_hauls = 111, unpooled_intercept = -0.1957, random_intercept = -0.1921, shrinkage_ratio = 0.982
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_round2_partial_pooling.csv
-Saved figure: /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_feasibility_round2_partial_pooling.png
+Saved: ./outputs/h2h3_feasibility_round2_partial_pooling.csv
+Saved figure: ./outputs/figures/h2h3_feasibility_round2_partial_pooling.png
 
 ## 4. Fixed effects: CAR adjacency model vs plain non-spatial comparison (reused from Round 1)
 Descriptive only — NOT a formal model-selection test, and NOT an interpretation of the fishing-pressure or interaction terms as answering H2/H3. Reporting how much fixed-effect estimates and SEs shift between the plain non-spatial model (Round 1, reused) and this CAR adjacency model:
@@ -71,7 +71,7 @@ Descriptive only — NOT a formal model-selection test, and NOT an interpretatio
   - log_hours_total:phase1989-2000: estimate -0.0102 -> -0.0089 (+12.2%); SE 0.0146 -> 0.0146 (-0.3%)
   - log_hours_total:phase2001-2007: estimate 0.0872 -> 0.0875 (+0.3%); SE 0.0146 -> 0.0146 (-0.5%)
   - log_hours_total:phase2008-2015: estimate 0.0579 -> 0.0575 (-0.6%); SE 0.0145 -> 0.0144 (-0.5%)
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_round2_fixed_effects.csv
+Saved: ./outputs/h2h3_feasibility_round2_fixed_effects.csv
 
 ## Feasibility verdict
 Fit-level behaviour (no warnings/errors during fitting, robust to 3 different starting values for rho, all fixed-effect SEs finite): TRUE.
@@ -81,10 +81,10 @@ PLAIN STATEMENT (per the brief — feasible / feasible with caveats / not feasib
 This verdict is about model FIT BEHAVIOUR only — it does not interpret, and is not based on, the sign, magnitude, or significance of the fishing-pressure or fishing-pressure x phase coefficients.
 
 ## Outputs
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_round2_fixed_effects.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_round2_spatial_param.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_round2_partial_pooling.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_round2_convergence_diagnostics.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_round2_model_objects.rds
-- /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_feasibility_round2_partial_pooling.png
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_feasibility_round2_run_log.md (this file)
+- ./outputs/h2h3_feasibility_round2_fixed_effects.csv
+- ./outputs/h2h3_feasibility_round2_spatial_param.csv
+- ./outputs/h2h3_feasibility_round2_partial_pooling.csv
+- ./outputs/h2h3_feasibility_round2_convergence_diagnostics.csv
+- ./outputs/h2h3_feasibility_round2_model_objects.rds
+- ./outputs/figures/h2h3_feasibility_round2_partial_pooling.png
+- ./outputs/h2h3_feasibility_round2_run_log.md (this file)

@@ -55,6 +55,8 @@ dg_resolve <- function(e, vars) {
       sep <- if (fn == "file.path") "/" else ""
       return(gsub("/+", "/", paste(parts, collapse = sep)))
     }
+    # pipeline/R/h1_common.R: per-variant output dir (EEOS_OUTPUT_DIR) and shared inputs both default to outputs/
+    if (fn %in% c("eeos_output_dir", "eeos_shared_dir")) return("outputs")
     if (fn %in% c("normalizePath", "path.expand")) return(dg_resolve(e[[2]], vars))
     if (fn == "test_path") return(NA_character_)
   }

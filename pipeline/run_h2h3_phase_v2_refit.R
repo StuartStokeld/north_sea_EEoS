@@ -54,14 +54,14 @@ if (!requireNamespace("foreign", quietly = TRUE)) {
 # Paths
 # ---------------------------------------------------------------------------
 paths <- h2_output_paths(project_root)
-path_models <- file.path(project_root, "outputs", "h2h3_wb_model_objects.rds")
+path_models <- file.path(eeos_output_dir(project_root), "h2h3_wb_model_objects.rds")
 path_panel <- paths$panel
 
-path_out_model <- file.path(project_root, "outputs", "primary_model_v2.rds")
-path_out_compare <- file.path(project_root, "outputs", "phase_v2_vs_original_comparison.csv")
-path_out_blup <- file.path(project_root, "outputs", "phase_v2_blup_diagnostic.csv")
-path_out_run_log <- file.path(project_root, "outputs", "phase_v2_refit_run_log.md")
-path_out_session <- file.path(project_root, "outputs", "phase_v2_refit_sessionInfo.txt")
+path_out_model <- file.path(eeos_output_dir(project_root), "primary_model_v2.rds")
+path_out_compare <- file.path(eeos_output_dir(project_root), "phase_v2_vs_original_comparison.csv")
+path_out_blup <- file.path(eeos_output_dir(project_root), "phase_v2_blup_diagnostic.csv")
+path_out_run_log <- file.path(eeos_output_dir(project_root), "phase_v2_refit_run_log.md")
+path_out_session <- file.path(eeos_output_dir(project_root), "phase_v2_refit_sessionInfo.txt")
 
 stopifnot(file.exists(path_models), file.exists(path_panel))
 
@@ -263,10 +263,10 @@ comparison <- data.frame(
     "rectangle_RE_variance"
   ),
   note = c(
-    "reference-phase main effect (original phase 1985-1988)",
-    "SE of FP_between reference-phase main effect",
-    "reference-phase main effect (original phase 1985-1988)",
-    "SE of FP_within reference-phase main effect",
+    "reference-phase main effect (phase_v2 reference 1985-1991; original-phase column: 1985-1988)",
+    "SE of FP_between reference-phase main effect (phase_v2 reference 1985-1991)",
+    "reference-phase main effect (phase_v2 reference 1985-1991; original-phase column: 1985-1988)",
+    "SE of FP_within reference-phase main effect (phase_v2 reference 1985-1991)",
     "Akaike information criterion (REML)",
     "Bayesian information criterion (REML)",
     "VarCorr (1|stat_rec) intercept variance"
@@ -291,11 +291,6 @@ comparison <- data.frame(
   ),
   stringsAsFactors = FALSE
 )
-# Clarify that v2 reference phase is 1985-1991
-comparison$note[comparison$quantity == "FP_between_coef"] <-
-  "reference-phase main effect (orig 1985-1988; v2 1985-1991)"
-comparison$note[comparison$quantity == "FP_within_coef"] <-
-  "reference-phase main effect (orig 1985-1988; v2 1985-1991)"
 
 write_csv(comparison, path_out_compare)
 logmsg("Saved: ", path_out_compare)

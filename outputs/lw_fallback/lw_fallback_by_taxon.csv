@@ -1,0 +1,221 @@
+aphia_id,individuals,biomass_g,hauls,individuals_h23,accepted_name,worms_rank,fallback_level,genus_key,family_key,a_final,b_final,group,share_individuals,share_biomass
+125537,21685.623000000003,45844.04376281836,460,19427.223,Gobiidae,Family,family_mean,NA,Gobiidae,0.00855459016393442,3.135711475409836,family fallback,3.435296617852801e-4,1.6463825226175407e-5
+125516,16068,157761.8226788614,267,15906,Ammodytidae,Family,family_mean,NA,Ammodytidae,0.0039825,3.03505625,family fallback,2.5453889913911533e-4,5.665650022902717e-5
+125598,987.5,140889.88260807763,18,987.5,Triglidae,Family,family_mean,NA,Triglidae,0.01010403846153846,3.026292307692308,family fallback,1.5643338492648518e-5,5.059733420106915e-5
+125606,620.7280000000001,789.0316149234615,104,547.7280000000001,Syngnathidae,Family,family_mean,NA,Syngnathidae,3.282758620689655e-4,3.0642641379310347,family fallback,9.833172876825044e-6,2.8336240740967713e-7
+125508,592,31641.125311326217,10,592,Argentinidae,Family,family_mean,NA,Argentinidae,0.00371142857142857,3.2024357142857145,family fallback,9.378082417871314e-6,1.136317642004546e-5
+125522,206.285,2753.144287999183,37,206.285,Callionymidae,Family,family_mean,NA,Callionymidae,0.0231115625,2.642653125,family fallback,3.267834006031392e-6,9.887279275486645e-7
+105716,71,157175.06704099366,22,71,Squalidae,Family,family_mean,NA,Squalidae,0.00396657894736842,3.071063157894737,family fallback,1.124736235927134e-6,5.6445780548138926e-5
+125581,61,543.6157201678782,13,61,Soleidae,Family,family_mean,NA,Soleidae,0.00900298507462686,3.0810895522388058,family fallback,9.663226815711996e-7,1.9522697983078628e-7
+126878,54,63.46642384439041,22,35,Crystallogobius linearis,Species,family_mean,Crystallogobius,Gobiidae,0.00855459016393442,3.135711475409836,family fallback,8.554331935220456e-7,2.27924943818302e-8
+105711,16.5,44746.99526881536,6,16.5,Rajidae,Family,family_mean,NA,Rajidae,0.00486463414634146,3.2415646341463416,family fallback,2.613823646872917e-7,1.6069845699339837e-5
+125576,14,88.38125242374994,5,14,Bothidae,Family,family_mean,NA,Bothidae,0.00711290322580645,3.0833451612903224,family fallback,2.217789760983081e-7,3.174007730869629e-8
+127201,12,75.37360737484764,10,8,Micrenophrys lilljeborgii,Species,family_mean,Micrenophrys,Cottidae,0.0134975,3.100016666666667,family fallback,1.9009626522712124e-7,2.7068683227554095e-8
+125617,4,665.8336292030921,3,4,Zeidae,Family,family_mean,NA,Zeidae,0.02559466666666666,2.8945666666666665,family fallback,6.336542174237375e-8,2.391187077131406e-7
+125613,3,69.12580569513108,1,3,Caproidae,Family,family_mean,NA,Caproidae,0.03284428571428571,2.780685714285714,family fallback,4.752406630678031e-8,2.4824930136425492e-8
+125564,2,55.964794101504836,1,2,Sparidae,Family,family_mean,NA,Sparidae,0.01732736263736263,2.9893098901098902,family fallback,3.168271087118687e-8,2.0098458017208367e-8
+125566,2,322.2587432495032,1,2,Stichaeidae,Family,family_mean_fishbase,NA,Stichaeidae,0.01731111111111111,3.025605555555555,family fallback,3.168271087118687e-8,1.1573175468368807e-7
+125475,1,2.9381978282197827,1,1,Phycidae,Family,family_mean,NA,Phycidae,0.0044278947368421,3.2247842105263156,family fallback,1.5841355435593436e-8,1.0551856152570073e-9
+125477,1,1.973677912134325,1,1,Gobiesocidae,Family,family_mean,NA,Gobiesocidae,0.01533333333333333,2.9996666666666667,family fallback,1.5841355435593436e-8,7.088006539356958e-10
+125519,1,11.339432183280861,1,1,Blenniidae,Family,family_mean,NA,Blenniidae,0.01672764705882353,2.9594529411764707,family fallback,1.5841355435593436e-8,4.072294115141284e-9
+125546,1,21.065001641658633,1,1,Mugilidae,Family,family_mean,NA,Mugilidae,0.0132691304347826,2.917941304347826,family fallback,1.5841355435593436e-8,7.565006856978989e-9
+125575,1,105.13631885526435,1,0,Zoarcidae,Family,family_mean,NA,Zoarcidae,0.00871,2.9382625,family fallback,1.5841355435593436e-8,3.7757270879328486e-8
+125476,0,0,0,0,Gasterosteidae,Family,family_mean,NA,Gasterosteidae,0.00954,3.09282,family fallback,0,0
+125909,40361,389245.21207463765,344,40084,Ammodytes,Genus,genus_mean,Ammodytes,Ammodytidae,0.00370545454545454,3.0717454545454546,genus fallback,6.393729467359867e-4,1.3978839159297672e-4
+125999,18823.914999999997,26794.92788952542,513,16309.545,Pomatoschistus,Genus,genus_mean,Pomatoschistus,Gobiidae,0.0085676923076923,3.0368538461538463,genus fallback,2.981963282043988e-4,9.622776995927009e-6
+125885,2139,65252.5172456665,56,2139,Argentina,Genus,genus_mean,Argentina,Argentinidae,0.00371142857142857,3.2024357142857145,genus fallback,3.3884659276734363e-5,2.3433928408644482e-5
+300719,569,5585.9448416174955,21,541,Gadiculus thori,Species,genus_mean,Gadiculus,Gadidae,0.00830916666666666,3.1024833333333333,genus fallback,9.013731242852665e-6,2.0060625557214742e-6
+105732,219,148454.83231986527,20,200,Mustelus,Genus,genus_mean,Mustelus,Triakidae,0.00254484848484848,3.1098181818181816,genus fallback,3.4692568403949627e-6,5.331411046417646e-5
+126160,88,2343.062774306958,4,88,Liparis,Genus,genus_mean,Liparis,Liparidae,0.0184,3.0614,genus fallback,1.3940392783322225e-6,8.414566614089609e-7
+125988,83,209.91113401926438,16,83,Gobius,Genus,genus_mean,Gobius,Gobiidae,0.01013291666666666,3.1019625,genus fallback,1.3148325011542552e-6,7.53847160909566e-8
+125911,75,1417.4150493126479,6,75,Hyperoplus,Genus,genus_mean,Hyperoplus,Ammodytidae,0.00559,2.823925,genus fallback,1.1881016576695078e-6,5.090317460991708e-7
+126227,53,40.00346075169402,11,53,Syngnathus,Genus,genus_mean,Syngnathus,Syngnathidae,3.047619047619048e-4,3.2241885714285714,genus fallback,8.395918380864521e-7,1.4366315276756214e-8
+105766,43,33619.2990413753,18,43,Raja,Genus,genus_mean,Raja,Rajidae,0.0025503125,3.2860015625,genus fallback,6.811782837305178e-7,1.2073591642730375e-5
+126127,39,368.3868810700818,13,39,Buglossidium,Genus,genus_mean,Buglossidium,Soleidae,0.01012533333333333,3.04652,genus fallback,6.178128619881441e-7,1.32297605702766e-7
+125731,23.5,210.86112656864233,1,0,Gadiculus,Genus,genus_mean,Gadiculus,Gadidae,0.00830916666666666,3.1024833333333333,genus fallback,3.722718527364458e-7,7.572588388540436e-8
+711846,18,109011.86689825584,13,16,Dipturus intermedius,Species,genus_mean,Dipturus,Rajidae,0.0074,2.9532,genus fallback,2.851443978406819e-7,3.91490840877263e-5
+126109,11,177.07489710990401,6,11,Arnoglossus,Genus,genus_mean,Arnoglossus,Bothidae,0.00711290322580645,3.0833451612903224,genus fallback,1.742549097915278e-7,6.359234305427743e-8
+125992,7,50.68818161251473,4,0,Lesueurigobius,Genus,genus_mean,Lesueurigobius,Gobiidae,0.01565333333333333,2.7796777777777777,genus fallback,1.1088948804915405e-7,1.8203485002732588e-8
+125930,5,11.361288243728591,3,5,Callionymus,Genus,genus_mean,Callionymus,Callionymidae,0.0231115625,2.642653125,genus fallback,7.920677717796718e-8,4.080143212424365e-9
+126129,5,353.89978869220226,2,5,Microchirus,Genus,genus_mean,Microchirus,Soleidae,0.01062090909090909,3.082018181818182,genus fallback,7.920677717796718e-8,1.2709490242076817e-7
+125743,4,226.75386488425838,2,4,Gaidropsarus,Genus,genus_mean,Gaidropsarus,Gaidropsaridae,0.00734090909090909,3.016409090909091,genus fallback,6.336542174237375e-8,8.143339230999622e-8
+127071,3,28.62906115740231,3,1,Chirolophis ascanii,Species,genus_mean_fishbase,Chirolophis,Stichaeidae,0.00456666666666666,3.141,genus fallback,4.752406630678031e-8,1.0281463426820135e-8
+711847,3,741.8202561664499,1,3,Dipturus flossada,Species,genus_mean,Dipturus,Rajidae,0.0074,2.9532,genus fallback,4.752406630678031e-8,2.6640754271041357e-7
+126125,2,12.886643534019289,1,2,Zeugopterus,Genus,genus_mean,Zeugopterus,Scophthalmidae,0.0139,3.146,genus fallback,3.168271087118687e-8,4.627939193012274e-9
+126154,2,14.847800000000001,2,2,Triglops,Genus,genus_mean,Triglops,Cottidae,0.0088,3,genus fallback,3.168271087118687e-8,5.332243059925459e-9
+125620,1,687.9027789006063,1,1,Anguilla,Genus,genus_mean,Anguilla,Anguillidae,0.00210283582089552,3.0951059701492536,genus fallback,1.5841355435593436e-8,2.4704433105889056e-7
+125715,1,15.827312422312126,1,1,Alosa,Genus,genus_mean,Alosa,Alosidae,0.0123965,3.0416575,genus fallback,1.5841355435593436e-8,5.684012232192368e-9
+125781,1,203.9169875808732,1,1,Lepadogaster,Genus,genus_mean,Lepadogaster,Gobiesocidae,0.015935,3.131,genus fallback,1.5841355435593436e-8,7.323205739766276e-8
+236488,1,11.66720263038949,1,1,Zeugopterus regius,Species,genus_mean,Zeugopterus,Scophthalmidae,0.0139,3.146,genus fallback,1.5841355435593436e-8,4.1900052704534285e-9
+271564,1,2652.8985702986424,1,1,Leucoraja lentiginosa,Species,genus_mean,Leucoraja,Rajidae,0.00359545454545454,3.174981818181818,genus fallback,1.5841355435593436e-8,9.527270026644424e-7
+126104,0,0,0,0,Lycodes,Genus,genus_mean,Lycodes,Zoarcidae,0.00236,3.171,genus fallback,0,0
+125779,0,0,0,0,Diplecogaster,Genus,genus_mean,Diplecogaster,Gobiesocidae,0.01413,2.737,genus fallback,0,0
+126481,0,0,0,0,Trachyrincus murrayi,Species,genus_mean_fishbase,Trachyrincus,Trachyrincidae,0.00129,3.232,genus fallback,0,0
+126417,21208685.936999686,819946706.7874486,9259,11894439.701199949,Clupea harengus,Species,TL_direct,Clupea,Clupeidae,0.0042,3.1775,species-level (direct record),0.33597433224988404,0.29446484575331755
+126425,13941477.442900015,102536539.44112693,6158,11326519.81290003,Sprattus sprattus,Species,TL_direct,Sprattus,Clupeidae,0.0052,3.1474,species-level (direct record),0.22085189947028744,0.036823620389803344
+126444,11224215.02589999,171237260.2748887,5192,10465996.386899987,Trisopterus esmarkii,Species,TL_direct,Trisopterus,Gadidae,0.0045,3.1484,species-level (direct record),0.17780677971081033,0.06149589115568803
+126438,5866193.948099924,504939522.1545532,10080,4632654.590100008,Merlangius merlangus,Species,TL_direct,Merlangius,Gadidae,0.0061,3.0671,species-level (direct record),0.09292846338597806,0.18133732018822274
+126437,3541545.921200009,472612465.1161919,6323,3341742.4412,Melanogrammus aeglefinus,Species,TL_direct,Melanogrammus,Gadidae,0.005,3.1761,species-level (direct record),0.056102887729205526,0.1697278072946886
+127139,3134673.5614999756,189791019.0514627,9486,2799555.0194999836,Limanda limanda,Species,TL_direct,Limanda,Pleuronectidae,0.00545,3.23,species-level (direct record),0.04965747806227868,0.06815904337163368
+150637,893187.7109000009,97026826.68455401,7056,874610.9219000005,Eutrigla gurnardus,Species,TL_direct,Eutrigla,Triglidae,0.0062,3.1,species-level (direct record),0.014149303999070988,0.03484493481965702
+127137,764721.6305999951,22863574.054544806,7230,406273.91160000075,Hippoglossoides platessoides,Species,TL_direct,Hippoglossoides,Pleuronectidae,0.00291,3.31,species-level (direct record),0.01211422715962111,0.0082109224314335
+127023,535251.1699999988,45559448.567669526,1749,530958.2549999987,Scomber scombrus,Species,TL_direct,Scomber,Scombridae,0.002,3.4011,species-level (direct record),0.008479104031287227,0.016361619461400793
+127143,295303.3640999998,43044687.53334566,7567,222886.29909999983,Pleuronectes platessa,Species,TL_direct,Pleuronectes,Pleuronectidae,0.0059,3.1539,species-level (direct record),0.004678005552034559,0.01545850135146906
+126436,185714.1430000001,119622301.54824716,8618,93579.55300000001,Gadus morhua,Species,TL_direct,Gadus,Gadidae,0.00743,3.06,species-level (direct record),0.0029419637486796284,0.04295957564372845
+126446,156283.84969999988,5957140.850291344,3874,124827.33669999988,Trisopterus minutus,Species,TL_direct,Trisopterus,Gadidae,0.00586,3.217,species-level (direct record),0.002475748011940561,0.0021393689944614333
+126868,137574.13499999998,15904.434244954124,107,218,Aphia minuta,Species,TL_direct,Aphia,Gobiidae,7.1e-4,3.55,species-level (direct record),0.002179360771279315,5.711708746393232e-6
+126822,107286.94499999992,6902923.0340270335,2910,47831.98999999998,Trachurus trachurus,Species,TL_direct,Trachurus,Carangidae,0.0076,3.0382,species-level (direct record),0.0016995706293439629,0.0024790247337242045
+126441,80309.92539999972,70209858.7595325,1755,75530.43039999972,Pollachius virens,Species,TL_direct,Pollachius,Gadidae,0.0055,3.1071,species-level (direct record),0.001272218073267389,0.025214242656074557
+126716,77970.75370000004,2701120.8727297755,1852,75744.33870000004,Argentina sphyraena,Species,TL_direct,Argentina,Argentinidae,0.004,3.124,species-level (direct record),0.0012351624229428129,9.700449243411916e-4
+127387,75950.72499999998,81214.40035798734,256,75831.72499999998,Syngnathus acus,Species,TL_direct,Syngnathus,Syngnathidae,2.1e-4,3.54,species-level (direct record),0.001203162430316012,2.91662685835535e-5
+126426,66069.81809999997,695923.1923615783,1344,51556.831099999974,Engraulis encrasicolus,Species,TL_direct,Engraulis,Engraulidae,0.008,2.86,species-level (direct record),0.0010466354720871042,2.4992467656563235e-4
+127140,54690.551400000026,7801328.230178325,5610,50770.05640000003,Microstomus kitt,Species,TL_direct,Microstomus,Pleuronectidae,0.0106,2.9904,species-level (direct record),8.663724636959926e-4,0.0028016661265351725
+127141,53103.850000000035,19807723.01098852,2432,8192.799999999997,Platichthys flesus,Species,TL_direct,Platichthys,Pleuronectidae,0.00667,3.18,species-level (direct record),8.412369628484391e-4,0.007113484392183983
+126751,47367.870999999985,271483.96297033346,319,47358.870999999985,Ammodytes marinus,Species,TL_direct,Ammodytes,Ammodytidae,0.001,3.4395,species-level (direct record),7.503712807383385e-4,9.749716977798871e-5
+127153,47301.430299999985,322556.5525071624,1576,44536.08029999998,Buglossidium luteum,Species,TL_direct,Buglossidium,Soleidae,0.00782,3.128,species-level (direct record),7.493187699942488e-4,1.1583870597258842e-4
+150630,35857.983,571368.7074529842,960,35508.383,Echiichthys vipera,Species,TL_direct,Echiichthys,Trachinidae,0.0115,2.9894,species-level (direct record),5.680390539064671e-4,2.0519382164191022e-4
+127190,28654.372000000014,230776.459465231,1888,27263.372000000014,Agonus cataphractus,Species,TL_direct,Agonus,Agonidae,0.0104,2.8669,species-level (direct record),4.539240916357166e-4,8.28780138726038e-5
+126752,28319,106862.90154979381,209,27593.5,Ammodytes tobianus,Species,TL_direct,Ammodytes,Ammodytidae,0.0063,2.6927,species-level (direct record),4.4861134458057053e-4,3.837733301582629e-5
+126792,26991.69000000002,631472.2263608144,3354,21870.755000000016,Callionymus lyra,Species,TL_direct,Callionymus,Callionymidae,0.0204,2.5784,species-level (direct record),4.275849550973533e-4,2.267786066991831e-4
+126793,25171.30359999999,173800.14303724948,1653,5611.8736,Callionymus maculatus,Species,TL_direct,Callionymus,Callionymidae,0.0282,2.3129,species-level (direct record),3.9874756710483246e-4,6.241629106833508e-5
+127126,24596.400199999993,195379.2214218012,1195,22410.220199999996,Arnoglossus laterna,Species,TL_direct,Arnoglossus,Bothidae,0.0074,3.04,species-level (direct record),3.896403180043014e-4,7.01659166664448e-5
+126450,23417.962999999985,858729.7433106838,1707,14872.963000000009,Enchelyopus cimbrius,Species,TL_direct,Enchelyopus,Gaidropsaridae,0.0032,3.1436,species-level (direct record),3.7097227546057575e-4,3.0839287396920516e-4
+105865,19959.802999999985,8462368.859018007,3193,17789.803000000004,Amblyraja radiata,Species,TL_direct,Amblyraja,Rajidae,0.0069,3.0343,species-level (direct record),3.1619033374742395e-4,0.003039063539314113
+126421,19102.194,834986.93277395,479,8866.914,Sardina pilchardus,Species,TL_direct,Sardina,Alosidae,0.00357,3.266,species-level (direct record),3.0260464475366034e-4,2.9986619414407124e-4
+126484,18195.06639999998,5475959.540593049,1793,11605.031399999996,Merluccius merluccius,Species,TL_direct,Merluccius,Merlucciidae,0.00659,3.017,species-level (direct record),2.882345140166232e-4,0.0019665638853405814
+126439,17955.105000000003,501549.35440109833,400,17116.5,Micromesistius poutassou,Species,TL_direct,Micromesistius,Gadidae,0.0073,2.8926,species-level (direct record),2.8443320018840096e-4,1.801198200551833e-4
+126435,16104.144999999999,138303.74800477273,474,14684.259999999998,Gadiculus argenteus,Species,TL_direct,Gadiculus,Gadidae,0.0034,3.479,species-level (direct record),2.5511148493133487e-4,4.966858392894091e-5
+126445,15396.828,1492120.670211037,833,12091.543,Trisopterus luscus,Species,TL_direct,Trisopterus,Gadidae,0.0089,3.085,species-level (direct record),2.4390662492869723e-4,5.35860537473843e-4
+105814,14360.400000000007,6494349.666068767,1238,11820.400000000007,Scyliorhinus canicula,Species,TL_direct,Scyliorhinus,Scyliorhinidae,0.0017,3.1735,species-level (direct record),2.274882005972961e-4,0.0023322950831520094
+126505,14305.638,43226.98996266518,334,14121.638,Gasterosteus aculeatus,Species,TL_direct,Gasterosteus,Gasterosteidae,0.0105,3.049,species-level (direct record),2.2662069629093203e-4,1.5523971041493613e-5
+127312,13861.479999999998,34264.609619529685,828,2807.9,Maurolicus muelleri,Species,TL_direct,Maurolicus,Sternoptychidae,0.0069,3.168,species-level (direct record),2.1958463154336967e-4,1.2305339972574542e-5
+127203,10980.020999999999,1323310.2666651618,1412,9938.006,Myoxocephalus scorpius,Species,TL_direct,Myoxocephalus,Cottidae,0.00567,3.3626,species-level (direct record),1.7393841535128006e-4,4.7523619563527374e-4
+127136,9337.3939,1601866.4370521107,1735,4570.393899999999,Glyptocephalus cynoglossus,Species,TL_direct,Glyptocephalus,Pleuronectidae,0.00182,3.33,species-level (direct record),1.47916975612042e-4,5.752731847074071e-4
+126756,8638.767,139101.90190940144,740,7687.717,Hyperoplus lanceolatus,Species,TL_direct,Hyperoplus,Ammodytidae,0.0066,2.6967,species-level (direct record),1.368497785722752e-4,4.9955222395158725e-5
+154675,8324.468,93320.51858839391,630,516.318,Lumpenus lampretaeformis,Species,TL_direct,Lumpenus,Lumpenidae,0.0164,2.09,species-level (direct record),1.3187085640022363e-4,3.351390021360796e-5
+126715,7992.207699999999,218879.9805874452,343,7938.207699999999,Argentina silus,Species,TL_direct,Argentina,Argentinidae,0.0044,3.1665,species-level (direct record),1.266074028907867e-4,7.860566935465347e-5
+127082,7977,650347.6885225868,272,750.25,Trachinus draco,Species,TL_direct,Trachinus,Trachinidae,0.0042,3.119,species-level (direct record),1.2636649230972883e-4,2.3355729122584676e-4
+127259,7729.5,1289240.5573940703,558,6789.5,Chelidonichthys cuculus,Species,TL_direct,Chelidonichthys,Triglidae,0.0078,3.0937,species-level (direct record),1.2244575683941948e-4,4.6300084960323827e-4
+127118,7541.295000000001,158139.39872455684,427,81.39500000000001,Lycodes vahlii,Species,TL_direct,Lycodes,Zoarcidae,0.00236,3.179,species-level (direct record),1.1946433453966362e-4,5.6792097910114845e-5
+127160,7525.0859999999975,703302.2808444899,1512,3808.786,Solea solea,Species,TL_direct,Solea,Soleidae,0.00482,3.175,species-level (direct record),1.1920756200940803e-4,2.5257470507838043e-4
+101170,7070.324999999998,175293.17505128344,593,245.03,Myxine glutinosa,Species,TL_direct,Myxine,Myxinidae,0.0022,2.8357,species-level (direct record),1.1200353137016214e-4,6.29524788938095e-5
+127379,6655.4619999999995,34270.86732166426,620,6284.462,Entelurus aequoreus,Species,TL_direct,Entelurus,Syngnathidae,3e-4,2.7807,species-level (direct record),1.0543153913008556e-4,1.2307587281184447e-5
+105923,6549.5,6400055.598724988,795,6462,Squalus acanthias,Species,TL_direct,Squalus,Squalidae,9e-4,3.36,species-level (direct record),1.0375295742541921e-4,0.002298431555478818
+105883,6135.6,4949897.02640108,496,5841.6,Raja clavata,Species,TL_direct,Raja,Rajidae,0.00319,3.194,species-level (direct record),9.71962204106271e-5,0.0017776407323895004
+126986,5957.825999999998,260870.71467360266,846,4381.691000000001,Mullus surmuletus,Species,TL_direct,Mullus,Mullidae,0.0091,3.1204,species-level (direct record),9.438003928941988e-5,9.368566776600656e-5
+126755,5806,173492.55888412576,61,5805,Hyperoplus immaculatus,Species,TL_direct,Hyperoplus,Ammodytidae,0.01,2.6710000000000003,species-level (direct record),9.197490965905549e-5,6.230582935240161e-5
+126928,5748.885,11681.912393504828,293,4452.5,Pomatoschistus minutus,Species,TL_direct,Pomatoschistus,Gobiidae,0.00622,3.173,species-level (direct record),9.107013064335159e-5,4.195287940767206e-6
+127146,5085.761699999999,1185333.3689676672,923,4826.761699999999,Lepidorhombus whiffiagonis,Species,TL_direct,Lepidorhombus,Scophthalmidae,0.0029,3.215,species-level (direct record),8.056535875042791e-5,4.2568499241476225e-4
+127204,5062,109034.25800960005,164,1932,Taurulus bubalis,Species,TL_direct,Taurulus,Cottidae,0.0154,3,species-level (direct record),8.018894121497397e-5,3.915712533613139e-5
+126458,3763.5,18094.838903885335,70,3760.5,Gaidropsarus vulgaris,Species,TL_direct,Gaidropsarus,Gaidropsaridae,0.0172,2.7135,species-level (direct record),5.96189411818559e-5,6.498341785699684e-6
+126415,3547.2520000000004,93216.39471336106,345,1909.7519999999997,Alosa fallax,Species,TL_direct,Alosa,Alosidae,0.00211,3.239,species-level (direct record),5.61932797516197e-5,3.347650653844959e-5
+127389,3416.5,1941.319146235857,263,3327.5,Syngnathus rostellatus,Species,TL_direct,Syngnathus,Syngnathidae,1.5e-4,3.40846,species-level (direct record),5.4121990845704976e-5,6.971797535403605e-7
+127214,2823.875,6697090.688971435,1362,1113,Cyclopterus lumpus,Species,TL_direct,Cyclopterus,Cyclopteridae,0.063,2.9405,species-level (direct record),4.473400758068642e-5,0.0024051048201052913
+126555,2663.6667,4930616.8081409,1492,2496.6667,Lophius piscatorius,Species,TL_direct,Lophius,Lophiidae,0.0266,2.8568,species-level (direct record),4.219609095665424e-5,0.0017707166890961038
+126925,2621,3497.701120000002,39,1936,Pomatoschistus lozanoi,Species,SL_needs_conversion,Pomatoschistus,Gobiidae,0.01024,3,species-level (direct record),4.1520192596690395e-5,1.2561182480107163e-6
+127219,2467.8749999999995,82783.55348023675,374,2448.8749999999995,Liparis liparis,Species,TL_direct,Liparis,Liparidae,0.0237,3,species-level (direct record),3.9094485045615146e-5,2.9729793539848357e-5
+272030,2369,12575.129658797487,10,2358,Atherina presbyter,Species,TL_direct,Atherina,Atherinidae,0.0064,3.05,species-level (direct record),3.7528171026920853e-05,4.516066208514777e-6
+126461,2291,4398024.230879125,853,2183,Molva molva,Species,TL_direct,Molva,Lotidae,0.00386,3.074,species-level (direct record),3.629254530294456e-5,0.0015794484154210873
+105887,2123.5,1616987.384877642,451,2095.5,Raja montagui,Species,TL_direct,Raja,Rajidae,0.002,3.263,species-level (direct record),3.363911826748266e-5,5.807035224747655e-4
+126975,2081.5,953773.0096063002,129,1976.5,Dicentrarchus labrax,Species,TL_direct,Dicentrarchus,Moronidae,0.0123,2.955,species-level (direct record),3.297378133918774e-5,3.4252545907255026e-4
+126736,1989.1269999999997,35014.081880275844,76,1920.1269999999997,Osmerus eperlanus,Species,TL_direct,Osmerus,Osmeridae,0.0094,2.8535,species-level (direct record),3.151046781353566e-5,1.2574495555285135e-5
+126440,1859.5,4908049.585016811,276,1621.5,Pollachius pollachius,Species,TL_direct,Pollachius,Gadidae,0.00613,3.115,species-level (direct record),2.9457000432485996e-5,0.0017626121942291733
+127251,1852,27148.82772030485,148,1846,Helicolenus dactylopterus,Species,TL_direct,Helicolenus,Sebastidae,0.0195,2.9478999999999997,species-level (direct record),2.9338190266719046e-5,9.749871913462428e-6
+105876,1827,1362131.9005792513,734,1816,Leucoraja naevus,Species,TL_direct,Leucoraja,Rajidae,0.0025,3.216,species-level (direct record),2.894215638082921e-5,4.891780852090403e-4
+126996,1591,31073.093262053695,121,1529,Pholis gunnellus,Species,TL_direct,Pholis,Pholidae,0.0043,3.018,species-level (direct record),2.520359649802916e-5,1.1159180881814299e-5
+105821,1510.7000000000003,1362706.1820004303,296,1027.6999999999998,Mustelus asterias,Species,TL_direct,Mustelus,Triakidae,0.002,3.159,species-level (direct record),2.393153565655101e-5,4.893843250642731e-4
+126448,1411,41535.59826990468,294,1357,Ciliata mustela,Species,TL_direct,Ciliata,Gaidropsaridae,0.0052,3.169,species-level (direct record),2.235215251962234e-5,1.4916546937226465e-5
+127255,1279.5040000000004,164162.60409576318,189,1275.5040000000004,Sebastes viviparus,Species,TL_direct,Sebastes,Sebastidae,0.0065,3.2124,species-level (direct record),2.0269077645263552e-5,5.895519244527296e-5
+127150,1088.98,676599.8814174318,517,309,Scophthalmus rhombus,Species,TL_direct,Scophthalmus,Scophthalmidae,0.0103,3.0937,species-level (direct record),1.725091924225254e-5,2.4298515753407837e-4
+127123,1056,26534.67961212721,89,1039,Zoarces viviparus,Species,TL_direct,Zoarces,Zoarcidae,0.0047,3.0241,species-level (direct record),1.672847133998667e-5,9.529314862074576e-6
+127149,970.8399999999999,1049314.0493802167,702,522.5,Scophthalmus maximus,Species,TL_direct,Scophthalmus,Scophthalmidae,0.0179,3.02,species-level (direct record),1.537942151109153e-5,3.7683680797760883e-4
+127147,941.5,8066.221724966072,136,888.5,Phrynorhombus norvegicus,Species,TL_direct,Phrynorhombus,Scophthalmidae,0.0103,3.054,species-level (direct record),1.491463614261122e-5,2.896796482493723e-6
+126795,868,3238.6365867093527,181,863,Callionymus reticulatus,Species,TL_direct,Callionymus,Callionymidae,0.0159,2.5712,species-level (direct record),1.3750296518095104e-5,1.1630812284043172e-6
+127066,690,60468.30324337304,40,10,Spondyliosoma cantharus,Species,TL_direct,Spondyliosoma,Sparidae,0.00982,3.141,species-level (direct record),1.0930535250559472e-5,2.1715788892290036e-5
+126758,606,1495165.3662413678,431,504,Anarhichas lupus,Species,TL_direct,Anarhichas,Anarhichadidae,0.0078,3.0468,species-level (direct record),9.599861393969623e-6,5.369539694487695e-4
+127220,580,3038.1911457651718,40,578,Liparis montagui,Species,TL_direct,Liparis,Liparidae,0.0131,3.1228,species-level (direct record),9.187986152644193e-6,1.0910958964784893e-6
+127262,571.03,117339.99126893491,244,266.65,Chelidonichthys lucerna,Species,TL_direct,Chelidonichthys,Triglidae,0.00595,3.166,species-level (direct record),9.04588919438692e-6,4.213993683208907e-5
+126508,432.425,973.1701911553123,23,432.425,Spinachia spinachia,Species,TL_direct,Spinachia,Gasterosteidae,0.0021,3,species-level (direct record),6.850198124236492e-6,3.4949150701883415e-7
+274304,425,13286.250305552705,117,338,Microchirus variegatus,Species,TL_direct,Microchirus,Soleidae,0.018,2.838,species-level (direct record),6.7325760601272105e-6,4.77144869840757e-6
+127427,376.5,84505.14189936256,247,286,Zeus faber,Species,TL_direct,Zeus,Zeidae,0.0264,2.82,species-level (direct record),5.964270321500929e-6,3.0348062098148687e-5
+126447,283.5,343104.4356777413,159,283.5,Brosme brosme,Species,TL_direct,Brosme,Lotidae,0.00496,3.18,species-level (direct record),4.491024265990739e-6,1.2321800172229402e-4
+367297,278.19999999999993,658296.3250684048,69,209.20000000000002,Raja brachyura,Species,TL_direct,Raja,Rajidae,0.0014,3.376,species-level (direct record),4.407065082182093e-6,2.3641185971796732e-4
+105822,274,236240.57215874974,83,263,Mustelus mustelus,Species,TL_direct,Mustelus,Triakidae,0.003,3.0269,species-level (direct record),4.340531389352602e-6,8.484032323753774e-5
+126929,256,281.3798287793571,1,256,Pomatoschistus norvegicus,Species,TL_direct,Pomatoschistus,Gobiidae,0.00853,2.919,species-level (direct record),4.05538699151192e-6,1.0105104050510788e-7
+127101,249,1374.459634786733,77,0,Lycenchelys sarsii,Species,TL_direct,Lycenchelys,Zoarcidae,0.0043,2.666,species-level (direct record),3.9444975034627655e-6,4.936053050781421e-7
+127151,208.77499999999998,4161.0487279027375,70,185.27499999999998,Zeugopterus punctatus,Species,TL_direct,Zeugopterus,Scophthalmidae,0.0139,3.146,species-level (direct record),3.3072789810660194e-6,1.4943441588229252e-6
+126904,184.5,853.917469128894,54,1,Lesueurigobius friesii,Species,TL_direct,Lesueurigobius,Gobiidae,0.04061,2.1457,species-level (direct record),2.922730077866989e-6,3.066646572900805e-7
+127138,155,354028.68262322136,143,128,Hippoglossus hippoglossus,Species,TL_direct,Hippoglossus,Pleuronectidae,0.0026,3.3322,species-level (direct record),2.4554100925169828e-6,1.2714119168713377e-4
+105824,148,527967.9747323797,40,2,Chimaera monstrosa,Species,TL_direct,Chimaera,Chimaeridae,0.078,2.9566,species-level (direct record),2.3445206044678285e-6,1.8960745491787548e-4
+126985,145.84799999999998,4045.9014279652874,17,145.84799999999998,Mullus barbatus,Species,TL_direct,Mullus,Mullidae,0.0082,3.09,species-level (direct record),2.3104300075704314e-6,1.452991676235564e-6
+126449,129.5,1562.784051296668,52,111,Ciliata septentrionalis,Species,SL_needs_conversion,Ciliata,Gaidropsaridae,0.0089,3.131,species-level (direct record),2.0514555289093502e-6,5.612376521564709e-7
+127261,117,26031.764782087244,30,5,Chelidonichthys lastoviza,Species,TL_direct,Chelidonichthys,Triglidae,0.0134,2.973,species-level (direct record),1.8534385859644321e-6,9.348704663108115e-6
+126413,113.5,18213.538206869194,24,111.5,Alosa alosa,Species,TL_direct,Alosa,Alosidae,0.00612,3.454,species-level (direct record),1.797993841939855e-6,6.540969887812702e-6
+151324,92,10394.834188980723,5,92,Sebastes norvegicus,Species,TL_direct,Sebastes,Sebastidae,0.0071,3.18,species-level (direct record),1.4574047000745962e-6,3.7330636500537688e-6
+126930,77,76.61209570135817,9,77,Pomatoschistus pictus,Species,TL_direct,Pomatoschistus,Gobiidae,0.00735,3.02,species-level (direct record),1.2197843685406946e-6,2.7513457590344172e-8
+126892,65,899.1710739218055,27,10,Gobius niger,Species,TL_direct,Gobius,Gobiidae,0.0065,3.21,species-level (direct record),1.0296881033135735e-6,3.229164400520797e-7
+126281,64,23692.63478439566,60,18,Anguilla anguilla,Species,TL_direct,Anguilla,Anguillidae,0.0011,3.13,species-level (direct record),1.01384674787798e-6,8.508660367222233e-6
+105869,63,283061.59068553016,43,56,Dipturus batis,Species,TL_direct,Dipturus,Rajidae,0.0074,2.9532,species-level (direct record),9.980053924423866e-7,1.0165500629483015e-4
+126927,59,74.0083488723482,10,59,Pomatoschistus microps,Species,TL_direct,Pomatoschistus,Gobiidae,0.0075,3.18,species-level (direct record),9.346399707000128e-7,2.6578382295769123e-8
+416357,52,5297.578367796497,22,0,Alosa agone,Species,TL_direct,Alosa,Alosidae,0.0122,2.93,species-level (direct record),8.237504826508587e-7,1.9025024236650623e-6
+127419,45,816.1372052914562,37,44,Capros aper,Species,TL_direct,Capros,Caproidae,0.0246,2.8909,species-level (direct record),7.128609946017046e-7,2.930967516307013e-7
+101174,33,2608.5716602400003,32,9,Petromyzon marinus,Species,TL_direct,Petromyzon,Petromyzontidae,0.00208,3,species-level (direct record),5.227647293745834e-7,9.368080208268547e-7
+126964,33,599.02468005,26,10,Ctenolabrus rupestris,Species,TL_direct,Ctenolabrus,Labridae,0.0123,3,species-level (direct record),5.227647293745834e-7,2.151258228775092e-7
+105874,31,109791.99276975315,25,30,Leucoraja fullonica,Species,TL_direct,Leucoraja,Rajidae,0.0065,3.13,species-level (direct record),4.910820185033966e-7,3.942924820390242e-5
+127205,29,250.29787310000003,19,22,Triglops murrayi,Species,TL_direct,Triglops,Cottidae,0.0088,3,species-level (direct record),4.593993076322097e-7,8.988867689163232e-8
+127385,27,99.99605891693137,17,27,Nerophis ophidion,Species,TL_direct,Nerophis,Syngnathidae,2e-4,2.749,species-level (direct record),4.277165967610228e-7,3.591126572150114e-8
+105820,25,127994.03790611822,21,25,Galeorhinus galeus,Species,TL_direct,Galeorhinus,Triakidae,0.0188,2.6671,species-level (direct record),3.9603388588983595e-7,4.596609062195981e-5
+126554,24.857,21239.185768648924,18,23.857,Lophius budegassa,Species,TL_direct,Lophius,Lophiidae,0.046,2.7039999999999997,species-level (direct record),3.9376857206254604e-7,7.627561046979741e-6
+126501,24,3320.4060858202097,18,17,Phycis blennoides,Species,TL_direct,Phycis,Phycidae,0.0048,3.1335,species-level (direct record),3.8019253045424247e-7,1.1924468478326129e-6
+127393,24,53.530638875333,20,2,Syngnathus typhle,Species,TL_direct,Syngnathus,Syngnathidae,2e-4,3.196,species-level (direct record),3.8019253045424247e-7,1.9224287614082243e-8
+105913,21,4844.417433509931,9,0,Etmopterus spinax,Species,TL_direct,Etmopterus,Etmopteridae,0.004,3.0076,species-level (direct record),3.3266846414746215e-7,1.739760182600468e-6
+126442,20,230.95210487611044,17,14,Raniceps raninus,Species,TL_direct,Raniceps,Ranicipitidae,0.0062,3.267,species-level (direct record),3.1682710871186873e-7,8.29410928488272e-8
+126754,20,241532.69907105848,6,20,Gymnammodytes semisquamatus,Species,type_unknown,Gymnammodytes,Ammodytidae,6e-4,3.476,species-level (direct record),3.1682710871186873e-7,8.67408678973798e-5
+126783,19,28491.80646183742,14,19,Brama brama,Species,TL_direct,Brama,Bramidae,0.00511,3.185,species-level (direct record),3.009857532762753e-7,1.0232171585748187e-5
+127187,16.335,25131.341573156806,11,10,Salmo trutta,Species,TL_direct,Salmo,Salmonidae,0.01127,2.96,species-level (direct record),2.587685410404188e-7,9.025338547803819e-6
+126663,16,239.48859816750002,8,16,Echiodon drummondii,Species,TL_direct,Echiodon,Carapidae,5.9e-4,3,species-level (direct record),2.53461686969495e-7,8.600677645913394e-8
+105815,12.9,21634.00419512479,9,1,Scyliorhinus stellaris,Species,TL_direct,Scyliorhinus,Scyliorhinidae,0.002,3.167,species-level (direct record),2.0435348511915534e-7,7.769350929285983e-6
+126965,11,4760.479040781678,7,7,Labrus bergylta,Species,TL_direct,Labrus,Labridae,0.0119,3.115,species-level (direct record),1.742549097915278e-7,1.7096156553246076e-6
+126513,10.5,5.006737699109729,5,0,Diplecogaster bimaculata,Species,TL_direct,Diplecogaster,Gobiesocidae,0.01413,2.737,species-level (direct record),1.6633423207373107e-07,1.7980537418974538e-9
+274100,10,126.30545,2,10,Lycodes gracilis,Species,SL_needs_conversion,Lycodes,Zoarcidae,0.00355,3,species-level (direct record),1.5841355435593436e-7,4.535967343264739e-8
+105891,9,7182.208742498528,8,3,Raja undulata,Species,TL_direct,Raja,Rajidae,0.00415,3.124,species-level (direct record),1.4257219892034094e-7,2.5793237194819255e-6
+126761,9,170.01943134508397,6,0,Blennius ocellaris,Species,TL_direct,Blennius,Blenniidae,0.0167,2.97,species-level (direct record),1.4257219892034094e-7,6.105853613614791e-8
+273571,9,117.06055653866908,6,0,Symphodus melops,Species,TL_direct,Symphodus,Labridae,0.0049,3.22,species-level (direct record),1.4257219892034094e-7,4.2039584328609626e-8
+105873,8,22520.706662735836,6,8,Leucoraja circularis,Species,TL_direct,Leucoraja,Rajidae,0.0039,3.08,species-level (direct record),1.267308434847475e-7,8.087789558519794e-6
+126285,8,14914.80535884444,8,5,Conger conger,Species,TL_direct,Conger,Congridae,6e-4,3.016,species-level (direct record),1.267308434847475e-7,5.356306480747134e-6
+127072,8,96.13878495494258,7,1,Leptoclinus maculatus,Species,TL_direct,Leptoclinus,Lumpenidae,0.00115,3.37,species-level (direct record),1.267308434847475e-7,3.452601522553231e-8
+126457,7,406.27978208696766,5,7,Gaidropsarus mediterraneus,Species,TL_direct,Gaidropsarus,Gaidropsaridae,0.00401,3.078,species-level (direct record),1.1088948804915405e-7,1.4590596239316673e-7
+127124,6,285.76683892768494,5,6,Arnoglossus imperialis,Species,TL_direct,Arnoglossus,Bothidae,0.0083,3.024,species-level (direct record),9.504813261356062e-8,1.0262653346818953e-7
+126375,5,6796.498179808196,5,5,Belone belone,Species,TL_direct,Belone,Belonidae,0.008,3.09,species-level (direct record),7.920677717796718e-8,2.4408047152492804e-6
+101172,4,247.35130600146465,4,1,Lampetra fluviatilis,Species,TL_direct,Lampetra,Petromyzontidae,5e-4,3.3567,species-level (direct record),6.336542174237375e-8,8.883048564701898e-8
+127060,4,129.91602900512729,3,1,Pagellus erythrinus,Species,TL_direct,Pagellus,Sparidae,0.0105,3.0583,species-level (direct record),6.336542174237375e-8,4.665632915554254e-8
+127156,4,196.09379333152975,2,4,Pegusa lascaris,Species,TL_direct,Pegusa,Soleidae,0.005,3.187,species-level (direct record),6.336542174237375e-8,7.04225385974021e-8
+151501,4,417.89223532101425,4,4,Labrus mixtus,Species,TL_direct,Labrus,Labridae,0.0048,3.318,species-level (direct record),6.336542174237375e-8,1.5007630568752375e-7
+158960,4,1093.52576,4,0,Coryphaenoides rupestris,Species,SL_needs_conversion,Coryphaenoides,Macrouridae,0.00164,3,species-level (direct record),6.336542174237375e-8,3.927144186081246e-7
+105885,2,800.6860605515325,2,0,Raja microocellata,Species,TL_direct,Raja,Rajidae,0.00494,3.117,species-level (direct record),3.168271087118687e-8,2.8754783129857384e-7
+105919,2,55072.70078596911,2,0,Somniosus microcephalus,Species,TL_direct,Somniosus,Somniosidae,0.00442,3.1346,species-level (direct record),3.168271087118687e-8,1.9778083389952393e-5
+126518,2,0.6688038181057205,1,2,Lepadogaster lepadogaster,Species,TL_direct,Lepadogaster,Gobiesocidae,0.0088,3.262,species-level (direct record),3.168271087118687e-8,2.401853821809209e-10
+126527,2,501.4218988537499,2,2,Trachipterus arcticus,Species,TL_direct,Trachipterus,Trachipteridae,0.00183,3,species-level (direct record),3.168271087118687e-8,1.8007404735095792e-7
+127186,2,4097.8135991481995,2,2,Salmo salar,Species,TL_direct,Salmo,Salmonidae,0.01072,2.99163,species-level (direct record),3.168271087118687e-8,1.4716347287090445e-6
+271509,2,941.2123886963006,2,2,Bathyraja brachyurops,Species,TL_direct,Bathyraja,Arhynchobatidae,0.002,3.303,species-level (direct record),3.168271087118687e-8,3.3801460334471855e-7
+126392,1,159.2110098104029,1,1,Scomberesox saurus,Species,TL_direct,Scomberesox,Scomberesocidae,0.0015,3.193,species-level (direct record),1.5841355435593436e-8,5.7176942181686514e-8
+126456,1,29.447708234554703,1,1,Gaidropsarus macrophthalmus,Species,TL_direct,Gaidropsarus,Gaidropsaridae,0.00634,2.95,species-level (direct record),1.5841355435593436e-8,1.0575461540727522e-8
+126459,1,664.0907180469765,1,1,Molva dypterygia,Species,TL_direct,Molva,Lotidae,0.00191,3.149,species-level (direct record),1.5841355435593436e-8,2.384927815883097e-7
+126770,1,5.9990914375000015,1,1,Parablennius gattorugine,Species,TL_direct,Parablennius,Blenniidae,0.0115,3,species-level (direct record),1.5841355435593436e-8,2.15443457505271e-9
+126886,1,12.924027719619083,1,1,Gobius cobitis,Species,TL_direct,Gobius,Gobiidae,0.0113,3.128,species-level (direct record),1.5841355435593436e-8,4.64136485635738e-9
+126961,1,23.48463900270305,1,0,Centrolabrus exoletus,Species,TL_direct,Centrolabrus,Labridae,0.00646,3.15,species-level (direct record),1.5841355435593436e-8,8.433963505503717e-9
+126967,1,41.51228406843303,1,0,Labrus merula,Species,TL_direct,Labrus,Labridae,0.0109,3.12,species-level (direct record),1.5841355435593436e-8,1.4908174182407913e-8
+127029,1,95.59223588078041,1,0,Thunnus thynnus,Species,TL_direct,Thunnus,Scombridae,0.02,2.96,species-level (direct record),1.5841355435593436e-8,3.43297347996369e-8
+127191,1,6.81640625,1,1,Leptagonus decagonus,Species,TL_direct,Leptagonus,Agonidae,0.00349,3,species-level (direct record),1.5841355435593436e-8,2.4479542370044736e-9
+127193,1,3.935571573892347,1,1,Artediellus atlanticus,Species,other_review,Artediellus,Cottidae,0.0763,2.1066,species-level (direct record),1.5841355435593436e-8,1.4133692676172485e-9
+127378,1,5.4364430997436886,1,1,Macroramphosus scolopax,Species,TL_direct,Macroramphosus,Centriscidae,0.0078,2.908,species-level (direct record),1.5841355435593436e-8,1.9523724719680984e-9
+127383,1,1.0333575000000002,1,0,Nerophis lumbriciformis,Species,TL_direct,Nerophis,Syngnathidae,4.2e-4,3,species-level (direct record),1.5841355435593436e-8,3.7110638328889956e-10
+151523,1,197.17695300915867,1,1,Sparus aurata,Species,TL_direct,Sparus,Sparidae,0.0132,3.0224,species-level (direct record),1.5841355435593436e-8,7.081153027790882e-8
+398381,1,1.3719372836241466,1,1,Coelorinchus caelorhincus,Species,TL_direct,Coelorinchus,Macrouridae,0.0032,3.008,species-level (direct record),1.5841355435593436e-8,4.926994611496545e-10
+1042830,1,159.69364068959382,1,0,Chelon ramada,Species,TL_direct,Chelon,Mugilidae,0.0173,2.7687,species-level (direct record),1.5841355435593436e-8,5.735026787007614e-8
+1044127,1,94.41643023272101,1,0,Chelon auratus,Species,TL_direct,Chelon,Mugilidae,0.00735,3.185,species-level (direct record),1.5841355435593436e-8,3.390747146724517e-8
+105812,0,0,0,0,Galeus melastomus,Species,TL_direct,Galeus,Pentanchidae,0.004,2.9095,species-level (direct record),0,0
+127248,0,0,0,0,Scorpaena scrofa,Species,TL_direct,Scorpaena,Scorpaenidae,0.026,2.867,species-level (direct record),0,0
+126785,0,0,0,0,Pterycombus brama,Species,SL_needs_conversion,Pterycombus,Bramidae,0.03837,3,species-level (direct record),0,0
+127266,0,0,0,0,Trigla lyra,Species,TL_direct,Trigla,Triglidae,0.01059,2.911,species-level (direct record),0,0
+126451,0,0,0,0,Gaidropsarus argentatus,Species,SL_needs_conversion,Gaidropsarus,Gaidropsaridae,0.01009,3,species-level (direct record),0,0

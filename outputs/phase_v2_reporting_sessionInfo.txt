@@ -9,7 +9,7 @@ LAPACK: /opt/homebrew/Cellar/r/4.6.1/lib/R/lib/libRlapack.dylib;  LAPACK version
 locale:
 [1] en_GB.UTF-8/en_GB.UTF-8/en_GB.UTF-8/C/en_GB.UTF-8/en_GB.UTF-8
 
-time zone: Europe/Lisbon
+time zone: Europe/London
 tzcode source: internal
 
 attached base packages:

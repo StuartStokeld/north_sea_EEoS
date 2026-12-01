@@ -31,6 +31,6 @@ TID 25% sensitivity: n=158  rho=0.0371  p_asymp=0.6411  p_perm=0.6316  label=No
 verdict_label: not_confirmed
 narrative: No evidence that shelf-geometry-based direction explains the earlier unidentified decay range. Consistent with either a genuinely borderless spatial field or confounding with the fixed-effect spatial trend — does not distinguish between these two.
 
-Wrote plot: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/anisotropy_bearing_comparison_plot.png
+Wrote plot: ./outputs/anisotropy_bearing_comparison_plot.png
 Plot includes all 158 rectangles; 6 TID-flagged (<50%) shown as triangles.
-Wrote summary: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/anisotropy_results_summary.md
+Wrote summary: ./outputs/anisotropy_results_summary.md

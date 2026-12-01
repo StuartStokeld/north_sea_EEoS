@@ -62,25 +62,25 @@ if (has_spamm) suppressPackageStartupMessages(library(spaMM))
 PHASE_V2 <- c("1985-1991", "1992-2001", "2002-2007", "2008-2015")
 PHASE_V2_BREAKS <- c(1992, 2002, 2008)
 
-fig_dir <- file.path(project_root, "outputs", "figures")
+fig_dir <- file.path(eeos_output_dir(project_root), "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
-path_v2 <- file.path(project_root, "outputs", "primary_model_v2.rds")
-path_adjacency <- file.path(project_root, "outputs", "h2h3_car_adjacency.rds")
+path_v2 <- file.path(eeos_output_dir(project_root), "primary_model_v2.rds")
+path_adjacency <- file.path(eeos_output_dir(project_root), "h2h3_car_adjacency.rds")
 stopifnot(file.exists(path_v2))
 
-path_out_slopes <- file.path(project_root, "outputs", "phase_v2_fp_slopes_by_phase.csv")
-path_out_fe <- file.path(project_root, "outputs", "phase_v2_primary_fixed_effects.csv")
-path_out_car_fe <- file.path(project_root, "outputs", "phase_v2_car_fixed_effects.csv")
-path_out_h2 <- file.path(project_root, "outputs", "phase_v2_proportional_effects_H2.csv")
-path_out_h3 <- file.path(project_root, "outputs", "phase_v2_proportional_effects_H3.csv")
-path_out_pooled <- file.path(project_root, "outputs", "phase_v2_pooled_between_coef.csv")
-path_out_models <- file.path(project_root, "outputs", "phase_v2_reporting_model_objects.rds")
+path_out_slopes <- file.path(eeos_output_dir(project_root), "phase_v2_fp_slopes_by_phase.csv")
+path_out_fe <- file.path(eeos_output_dir(project_root), "phase_v2_primary_fixed_effects.csv")
+path_out_car_fe <- file.path(eeos_output_dir(project_root), "phase_v2_car_fixed_effects.csv")
+path_out_h2 <- file.path(eeos_output_dir(project_root), "phase_v2_proportional_effects_H2.csv")
+path_out_h3 <- file.path(eeos_output_dir(project_root), "phase_v2_proportional_effects_H3.csv")
+path_out_pooled <- file.path(eeos_output_dir(project_root), "phase_v2_pooled_between_coef.csv")
+path_out_models <- file.path(eeos_output_dir(project_root), "phase_v2_reporting_model_objects.rds")
 path_out_fig_combined <- file.path(fig_dir, "phase_v2_wb_gap_change_by_phase.png")
 path_out_fig_h2 <- file.path(fig_dir, "phase_v2_presentation_H2_gap_change_by_phase.png")
 path_out_fig_h3 <- file.path(fig_dir, "phase_v2_presentation_H3_gap_change_by_phase.png")
-path_out_run_log <- file.path(project_root, "outputs", "phase_v2_reporting_run_log.md")
-path_out_session <- file.path(project_root, "outputs", "phase_v2_reporting_sessionInfo.txt")
+path_out_run_log <- file.path(eeos_output_dir(project_root), "phase_v2_reporting_run_log.md")
+path_out_session <- file.path(eeos_output_dir(project_root), "phase_v2_reporting_sessionInfo.txt")
 
 run_log <- character(0)
 logmsg <- function(...) {
@@ -141,7 +141,7 @@ logmsg("")
 logmsg("## Primary (RE) fixed effects and phase-specific slopes")
 
 fe_pri <- tidy_fixed_effects(fit_wb, "wb_primary_v2") %>%
-  annotate_wb_fixed_effects()
+  annotate_wb_fixed_effects(ref_phase = "1985-1991")
 write_csv(fe_pri, path_out_fe)
 logmsg("Saved: ", path_out_fe)
 
@@ -193,7 +193,7 @@ if (!has_spamm) {
     }
 
     fe_car <- tidy_fixed_effects_spamm(fit_car, "wb_car_v2") %>%
-      annotate_wb_fixed_effects()
+      annotate_wb_fixed_effects(ref_phase = "1985-1991")
     write_csv(fe_car, path_out_car_fe)
     logmsg("Saved: ", path_out_car_fe)
 
@@ -308,7 +308,7 @@ if (identical(h3_slope_model, "wb_car_v2") && nrow(h3_re) == 4L) {
     left_join(h3_re %>% select(phase, re = fp_slope), by = "phase") %>%
     mutate(abs_diff = abs(car - re))
   logmsg(sprintf(
-    "Max |CAR − RE| FP_within phase slope = %.5f (RE retained as companion).",
+    "Max |CAR − RE| FP_within phase slope = %.5f (glmmTMB random-intercept fits are intermediate steps only; not reported).",
     max(cmp_h3$abs_diff, na.rm = TRUE)
   ))
 }
@@ -364,8 +364,9 @@ prop_metrics <- function(slope, slope_lo, slope_hi, dx, r0) {
     pp_ratio_shift_lo = pp_shift(slope_lo),
     pp_ratio_shift_hi = pp_shift(slope_hi),
     pct_gap_change = pct_gap_change(slope),
-    pct_gap_change_lo = pct_gap_change(slope_lo),
-    pct_gap_change_hi = pct_gap_change(slope_hi),
+    # pct_gap_change() decreases in the slope when r0 > 1 (gap0 < 0, as with |residual|), so order the bounds
+    pct_gap_change_lo = min(pct_gap_change(slope_lo), pct_gap_change(slope_hi)),
+    pct_gap_change_hi = max(pct_gap_change(slope_lo), pct_gap_change(slope_hi)),
     gap_direction = gap_dir(slope)
   )
 }

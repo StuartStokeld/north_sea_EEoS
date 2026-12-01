@@ -22,7 +22,7 @@ source(file.path(script_dir, "R", "h2_common.R"))
 source(file.path(script_dir, "R", "h2_panel_helpers.R"))
 
 paths <- h2_output_paths(project_root)
-path_haul <- file.path(project_root, "outputs", "haul_eeos_predictions.rds")
+path_haul <- file.path(eeos_output_dir(project_root), "haul_eeos_predictions.rds")
 path_couce <- paths$couce_rectangle
 
 stopifnot(

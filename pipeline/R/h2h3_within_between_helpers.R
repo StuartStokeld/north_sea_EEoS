@@ -49,14 +49,14 @@ is_fp_phase_interaction <- function(term, component) {
 }
 
 #' Label within-between fixed-effect terms by hypothesis.
-label_wb_terms <- function(term) {
+label_wb_terms <- function(term, ref_phase = "1985-1988") {
   dplyr::case_when(
     term == "FP_between" ~
-      "H2 (between-rectangle FP, reference phase 1985-1988)",
+      paste0("H2 (between-rectangle FP, reference phase ", ref_phase, ")"),
     is_fp_phase_interaction(term, "FP_between") ~
       "H2 (between-rectangle FP x phase interaction vs reference)",
     term == "FP_within" ~
-      "H3 (within-rectangle FP deviation, reference phase 1985-1988)",
+      paste0("H3 (within-rectangle FP deviation, reference phase ", ref_phase, ")"),
     is_fp_phase_interaction(term, "FP_within") ~
       "H3 (within-rectangle FP x phase interaction vs reference)",
     grepl("^phase", term) ~ "control (phase main effect)",
@@ -66,10 +66,11 @@ label_wb_terms <- function(term) {
 }
 
 #' Plain-language term labels for the within-between FE table.
-annotate_wb_fixed_effects <- function(fe_table) {
+#' `ref_phase`: reference phase label ("1985-1988" original phases; "1985-1991" phase_v2).
+annotate_wb_fixed_effects <- function(fe_table, ref_phase = "1985-1988") {
   fe_table %>%
     mutate(
-      hypothesis = label_wb_terms(term),
+      hypothesis = label_wb_terms(term, ref_phase),
       hypothesis_group = dplyr::case_when(
         grepl("^H2", hypothesis) ~ "H2_spatial_between",
         grepl("^H3", hypothesis) ~ "H3_temporal_within",
@@ -78,9 +79,9 @@ annotate_wb_fixed_effects <- function(fe_table) {
       term_plain = dplyr::case_when(
         term == "(Intercept)" ~ "Intercept",
         term == "FP_between" ~
-          "Between-rectangle FP (rectangle mean log(hours+1)), phase 1985-1988",
+          paste0("Between-rectangle FP (rectangle mean log(hours+1)), phase ", ref_phase),
         term == "FP_within" ~
-          "Within-rectangle FP deviation (year - rectangle mean), phase 1985-1988",
+          paste0("Within-rectangle FP deviation (year - rectangle mean), phase ", ref_phase),
         term %in% c("phase1989-2000") ~ "Phase 1989-2000 (vs 1985-1988)",
         term %in% c("phase2001-2007") ~ "Phase 2001-2007 (vs 1985-1988)",
         term %in% c("phase2008-2015") ~ "Phase 2008-2015 (vs 1985-1988)",

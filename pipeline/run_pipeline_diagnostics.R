@@ -24,15 +24,15 @@ source(file.path(r_dir, "datras_state_helpers.R"))
 source(file.path(r_dir, "datras_csv_import.R"))
 source(file.path(r_dir, "datras_hh_helpers.R"))
 
-path_state <- file.path(project_root, "outputs", "datras_haul_state.rds")
-path_preds <- file.path(project_root, "outputs", "haul_eeos_predictions.rds")
-path_failed <- file.path(project_root, "outputs", "eeos_failed_hauls.rds")
-path_haul_state <- file.path(project_root, "outputs", "haul_state_variables.rds")
-path_hl_raw <- file.path(project_root, "outputs", "datras_hl_raw.rds")
-path_hh_raw <- file.path(project_root, "outputs", "datras_hh_raw.rds")
-path_out <- file.path(project_root, "outputs", "pipeline_audit_results.csv")
-path_dropout_year <- file.path(project_root, "outputs", "h1_dropout_by_year.csv")
-path_dropout_rect <- file.path(project_root, "outputs", "h1_dropout_by_stat_rec.csv")
+path_state <- file.path(eeos_output_dir(project_root), "datras_haul_state.rds")
+path_preds <- file.path(eeos_output_dir(project_root), "haul_eeos_predictions.rds")
+path_failed <- file.path(eeos_output_dir(project_root), "eeos_failed_hauls.rds")
+path_haul_state <- file.path(eeos_output_dir(project_root), "haul_state_variables.rds")
+path_hl_raw <- file.path(eeos_shared_dir(project_root), "datras_hl_raw.rds")
+path_hh_raw <- file.path(eeos_shared_dir(project_root), "datras_hh_raw.rds")
+path_out <- file.path(eeos_output_dir(project_root), "pipeline_audit_results.csv")
+path_dropout_year <- file.path(eeos_output_dir(project_root), "h1_dropout_by_year.csv")
+path_dropout_rect <- file.path(eeos_output_dir(project_root), "h1_dropout_by_stat_rec.csv")
 
 stopifnot(file.exists(path_state))
 
@@ -149,7 +149,7 @@ results <- bind_rows(
 )
 
 # Check 3a: LngtCode audit file
-lngt_path <- file.path(project_root, "outputs", "datras_lngt_code_audit.csv")
+lngt_path <- file.path(eeos_output_dir(project_root), "datras_lngt_code_audit.csv")
 if (file.exists(lngt_path)) {
   lngt <- read.csv(lngt_path, stringsAsFactors = FALSE)
   unknown <- lngt$lngt_code[!lngt$known_code & !is.na(lngt$lngt_code)]
