@@ -7,7 +7,9 @@ Sources:
 - `B2/` = `outputs/` (the B2 run; identical to the variant run in `outputs/variants/B2/`).
 - `RS/` = `outputs/results_stats/`, written by `pipeline/run_results_stats.R` from the saved H1 and H2/H3 objects. Used
   only where no other pipeline output holds the number. Section G (`G_*.csv`) holds the pooled slopes, CAR fitted
-  lines, trawling hours and per-haul analysis set that the H2/H3 figures read.
+  lines, trawling hours and basin fishing pressure (a rectangle-year without a Couce record, 42E8 and 47E7 in 2009 and
+  47E7 in 2011, counts as 0 hours; `basin_fp_records_only` leaves them out: 2009 +0.10, 2011 +0.05) and the per-haul
+  analysis set that the H2/H3 figures read.
 - Sensitivities (section F): `outputs/fp_weighting_sensitivity/` (`pipeline/run_fp_weighting_sensitivity.R`) and
   `outputs/lw_lookup_sensitivity/` (`pipeline/run_lw_lookup_sensitivity.R`).
 
@@ -274,9 +276,8 @@ CAR models (section C and `RS/G_*`); points and lines both use |ln B_obs − ln 
 | Figure | Script | Content and plotted statistics |
 |---|---|---|
 | 1 | `fig1_eeos_biomass_predictions.R` (reads `B2/haul_eeos_predictions.rds`) | H1 scatter. Titles: EEoS 1:1 R² 0.56, r² 0.98, bias −0.77; metabolism alone 0.40, 0.95, +0.92 |
-| 2a | `fig2a_spatial.R` | (a) map of FP_between, (b) map of haul-weighted mean \|residual\| (158 rectangles; Natural Earth 1:50m coastline), (c) rectangle mean \|residual\| vs FP_between with the pooled CAR line: slope +0.0036, p 0.744 |
-| 2c | `fig2c_spatial.R` | as 2a plus (d) the four FP_between phase slopes with 95% CIs; 2008–2015 highlighted (p_bonf 0.008) |
-| 3 | `fig3_temporal.R` | (a) rectangle-year mean \|residual\| by year and the annual haul-weighted mean, (b) total trawling hours per year over the 158 rectangles (`RS/G_hours_by_year.csv`; 3.45 million in 1991 to 1.20 million in 2015), (c) FP_within phase slopes with 95% CI bands; 1985–1991 (p_bonf 0.004) and 2008–2015 (0.011) highlighted; pooled FP_within +0.0007 (p 0.877) dashed |
+| 2 | `fig2_spatial.R` | (A) map of FP_between, (B) map of haul-weighted mean \|residual\| (158 rectangles), (C) rectangle mean \|residual\| vs FP_between with the pooled CAR line; title: CAR slope +0.0036, p 0.744 |
+| 3 | `fig3_temporal.R` | (A) rectangle-year mean \|residual\| by year (4,614 rectangle-years), filled by basin fishing pressure (mean ln(hours + 1) over the 158 rectangles: 9.51 in 1991 to 7.86 in 2012; `RS/G_hours_by_year.csv` → `basin_fp`), (B) annual haul-weighted mean \|residual\| (mean 0.761, SD 0.050) and basin fishing pressure (mean 8.87, SD 0.57) as z-scores; bands labelled with the FP_within slopes and p_bonf: +0.029 (0.004), −0.027 (0.051), +0.026 (0.052), −0.023 (0.011); 1985–1991 and 2008–2015 tinted |
 | S1 | `figS1_measured_vs_modelled.R` (reads `B2/h1_measured_weight_check/per_haul.csv`) | Weighed catch vs modelled B_obs |
 | S2 | `figS2_h2_by_phase.R` | Rectangle × phase mean \|residual\| vs FP_between, phase CAR lines; 2008–2015 panel tinted |
 | S3 | `figS3_h3_by_phase.R` | Rectangle-year mean \|residual\| vs FP_within, phase CAR lines; 1985–1991 and 2008–2015 panels tinted |

@@ -9,7 +9,8 @@
 #   D  robustness: subsampling sign and sign + raw p < 0.05 shares; spatial-lag (Spec A) Wald z and p
 #   E  B_obs source: H1 on the hauls FishGlob also has; in-house / FishGlob B_obs ratio (overall and by country)
 #   G  figure inputs (Figures 2, 3, S2, S3): pooled FP_between (stored fit) and pooled FP_within (one extra CAR fit)
-#      slopes; CAR fitted lines with fixed-effect 95% bands (pooled and phase-specific); trawling hours per year;
+#      slopes; CAR fitted lines with fixed-effect 95% bands (pooled and phase-specific); trawling hours and basin fishing
+#      pressure (mean ln(hours + 1) over the 158 rectangles) per year;
 #      the per-haul H2/H3 analysis set
 #
 # Inputs from eeos_output_dir() (EEOS_OUTPUT_DIR; unset = outputs/): haul_eeos_predictions.rds,
@@ -202,14 +203,21 @@ g3 <- bind_rows(lapply(ph, function(p) bind_rows(
 ) %>% mutate(phase = p))) %>% relocate(phase)
 write_csv(g3, file.path(out, "G_phase_lines.csv"))
 
-# Couce trawling hours per year, summed over the rectangles of the H2/H3 analysis set (all of them, whether or not
-# they had a haul that year)
+# Couce trawling hours per year over the rectangles of the H2/H3 analysis set (all of them, whether or not they had a
+# haul that year): total hours, and basin fishing pressure = mean ln(hours + 1) across the 158 rectangles (the model's
+# units). Couce lists only rectangle-years with effort (no zero rows), so a missing rectangle-year counts as 0 hours
+# (ln 1 = 0), as in the supervisor's example script; basin_fp_records_only averages the rectangles with a record.
 rects <- levels(droplevels(d$stat_rec))
-g4 <- readRDS(file.path(in_dir, "h2_couce_year_effort.rds")) %>%
-  filter(stat_rec %in% rects, year >= min(d$year), year <= max(d$year)) %>%
+yrs_g <- seq(min(d$year), max(d$year))
+g4 <- expand.grid(stat_rec = rects, year = yrs_g, stringsAsFactors = FALSE) %>%
+  left_join(readRDS(file.path(in_dir, "h2_couce_year_effort.rds")) %>% select(stat_rec, year, hours_total),
+            by = c("stat_rec", "year")) %>%
   group_by(year) %>%
-  summarise(hours_total = sum(hours_total, na.rm = TRUE), rectangles_with_record = n_distinct(stat_rec),
-            .groups = "drop")
+  summarise(rectangles_with_record = sum(!is.na(hours_total)),
+            basin_fp = mean(log(coalesce(hours_total, 0) + 1)),
+            basin_fp_records_only = mean(log(hours_total + 1), na.rm = TRUE),
+            hours_total = sum(hours_total, na.rm = TRUE), .groups = "drop") %>%
+  relocate(year, hours_total)
 write_csv(g4, file.path(out, "G_hours_by_year.csv"))
 
 # Per-haul H2/H3 analysis set (the rows the CAR models were fitted to), for the figure scripts

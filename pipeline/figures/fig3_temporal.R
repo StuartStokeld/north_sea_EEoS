@@ -1,84 +1,99 @@
-# Figure 3 (H3, temporal): three panels on one shared year axis (1985-2015), policy phases shaded.
-#   a  rectangle-year mean |ln B_obs - ln B_pred| by year (boxplots) and the annual haul-weighted mean (line)
-#   b  total Couce trawling hours per year over the 158 rectangles of the H2/H3 analysis set
-#   c  FP_within phase slopes of the primary CAR model, each a segment over its phase's years with its 95% CI band;
-#      Bonferroni-significant phases in the highlight colour; pooled FP_within CAR slope dashed across all years
+# Figure 3 (H3, temporal): EEoS deviation and basin fishing pressure over time, H2/H3 analysis set (8,938 hauls,
+# 158 rectangles, 1985-2015):
+#   A. Rectangle-year mean |ln B_obs - ln B_pred| by year (jitter + boxplots), filled by basin fishing pressure
+#   B. Annual haul-weighted mean |residual| and basin fishing pressure, both standardised (z-scores) on one axis.
+#      Background bands = policy phases, labelled with the FP_within phase slope and Bonferroni p of the primary CAR
+#      model; Bonferroni-significant phases tinted
+# Basin fishing pressure = mean ln(hours + 1) across the 158 rectangles per year (the model's units; a rectangle-year
+# without a Couce record counts as 0 hours).
 #
-# Presentation only: reads pipeline outputs (run_results_stats.R section G; phase_v2_fp_slopes_by_phase.csv) and draws
-# the figure. All slopes and bands come from the CAR models; no model is fitted here.
+# Plotting code adapted from the supervisor's example_scripts 2/code/03_temporal_eeos_deviation_and_fishing_pressure.R
+# (copied here; that folder is not tracked). Changes: ln(hours + 1) over the 158 analysis rectangles instead of log10
+# hours over all Couce rectangles; z-scores on one axis instead of a rescaled second axis; phase bands with CAR
+# slopes; the H2/H3 analysis set; ASCII labels with plotmath.
 #
+# Presentation only: reads pipeline outputs; no model is fitted here.
 # Run from the repository root:  Rscript pipeline/figures/fig3_temporal.R
-# Inputs: see pipeline/figures/R/fig_style.R (RESULTS_STATS_DIR, PHASE_SLOPES)
+# Inputs: RESULTS_STATS_DIR (default outputs/results_stats): G_h2h3_hauls.csv, G_hours_by_year.csv;
+#         PHASE_SLOPES (default outputs/phase_v2_fp_slopes_by_phase.csv)
 # Output (override with FIGURE_OUT_DIR): figures/fig3.png (300 dpi) and fig3.pdf
 
 source(file.path("pipeline", "figures", "R", "fig_style.R"))
 
+# --- 1. Rectangle-year and basin-year summaries ----------------------------------------------------------------------
 hauls <- read_rs("G_h2h3_hauls.csv")
-rect_year <- hauls %>% group_by(stat_rec, year) %>%
-  summarise(hauls = n(), mean_abs_residual = mean(abs_residual), .groups = "drop")
-annual <- hauls %>% group_by(year) %>%
-  summarise(hauls = n(), rect_years = n_distinct(stat_rec), mean_abs_residual = mean(abs_residual), .groups = "drop")
-hours <- read_rs("G_hours_by_year.csv")
-slopes_w <- read_phase_slopes() %>% filter(component == "FP_within")
-pooled <- read_rs("G_pooled_slopes.csv") %>% filter(term == "FP_within")
+basin_effort <- read_rs("G_hours_by_year.csv") %>% select(year, basin_fp)
 
-yr_scale <- scale_x_continuous(limits = c(1984.5, 2015.5), breaks = seq(1985, 2015, 5), expand = c(0, 0))
-no_x <- theme(axis.title.x = element_blank(), axis.text.x = element_blank(), axis.ticks.x = element_blank())
+rect_year_df <- hauls %>%
+  group_by(stat_rec, year) %>%
+  summarise(eeos_dev = mean(abs_residual), n_hauls = n(), .groups = "drop") %>%
+  inner_join(basin_effort, by = "year")
 
-# ---- a. Prediction error by year -----------------------------------------------------------------------------------
-y_top <- max(rect_year$mean_abs_residual)
-p_a <- ggplot(rect_year, aes(year, mean_abs_residual)) +
-  phase_bands() +
-  geom_boxplot(aes(group = year), fill = "grey97", colour = "grey45", width = 0.7, linewidth = 0.3,
-               outlier.size = 0.4, outlier.colour = "grey60") +
-  geom_line(data = annual, colour = COL_POINT, linewidth = 0.7) +
-  geom_point(data = annual, colour = COL_POINT, size = 1) +
-  annotate("text", x = (PHASES$start + PHASES$end) / 2, y = y_top * 1.08, label = PHASES$phase, size = 2.8,
-           colour = "grey30") +
-  yr_scale + scale_y_continuous(expand = expansion(mult = c(0.02, 0.02))) +
-  labs(title = "EEoS prediction error",
-       y = expression(paste("Rectangle-year mean |ln ", B[obs], " - ln ", B[pred], "|"))) +
-  theme_fig + no_x
+z <- function(x) (x - mean(x)) / sd(x)
+basin_year_df <- rect_year_df %>%
+  group_by(year, basin_fp) %>%
+  summarise(mean_eeos_dev = weighted.mean(eeos_dev, w = n_hauls), hauls = sum(n_hauls), .groups = "drop") %>%
+  mutate(z_eeos_dev = z(mean_eeos_dev), z_basin_fp = z(basin_fp))
+stopifnot(nrow(basin_year_df) == 31L)
 
-# ---- b. Trawling hours ---------------------------------------------------------------------------------------------
-p_b <- ggplot(hours, aes(year, hours_total / 1e6)) +
-  phase_bands() +
-  geom_line(colour = COL_POINT, linewidth = 0.7) + geom_point(colour = COL_POINT, size = 1) +
-  yr_scale + scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
-  labs(title = "Fishing pressure", y = expression(paste("Trawling hours (", 10^6, ")"))) +
-  theme_fig + no_x
+slopes_w <- read_phase_slopes() %>% filter(component == "FP_within") %>%
+  mutate(label = sprintf("%+.3f, p = %.3f", slope, p_bonf))
 
-# ---- c. FP_within phase slopes ---------------------------------------------------------------------------------------
-seg <- slopes_w %>% mutate(x0 = start - 0.5, x1 = end + 0.5)
-p_c <- ggplot(seg) +
-  phase_bands() +
-  geom_hline(yintercept = 0, linetype = "dashed", colour = COL_REF) +
-  geom_rect(aes(xmin = x0, xmax = x1, ymin = lo, ymax = hi, fill = sig), alpha = 0.3) +
-  geom_segment(aes(x = x0, xend = x1, y = slope, yend = slope, colour = sig), linewidth = 1) +
-  geom_hline(yintercept = pooled$slope, linetype = "longdash", colour = "black", linewidth = 0.4) +
-  annotate("text", x = 2015.3, y = pooled$slope, hjust = 1, vjust = -0.5, size = 2.8,
-           label = sprintf("pooled %s (p %s)", fmt_slope(pooled$slope), fmt_p(pooled$p))) +
-  geom_text(data = filter(seg, sig), aes(x = (x0 + x1) / 2, y = ifelse(slope > 0, hi, lo),
-                                         vjust = ifelse(slope > 0, -0.4, 1.4), label = p_bonf_label(p_bonf)),
-            colour = COL_SIG, size = 2.8, parse = TRUE) +
-  scale_colour_manual(values = c(`FALSE` = COL_NS, `TRUE` = COL_SIG), guide = "none") +
-  scale_fill_manual(values = c(`FALSE` = "grey60", `TRUE` = COL_SIG), guide = "none") +
-  yr_scale + scale_y_continuous(expand = expansion(mult = c(0.12, 0.12))) +
-  labs(title = "Phase-specific slopes (primary CAR model)", x = "Year",
-       y = expression(paste(FP[within], " slope (95% CI)"))) +
-  theme_fig
+x_scale <- scale_x_continuous(limits = c(1984.4, 2015.6), breaks = seq(1985, 2015, by = 5), expand = c(0.01, 0.01))
+lab_basin <- expression(paste("Basin fishing pressure (mean ln(hours + 1))"))
 
-fig <- p_a / p_b / p_c + plot_layout(heights = c(1.3, 0.8, 1)) +
-  plot_annotation(tag_levels = "a") & theme(plot.tag = element_text(face = "bold"))
-save_fig(fig, "fig3", 200)
+# --- 2. Panels A and B -----------------------------------------------------------------------------------------------
+p_A <- ggplot(rect_year_df, aes(x = year, y = eeos_dev, group = year)) +
+  geom_jitter(aes(colour = basin_fp), width = 0.2, size = 0.8, alpha = 0.4) +
+  geom_boxplot(aes(fill = basin_fp), width = 0.65, outlier.shape = NA, alpha = 0.8) +
+  scale_fill_distiller(palette = "RdYlBu", direction = -1, name = lab_basin) +
+  scale_colour_distiller(palette = "RdYlBu", direction = -1, guide = "none") +
+  x_scale +
+  labs(title = "A. Rectangle EEoS Deviation by Year Colored by Basin Fishing Pressure", x = NULL,
+       y = expression(paste("EEoS deviation |ln(", B[obs], " / ", B[pred], ")|"))) +
+  theme_bw(base_size = 11) +
+  theme(legend.position = "top")
 
-# ---- Print the plotted statistics -----------------------------------------------------------------------------------
+y_rng <- range(c(basin_year_df$z_eeos_dev, basin_year_df$z_basin_fp))
+p_B <- ggplot(basin_year_df, aes(x = year)) +
+  geom_rect(data = slopes_w, aes(xmin = start - 0.5, xmax = end + 0.5, ymin = -Inf, ymax = Inf, fill = sig),
+            inherit.aes = FALSE) +
+  geom_vline(xintercept = slopes_w$start[-1] - 0.5, colour = "white", linewidth = 1.2) +
+  geom_text(data = slopes_w, aes(x = (start + end) / 2, y = Inf, label = label), inherit.aes = FALSE,
+            vjust = 1.5, size = 3.2) +
+  geom_hline(yintercept = 0, colour = "grey55", linetype = "dashed", linewidth = 0.4) +
+  geom_line(aes(y = z_eeos_dev, colour = "Mean EEoS Deviation"), linewidth = 1.0) +
+  geom_point(aes(y = z_eeos_dev, colour = "Mean EEoS Deviation"), size = 2.2) +
+  geom_line(aes(y = z_basin_fp, colour = "Basin Fishing Pressure"), linewidth = 1.0, linetype = "dashed") +
+  geom_point(aes(y = z_basin_fp, colour = "Basin Fishing Pressure"), size = 2.2, shape = 15) +
+  scale_fill_manual(values = c(`TRUE` = COL_SIG_TINT, `FALSE` = "grey92"), guide = "none") +
+  scale_colour_manual(name = NULL, breaks = c("Mean EEoS Deviation", "Basin Fishing Pressure"),
+                      values = c("Mean EEoS Deviation" = "firebrick", "Basin Fishing Pressure" = "steelblue4")) +
+  x_scale +
+  scale_y_continuous(limits = c(y_rng[1], y_rng[2] + 0.22 * diff(y_rng))) +
+  labs(title = "B. Annual Mean EEoS Deviation and Basin Fishing Pressure",
+       subtitle = expression(paste("Bands: policy phases, labelled with the ", FP[within],
+                                   " slope and Bonferroni p (primary CAR model); significant phases tinted")),
+       x = "Year", y = "standardised (z)") +
+  theme_bw(base_size = 11) +
+  theme(legend.position = "bottom", panel.grid = element_blank())
+
+# --- 3. Combine panels and save ------------------------------------------------------------------------------------
+fig <- p_A / p_B
+ggsave(file.path(out_dir, "fig3.png"), fig, width = 10, height = 8.5, dpi = 300)
+ggsave(file.path(out_dir, "fig3.pdf"), fig, width = 10, height = 8.5)
+
+# --- 4. Print the plotted statistics -------------------------------------------------------------------------------
 cat(sprintf("Input:  %s (%s hauls, %s rectangle-years, %d rectangles)\n", rs_dir, format(nrow(hauls), big.mark = ","),
-            format(nrow(rect_year), big.mark = ","), n_distinct(hauls$stat_rec)))
-print_table("a. Annual haul-weighted mean |residual| and rectangle-year medians",
-            annual %>% left_join(rect_year %>% group_by(year) %>%
-                                   summarise(rect_year_median = median(mean_abs_residual)), by = "year"))
-print_table("b. Total trawling hours per year (158 rectangles)", hours, digits = 7)
-print_table("c. FP_within phase slopes (wb_car_v2; p_bonf = 4 x p)",
-            slopes_w %>% select(phase, slope, se, lo, hi, p_raw, p_bonf, sig))
-print_table("c. Pooled FP_within CAR slope", pooled %>% select(formula, slope, se, z, p, ci_lo, ci_hi))
+            format(nrow(rect_year_df), big.mark = ","), n_distinct(hauls$stat_rec)))
+print_table("A/B. Annual values (z = (x - mean) / sd over the 31 years)",
+            basin_year_df %>% left_join(rect_year_df %>% group_by(year) %>%
+                                          summarise(rect_years = n(), median_rect_year_dev = median(eeos_dev)),
+                                        by = "year"))
+print_table("B. z-score reference: mean and sd over years",
+            tibble(series = c("mean |residual| (haul-weighted)", "basin_fp"),
+                   mean = c(mean(basin_year_df$mean_eeos_dev), mean(basin_year_df$basin_fp)),
+                   sd = c(sd(basin_year_df$mean_eeos_dev), sd(basin_year_df$basin_fp))))
+print_table("B. Band labels: FP_within phase slopes (wb_car_v2; p_bonf = 4 x p)",
+            slopes_w %>% select(phase, slope, se, p_raw, p_bonf, sig, label))
+cat(sprintf("Saved:  %s/fig3.png, .pdf\n", out_dir))

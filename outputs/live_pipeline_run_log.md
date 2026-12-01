@@ -24,9 +24,9 @@ default settings (17 scripts, exit 0) and match the B2 variant run (`outputs/var
   `run_results_stats.R` → `results_stats/`, `run_lw_fallback_summary.R` → `lw_fallback/`,
   `run_lw_lookup_sensitivity.R` → `lw_lookup_sensitivity/`, `run_fp_weighting_sensitivity.R` →
   `fp_weighting_sensitivity/` (Table S6). Outputs reproduce the audit versions exactly.
-- Figures: scripts in `pipeline/figures/` (`fig1_eeos_biomass_predictions.R`, `fig2a_spatial.R`, `fig2c_spatial.R`,
+- Figures: scripts in `pipeline/figures/` (`fig1_eeos_biomass_predictions.R`, `fig2_spatial.R`,
   `fig3_temporal.R`, `figS1_measured_vs_modelled.R`, `figS2_h2_by_phase.R`, `figS3_h3_by_phase.R`; shared
-  `pipeline/figures/R/`) write `figures/fig1.*`, `fig2a.*`, `fig2c.*`, `fig3.*`, `figS1.*`, `figS2.*`, `figS3.*`.
+  `pipeline/figures/R/`) write `figures/fig1.*`, `fig2.*`, `fig3.*`, `figS1.*`, `figS2.*`, `figS3.*`.
   Figures S2 and S3 supersede `run_h2_presentation_car_scatter_by_phase.R` and `run_h3_presentation_re_scatter_by_phase.R`
   (local scripts, never tracked in git; not in the run order).
 - Stale on B2: the old H1/H2/H3 presentation figure scripts and the scripts listed as stale below.

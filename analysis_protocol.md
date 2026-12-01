@@ -385,14 +385,13 @@ Run from the repository root in this order. Each step reads the previous step's 
 
     Shared inputs (HL, HH, both lookups) are read from `outputs/`; everything else is read from and written to `EEOS_OUTPUT_DIR`, so the Couce import is re-run there too. `outputs/variants/` is not tracked in git, so a fresh clone must run this step; `run_lw_lookup_sensitivity.R` stops with a pointer here if the folder is missing.
 13. `Rscript --vanilla pipeline/run_lw_lookup_sensitivity.R`: v3 vs v2 lookup (length–weight sensitivity, 2.4).
-14. Figures: `for f in pipeline/figures/*.R; do Rscript "$f"; done` writes to `figures/` (PNG 300 dpi + PDF, 180 mm wide for Figures 2, 3, S2, S3):
+14. Figures: `for f in pipeline/figures/*.R; do Rscript "$f"; done` writes to `figures/` (PNG 300 dpi + PDF; Figures 2 and 3 keep the layout of the supervisor's example scripts, copied in):
 
     | Figure | Script (`pipeline/figures/`) | Content |
     | --- | --- | --- |
     | 1 | `fig1_eeos_biomass_predictions.R` | H1: ln B_pred, ln(E × m_min) and mean ln B_obs vs ln B_obs |
-    | 2 (A) | `fig2a_spatial.R` | H2: maps of FP_between and mean \|residual\|; rectangle mean \|residual\| vs FP_between with the pooled FP_between CAR line and 95% band |
-    | 2 (C) | `fig2c_spatial.R` | as 2 (A) plus the four FP_between phase slopes of the primary CAR model |
-    | 3 | `fig3_temporal.R` | H3: \|residual\| by year, trawling hours by year, FP_within phase slopes (primary CAR) and the pooled FP_within slope |
+    | 2 | `fig2_spatial.R` | H2: maps of FP_between and haul-weighted mean \|residual\|; rectangle mean \|residual\| vs FP_between (size = hauls) with the pooled FP_between CAR line and 95% band |
+    | 3 | `fig3_temporal.R` | H3: rectangle-year \|residual\| by year, filled by basin fishing pressure (mean ln(hours + 1) over the 158 rectangles); annual haul-weighted mean \|residual\| and basin fishing pressure as z-scores on one axis, with policy-phase bands labelled by the FP_within CAR slope and p_bonf (significant phases tinted) |
     | S1 | `figS1_measured_vs_modelled.R` | Weighed catch vs modelled B_obs |
     | S2 | `figS2_h2_by_phase.R` | Rectangle × phase mean \|residual\| vs FP_between, phase-specific CAR lines |
     | S3 | `figS3_h3_by_phase.R` | Rectangle-year mean \|residual\| vs FP_within, phase-specific CAR lines |
