@@ -20,7 +20,7 @@ stopifnot(all(hauls %>% group_by(stat_rec, year) %>% summarise(r = diff(range(FP
                 pull(r) < 1e-12))
 res <- phase_panel_figure(pts, "FP_within", FALSE,
                           expression(paste(FP[within], " (year deviation from the rectangle mean of ln(hours + 1))")),
-                          expression(paste("Rectangle-year mean |ln ", B[obs], " - ln ", B[pred], "|")))
+                          lab_resid("Rectangle-year mean "))
 save_fig(res$plot, "figS3", 150)
 cat(sprintf("Input:  %s (%s hauls, %s rectangle-years)\n", rs_dir, format(nrow(hauls), big.mark = ","),
             format(nrow(pts), big.mark = ",")))

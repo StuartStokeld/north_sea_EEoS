@@ -29,7 +29,7 @@ line_b <- read_rs("G_pooled_lines.csv") %>% filter(model == "pooled FP_between (
 stats_label <- sprintf("(CAR slope = %+.4f, p = %.3f)", pooled$slope, pooled$p)
 
 lab_fp <- expression(paste("Fishing pressure ", FP[between], " (mean ln(hours + 1))"))
-lab_dev <- expression(paste("Mean EEoS deviation |ln(", B[obs], " / ", B[pred], ")|"))
+lab_dev <- lab_resid("Mean EEoS deviation ")
 lab_lon <- expression(paste("Longitude (", degree, "E)"))
 lab_lat <- expression(paste("Latitude (", degree, "N)"))
 

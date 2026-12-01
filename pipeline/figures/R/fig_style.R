@@ -7,6 +7,7 @@
 #   PHASE_SLOPES (default outputs/phase_v2_fp_slopes_by_phase.csv): primary CAR phase slopes (model wb_car_v2)
 #     (pipeline/run_h2h3_phase_v2_reporting.R)
 
+source(file.path("pipeline", "figures", "R", "labels.R"))
 suppressPackageStartupMessages({
   library(dplyr)
   library(ggplot2)

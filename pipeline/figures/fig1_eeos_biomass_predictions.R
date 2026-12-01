@@ -19,6 +19,7 @@
 # Output (override with FIGURE_OUT_DIR):    figures/
 #   fig1.png (300 dpi) and fig1.pdf
 
+source(file.path("pipeline", "figures", "R", "labels.R"))   # shared plotmath labels
 suppressPackageStartupMessages({
   library(dplyr)
   library(ggplot2)
@@ -76,8 +77,8 @@ p_A <- ggplot(hauls, aes(x = ln_B_obs, y = ln_B_eeos)) +
   labs(
     title    = "A. EEoS Prediction",
     subtitle = stats_label(st$eeos),
-    x = "Observed Biomass ln(B_obs)",
-    y = "Predicted Biomass ln(B_pred)"
+    x = lab_ln_obs("Observed Biomass "),
+    y = lab_ln_pred("Predicted Biomass ")
   ) +
   panel_theme
 
@@ -88,8 +89,8 @@ p_B <- ggplot(hauls, aes(x = ln_B_obs, y = ln_B_metab)) +
   labs(
     title    = "B. Metabolism Alone",
     subtitle = stats_label(st$metab),
-    x = "Observed Biomass ln(B_obs)",
-    y = "Predicted Biomass ln(E * m_min)"
+    x = lab_ln_obs("Observed Biomass "),
+    y = expression("Predicted Biomass ln(" * E %*% m[min] * ")")
   ) +
   panel_theme
 
@@ -100,8 +101,8 @@ p_C <- ggplot(hauls, aes(x = ln_B_obs, y = ln_B_mean)) +
   labs(
     title    = "C. Mean Biomass",
     subtitle = stats_label(st$mean),
-    x = "Observed Biomass ln(B_obs)",
-    y = "Predicted Biomass mean(ln(B_obs))"
+    x = lab_ln_obs("Observed Biomass "),
+    y = expression("Predicted Biomass mean(ln " * B[obs] * ")")
   ) +
   panel_theme
 

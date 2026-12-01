@@ -18,7 +18,7 @@ pts <- hauls %>% group_by(phase = phase_v2, stat_rec) %>%
   summarise(hauls = n(), x = first(FP_between), mean_abs_residual = mean(abs_residual), .groups = "drop")
 res <- phase_panel_figure(pts, "FP_between", TRUE,
                           expression(paste(FP[between], " (rectangle mean ln(hours + 1))")),
-                          expression(paste("Rectangle mean |ln ", B[obs], " - ln ", B[pred], "| in phase")))
+                          lab_resid("Rectangle mean ", " in phase"))
 save_fig(res$plot, "figS2", 165)
 cat(sprintf("Input:  %s (%s hauls, %d rectangles)\n", rs_dir, format(nrow(hauls), big.mark = ","),
             n_distinct(hauls$stat_rec)))
