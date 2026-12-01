@@ -108,13 +108,31 @@ Use `Rscript --vanilla` for glmmTMB / spaMM scripts.
 |------|--------|--------------|
 | RS | `run_results_stats.R` | `results_stats/`: sample, H1 metrics not in `h1_model_comparison.csv` (Pearson r, bias, bias-removed R², ratio by B_obs quartile), CAR ρ / variance components / R², signed vs absolute slopes, subsampling sign + p < 0.05, spatial-lag Wald p, FishGlob B_obs comparison (section E). Cited in `outputs/results_stats.md` |
 | LW1 | `run_lw_fallback_summary.R` | `lw_fallback/`: genus / family fallback share, length-type mismatches (F-A11), b outside 2.5–3.5 |
-| LW2 | `run_lw_lookup_sensitivity.R` | `lw_lookup_sensitivity/`: v3 vs v2 lookup (H1 metrics, CAR slopes, B_pred ratio and share within ±5%); needs the `EEOS_LW_LOOKUP=v2` run in `outputs/variants/B2_v2/` (see the script header) |
+| LW2 | v2-lookup run (commands below) | `variants/B2_v2/`: H1 and the primary CAR model with `EEOS_LW_LOOKUP=v2` |
+| LW3 | `run_lw_lookup_sensitivity.R` | `lw_lookup_sensitivity/`: v3 vs v2 lookup (H1 metrics, CAR slopes, B_pred ratio and share within ±5%) |
 
 ```bash
+# RS, LW1
 Rscript --vanilla pipeline/run_results_stats.R
 Rscript pipeline/run_lw_fallback_summary.R
+# LW2: v2-lookup run
+export EEOS_LW_LOOKUP=v2 EEOS_OUTPUT_DIR=outputs/variants/B2_v2
+Rscript pipeline/build_datras_state_variables.R
+Rscript pipeline/build_eeos_predictions.R
+Rscript pipeline/run_h1_harte_baseline.R
+Rscript pipeline/import_couce_fishing_effort.R
+Rscript pipeline/build_h2_rectangle_panel.R
+Rscript --vanilla pipeline/run_h2h3_within_between.R
+Rscript --vanilla pipeline/run_h2h3_phase_v2_refit.R
+Rscript --vanilla pipeline/run_h2h3_phase_v2_reporting.R
+unset EEOS_LW_LOOKUP EEOS_OUTPUT_DIR
+# LW3
 Rscript --vanilla pipeline/run_lw_lookup_sensitivity.R
 ```
+
+Shared inputs (HL, HH, both lookups) are read from `outputs/`; everything else is read from and written to
+`EEOS_OUTPUT_DIR`, so the Couce import is re-run there too. `outputs/variants/` is not tracked in git, so a fresh
+clone must run this step; `run_lw_lookup_sensitivity.R` stops with a pointer here if the folder is missing.
 
 ### Figures (after the pipeline)
 

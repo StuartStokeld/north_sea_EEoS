@@ -1,17 +1,20 @@
 # Length-weight table sensitivity: the primary run (FishBase 26.06 lookup, v3) against a full re-run with the
 # previous lookup (v2, May 2026). Compares H1 metrics and the eight primary CAR phase slopes. Report only.
 #
-# The v2 run is the H1 + primary-model part of the pipeline with the lookup switched and its own output folder:
+# The v2 run (run-order step "v2-lookup run" in CLAUDE.md / pipeline/README.md / analysis_protocol.md section 4) is the
+# H1 + primary-CAR part of the pipeline with the lookup switched and its own output folder. From the repo root:
 #   export EEOS_LW_LOOKUP=v2 EEOS_OUTPUT_DIR=outputs/variants/B2_v2
 #   Rscript pipeline/build_datras_state_variables.R
 #   Rscript pipeline/build_eeos_predictions.R
 #   Rscript pipeline/run_h1_harte_baseline.R
+#   Rscript pipeline/import_couce_fishing_effort.R
 #   Rscript pipeline/build_h2_rectangle_panel.R
 #   Rscript --vanilla pipeline/run_h2h3_within_between.R
 #   Rscript --vanilla pipeline/run_h2h3_phase_v2_refit.R
 #   Rscript --vanilla pipeline/run_h2h3_phase_v2_reporting.R
 #   unset EEOS_LW_LOOKUP EEOS_OUTPUT_DIR
-# (shared inputs, incl. both lookups, are read from outputs/; the Couce import is shared and need not be re-run).
+# Shared inputs (HL, HH and both lookups) are read from outputs/; everything else is read from and written to
+# EEOS_OUTPUT_DIR, so the Couce import must be re-run there too. outputs/variants/ is not tracked in git.
 #
 # Inputs: haul_eeos_predictions.rds and phase_v2_reporting_model_objects.rds from outputs/ (primary, v3; or
 # EEOS_OUTPUT_DIR) and from EEOS_LW_SENS_DIR (default outputs/variants/B2_v2).
@@ -24,8 +27,17 @@ suppressPackageStartupMessages({ library(dplyr); library(readr) })
 source(file.path("pipeline", "R", "h1_common.R"))
 
 runs <- c(v3 = eeos_output_dir("."), v2 = Sys.getenv("EEOS_LW_SENS_DIR", "outputs/variants/B2_v2"))
-for (d in runs) if (!file.exists(file.path(d, "phase_v2_reporting_model_objects.rds")))
-  stop("Missing run in ", d, "; see the header of this script for the v2 run")
+need <- c("haul_eeos_predictions.rds", "phase_v2_reporting_model_objects.rds")
+if (!all(file.exists(file.path(runs[["v3"]], need))))
+  stop("Primary run incomplete in ", runs[["v3"]], ": run the H1 and H2/H3 steps first (CLAUDE.md run order).",
+       call. = FALSE)
+if (!all(file.exists(file.path(runs[["v2"]], need))))
+  stop("The v2-lookup run is missing (", runs[["v2"]], " needs ", paste(need, collapse = " and "), ").\n",
+       "It is not tracked in git. Make it with the 'v2-lookup run' step of the run order (CLAUDE.md,\n",
+       "pipeline/README.md, analysis_protocol.md section 4; commands also in the header of this script):\n",
+       "EEOS_LW_LOOKUP=v2 EEOS_OUTPUT_DIR=outputs/variants/B2_v2, then build_datras_state_variables.R,\n",
+       "build_eeos_predictions.R, run_h1_harte_baseline.R, import_couce_fishing_effort.R, build_h2_rectangle_panel.R,\n",
+       "run_h2h3_within_between.R, run_h2h3_phase_v2_refit.R, run_h2h3_phase_v2_reporting.R.", call. = FALSE)
 out <- file.path("outputs", "lw_lookup_sensitivity")
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 

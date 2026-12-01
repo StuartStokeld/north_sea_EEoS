@@ -117,18 +117,30 @@ Rscript --vanilla pipeline/permutation_bootstrap_FP_between_CAR_spec_a.R
 Rscript --vanilla pipeline/run_fp_weighting_sensitivity.R   # Table S6: year- vs haul-weighted FP_between
 ```
 
-### Results statistics and length–weight checks
+### Results statistics and length–weight checks (after H1 and H2/H3)
 
-```bash
-Rscript --vanilla pipeline/run_results_stats.R           # statistics no other script writes -> outputs/results_stats/
-Rscript pipeline/run_lw_fallback_summary.R               # fallback / length-type / b-range summary -> outputs/lw_fallback/
-Rscript --vanilla pipeline/run_lw_lookup_sensitivity.R   # v3 vs v2 lookup -> outputs/lw_lookup_sensitivity/
-```
+1. `Rscript --vanilla pipeline/run_results_stats.R`: statistics no other script writes → `outputs/results_stats/`.
+2. `Rscript pipeline/run_lw_fallback_summary.R`: fallback / length-type / b-range summary → `outputs/lw_fallback/`.
+3. **v2-lookup run** (H1 + primary CAR model with the previous FishBase lookup) → `outputs/variants/B2_v2/`:
 
-`run_lw_lookup_sensitivity.R` compares `outputs/` with a v2-lookup run in `outputs/variants/B2_v2/` (override with
-`EEOS_LW_SENS_DIR`). To make that run, set `EEOS_LW_LOOKUP=v2 EEOS_OUTPUT_DIR=outputs/variants/B2_v2` and run
-`build_datras_state_variables.R`, `build_eeos_predictions.R`, `run_h1_harte_baseline.R`, `build_h2_rectangle_panel.R`,
-`run_h2h3_within_between.R`, `run_h2h3_phase_v2_refit.R` and `run_h2h3_phase_v2_reporting.R` (see the script header).
+   ```bash
+   export EEOS_LW_LOOKUP=v2 EEOS_OUTPUT_DIR=outputs/variants/B2_v2
+   Rscript pipeline/build_datras_state_variables.R
+   Rscript pipeline/build_eeos_predictions.R
+   Rscript pipeline/run_h1_harte_baseline.R
+   Rscript pipeline/import_couce_fishing_effort.R
+   Rscript pipeline/build_h2_rectangle_panel.R
+   Rscript --vanilla pipeline/run_h2h3_within_between.R
+   Rscript --vanilla pipeline/run_h2h3_phase_v2_refit.R
+   Rscript --vanilla pipeline/run_h2h3_phase_v2_reporting.R
+   unset EEOS_LW_LOOKUP EEOS_OUTPUT_DIR
+   ```
+
+   Shared inputs (HL, HH, both lookups) are read from `outputs/`; everything else is read from and written to
+   `EEOS_OUTPUT_DIR`, so the Couce import is re-run there too. `outputs/variants/` is not tracked in git, so a fresh
+   clone must run this step; `run_lw_lookup_sensitivity.R` stops with a pointer here if the folder is missing.
+4. `Rscript --vanilla pipeline/run_lw_lookup_sensitivity.R`: v3 vs v2 lookup → `outputs/lw_lookup_sensitivity/`
+   (reads `outputs/` and `outputs/variants/B2_v2/`; override the latter with `EEOS_LW_SENS_DIR`).
 
 ### Figures (after the pipeline)
 

@@ -367,9 +367,26 @@ Run from the repository root in this order. Each step reads the previous step's 
 8. H2/H3 (with `Rscript --vanilla`): `run_h2h3_within_between.R` and `run_h2h3_phase_v2_refit.R` (intermediate steps: they prepare the analysis data; their `glmmTMB` random-intercept fits are not reported), then `run_h2h3_phase_v2_reporting.R` (primary CAR model, H2 and H3).
 9. Robustness: subsampling, permutation, `build_knn_spatial_weights.R`, the spatial-lag scripts and `run_fp_weighting_sensitivity.R`, as listed in `CLAUDE.md`.
 10. `Rscript pipeline/run_h1_measured_weight_check.R`: measured catch weight vs modelled B_obs.
-11. Results statistics and length–weight checks: `run_results_stats.R`, `run_lw_fallback_summary.R`, `run_lw_lookup_sensitivity.R` (after the `EEOS_LW_LOOKUP=v2` run).
-12. Figures: `for f in pipeline/figures/*.R; do Rscript "$f"; done` writes Figures 1 and S1 to `figures/` (Figures 2 and 3 to come).
-13. `testthat` suite: `Rscript pipeline/tests/run_all.R`.
+11. Results statistics and length–weight summary: `Rscript --vanilla pipeline/run_results_stats.R`, `Rscript pipeline/run_lw_fallback_summary.R`.
+12. v2-lookup run (H1 and the primary CAR model with the previous FishBase lookup, into `outputs/variants/B2_v2/`):
+
+    ```bash
+    export EEOS_LW_LOOKUP=v2 EEOS_OUTPUT_DIR=outputs/variants/B2_v2
+    Rscript pipeline/build_datras_state_variables.R
+    Rscript pipeline/build_eeos_predictions.R
+    Rscript pipeline/run_h1_harte_baseline.R
+    Rscript pipeline/import_couce_fishing_effort.R
+    Rscript pipeline/build_h2_rectangle_panel.R
+    Rscript --vanilla pipeline/run_h2h3_within_between.R
+    Rscript --vanilla pipeline/run_h2h3_phase_v2_refit.R
+    Rscript --vanilla pipeline/run_h2h3_phase_v2_reporting.R
+    unset EEOS_LW_LOOKUP EEOS_OUTPUT_DIR
+    ```
+
+    Shared inputs (HL, HH, both lookups) are read from `outputs/`; everything else is read from and written to `EEOS_OUTPUT_DIR`, so the Couce import is re-run there too. `outputs/variants/` is not tracked in git, so a fresh clone must run this step; `run_lw_lookup_sensitivity.R` stops with a pointer here if the folder is missing.
+13. `Rscript --vanilla pipeline/run_lw_lookup_sensitivity.R`: v3 vs v2 lookup (length–weight sensitivity, 2.4).
+14. Figures: `for f in pipeline/figures/*.R; do Rscript "$f"; done` writes Figures 1 and S1 to `figures/` (Figures 2 and 3 to come).
+15. `testthat` suite: `Rscript pipeline/tests/run_all.R`.
 
 | Checkpoint | Expected |
 | --- | --- |
