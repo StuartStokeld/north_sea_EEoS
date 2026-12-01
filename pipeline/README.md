@@ -147,7 +147,7 @@ for f in pipeline/figures/*.R; do Rscript "$f"; done
 |---|---|---|---|
 | 1 | `figures/fig1_eeos_biomass_predictions.R` | `outputs/haul_eeos_predictions.rds` | `figures/fig1.png`, `fig1.pdf` |
 | 2 | `figures/fig2_spatial.R`: maps of FP_between and mean \|residual\|; rectangle mean \|residual\| vs FP_between with the pooled FP_between CAR line and 95% band | `outputs/results_stats/G_*.csv` | `figures/fig2.png`, `fig2.pdf` |
-| 3 | `figures/fig3_temporal.R`: rectangle-year \|residual\| by year filled by basin fishing pressure; annual \|residual\| and basin fishing pressure as z-scores with phase bands labelled by the FP_within CAR slopes | as 2 + `outputs/phase_v2_fp_slopes_by_phase.csv` | `figures/fig3.png`, `fig3.pdf` |
+| 3 | `figures/fig3_temporal.R`: rectangle-year \|residual\| by year filled by basin fishing pressure; annual \|residual\| and typical-rectangle fishing hours as % change from their 1985–2015 means with phase bands labelled by the FP_within CAR slopes | as 2 + `outputs/phase_v2_fp_slopes_by_phase.csv` | `figures/fig3.png`, `fig3.pdf` |
 | S1 | `figures/figS1_measured_vs_modelled.R` | `outputs/h1_measured_weight_check/per_haul.csv` | `figures/figS1.png`, `figS1.pdf` |
 | S2 | `figures/figS2_h2_by_phase.R`: rectangle × phase mean \|residual\| vs FP_between, phase CAR lines | as 3 | `figures/figS2.png`, `figS2.pdf` |
 | S3 | `figures/figS3_h3_by_phase.R`: rectangle-year mean \|residual\| vs FP_within, phase CAR lines | as 3 | `figures/figS3.png`, `figS3.pdf` |

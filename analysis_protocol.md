@@ -391,7 +391,7 @@ Run from the repository root in this order. Each step reads the previous step's 
     | --- | --- | --- |
     | 1 | `fig1_eeos_biomass_predictions.R` | H1: ln B_pred, ln(E × m_min) and mean ln B_obs vs ln B_obs |
     | 2 | `fig2_spatial.R` | H2: maps of FP_between and haul-weighted mean \|residual\|; rectangle mean \|residual\| vs FP_between (size = hauls) with the pooled FP_between CAR line and 95% band |
-    | 3 | `fig3_temporal.R` | H3: rectangle-year \|residual\| by year, filled by basin fishing pressure (mean ln(hours + 1) over the 158 rectangles); annual haul-weighted mean \|residual\| and basin fishing pressure as z-scores on one axis, with policy-phase bands labelled by the FP_within CAR slope and p_bonf (significant phases tinted) |
+    | 3 | `fig3_temporal.R` | H3: rectangle-year \|residual\| by year, filled by basin fishing pressure (mean ln(hours + 1) over the 158 rectangles); annual haul-weighted mean \|residual\| and fishing pressure of the typical rectangle (exp(basin mean ln(hours + 1)) − 1 hours), each as % change from its 1985–2015 mean on one axis, with policy-phase bands labelled by the FP_within CAR slope and p_bonf (significant phases tinted) |
     | S1 | `figS1_measured_vs_modelled.R` | Weighed catch vs modelled B_obs |
     | S2 | `figS2_h2_by_phase.R` | Rectangle × phase mean \|residual\| vs FP_between, phase-specific CAR lines |
     | S3 | `figS3_h3_by_phase.R` | Rectangle-year mean \|residual\| vs FP_within, phase-specific CAR lines |
