@@ -2,7 +2,7 @@
 #
 # Inputs: the B2 run (haul_eeos_predictions.rds, in-house B_obs) from eeos_output_dir() (EEOS_OUTPUT_DIR; unset =
 # outputs/), the shared effort-aligned HL/HH RDS + v3 LW lookup, and the 9 Nov 2026 DATRAS HL CSV (catch weights).
-# The B_meas construction is taken from audit/scripts/measured_bobs_sensitivity.R (commit a93998f), with one change:
+# The B_meas construction is taken from the audit script measured_bobs_sensitivity.R (commit a93998f; tag audit-record-2026-11), with one change:
 # sex rows of a category that carry different weights are summed (one weight per sex) instead of being invalid.
 #
 # 1. B_meas per haul, on the H1 hauls and each haul's S/N/E taxa (the taxa in the cleaned, effort-aligned HL bins):
@@ -14,8 +14,8 @@
 #    Nothing is dropped here except in the metrics, which use the ok hauls.
 # 3. Outputs to outputs/h1_measured_weight_check/: summary.csv (haul breakdown as n and % of H1 hauls: incomplete;
 #    complete in an x10 / x100 block; complete and ok; ratio statistics on ok hauls), h1_metrics.csv (ok hauls),
-#    per_haul.csv (B_meas, B_obs, ratio, unit_flag; read by figures/fig_S_measured_vs_modelled.R),
-#    country_year_blocks.csv. The figure is drawn by figures/fig_S_measured_vs_modelled.R.
+#    per_haul.csv (B_meas, B_obs, ratio, unit_flag; read by pipeline/figures/figS1_measured_vs_modelled.R),
+#    country_year_blocks.csv. The figure is drawn by pipeline/figures/figS1_measured_vs_modelled.R.
 #
 # Run from the repo root after the H1 scripts: Rscript pipeline/run_h1_measured_weight_check.R
 suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(readr) })

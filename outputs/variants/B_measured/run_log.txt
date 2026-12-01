@@ -1,4 +1,0 @@
-Category keys (haul x taxon x SpeciesCategory) on S/N/E taxa: 148856; sex-split: 2287; with >1 distinct weight: 1370
-Category records: 148856; valid: 73.6% (NA 0, <= 0 37925, ambiguous 1370)
-Hauls incomplete: 6020 of 10399; of which incomplete only because of sex rows with different weights: 894
-Sex codes on multi-weight keys: -9=163, F=9470, M=7812, U=160

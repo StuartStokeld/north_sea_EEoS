@@ -16,12 +16,17 @@ Tracked `outputs/` now hold **B2**: in-house B_obs (Σ raw count × a·L^b from 
 default settings (17 scripts, exit 0) and match the B2 variant run (`outputs/variants/B2/`, local) exactly.
 
 - Samples: H1 10,399 hauls (194 rectangles); H2/H3 8,938 hauls, 158 rectangles.
-- Statistics with sources: [`results_stats_B2.md`](results_stats_B2.md); comparison current / A / B2:
-  [`audit_fix_comparison.md`](audit_fix_comparison.md).
+- Statistics with sources: [`results_stats.md`](results_stats.md). Audit summary and effect of the fixes:
+  [`../AUDIT.md`](../AUDIT.md) (full record in tag `audit-record-2026-11`).
 - New H1 check: `pipeline/run_h1_measured_weight_check.R` → `h1_measured_weight_check/` (weighed catch vs
-  modelled B_obs; 38% of H1 hauls reliable). Figure S1: `figures/fig_S_measured_vs_modelled.R` →
-  `figures/output/` (presentation-only scripts live in `figures/`).
-- Stale on B2: H1 presentation figures (figures 1–3) and the scripts listed as stale below.
+  modelled B_obs; 38% of H1 hauls reliable).
+- 2026-12-01: the repo reproduces the manuscript without the audit folder. New live scripts:
+  `run_results_stats.R` → `results_stats/`, `run_lw_fallback_summary.R` → `lw_fallback/`,
+  `run_lw_lookup_sensitivity.R` → `lw_lookup_sensitivity/`, `run_fp_weighting_sensitivity.R` →
+  `fp_weighting_sensitivity/` (Table S6). Outputs reproduce the audit versions exactly.
+- Figures: scripts in `pipeline/figures/` (`fig1_eeos_biomass_predictions.R`, `figS1_measured_vs_modelled.R`) write
+  `figures/fig1.*` and `figures/figS1.*`; Figures 2 and 3 to come.
+- Stale on B2: the old H1/H2/H3 presentation figure scripts and the scripts listed as stale below.
 
 ---
 

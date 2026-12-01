@@ -49,6 +49,7 @@ path_knn <- file.path(eeos_output_dir(project_root), "knn_listw_k4.rds")
 
 path_out_fit <- file.path(eeos_output_dir(project_root), "primary_model_v2_spec_a_car.rds")
 path_out_diag <- file.path(eeos_output_dir(project_root), "spec_a_car_identifiability.csv")
+path_out_coefs <- file.path(eeos_output_dir(project_root), "spec_a_car_identifiability_coefs.csv")
 path_out_md <- file.path(eeos_output_dir(project_root), "spec_a_car_identifiability.md")
 path_out_run_log <- file.path(eeos_output_dir(project_root), "spec_a_car_identifiability_run_log.md")
 path_out_session <- file.path(eeos_output_dir(project_root), "spec_a_car_identifiability_sessionInfo.txt")
@@ -378,7 +379,7 @@ diag_row <- data.frame(
   stringsAsFactors = FALSE
 )
 write_csv(diag_row, path_out_diag)
-write_csv(coef_tab, sub("identifiability.csv", "identifiability_coefs.csv", path_out_diag))
+write_csv(coef_tab, path_out_coefs)
 
 saveRDS(
   list(

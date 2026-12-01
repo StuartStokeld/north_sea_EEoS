@@ -3,8 +3,8 @@
 #   Rscript pipeline/tests/run_all.R                    # fast tests
 #   EEOS_SLOW_TESTS=1 Rscript pipeline/tests/run_all.R  # + slow tests (raw-CSV checks, all-haul solver check)
 #
-# Tests tagged [F-..] encode audit findings (audit/findings.md) and fail until those are fixed.
-# Exit status: 0 if every test passes, 1 otherwise. Mutation testing: audit/scripts/mutation_test.R.
+# Tests tagged [F-..] encode audit findings (AUDIT.md; full findings table in tag audit-record-2026-11) and fail
+# until those are fixed; F-A11 is the only one still open. Exit status: 0 if every test passes, 1 otherwise.
 
 if (!requireNamespace("testthat", quietly = TRUE)) stop("Install testthat: renv::install('testthat')")
 if (!file.exists("pipeline/tests/testthat")) stop("Run from the repo root: Rscript pipeline/tests/run_all.R")

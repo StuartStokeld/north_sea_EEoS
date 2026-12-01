@@ -1,0 +1,2 @@
+n_rectangles,cor_hw_yw_pearson,cor_hw_yw_spearman,max_abs_diff,max_abs_diff_rect,median_abs_diff,sd_FP_between_hw,cor_between_within_hw_hauls,cor_between_within_yw_hauls,max_abs_rect_mean_FP_within_yw
+158,0.995656159407411,0.9953997739439181,0.44840608602159726,38F8,0.0663839058657043,1.1528387714466866,7.661261604507306e-16,0.0028322675306779845,0.44840608602159754

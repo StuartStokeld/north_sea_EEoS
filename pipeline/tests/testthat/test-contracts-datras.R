@@ -1,5 +1,5 @@
 # Layer 4.2: input data contracts for DATRAS HL and HH (committed RDS inputs).
-# Code vocabularies: ICES vocab LngtCode (ref 18), DataType (ref 9), HaulVal (ref 1); see audit/sources.md.
+# Code vocabularies: ICES vocab LngtCode (ref 18), DataType (ref 9), HaulVal (ref 1) at https://vocab.ices.dk/; DATRAS FAQ in CLAUDE.md.
 
 suppressPackageStartupMessages(library(dplyr))
 

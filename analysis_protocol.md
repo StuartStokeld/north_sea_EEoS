@@ -33,7 +33,7 @@ The primary analysis uses one DATRAS download, one FishBase release and one fish
 | WoRMS | REST service via `worrms`, cached | Nov 2026 | Accepted name, rank, genus and family for each AphiaID |
 | Couce et al. (2020) | Reconstruction of North Sea trawling effort 1985–2015, v2 ([doi:10.14466/CefasDataHub.61](https://doi.org/10.14466/CefasDataHub.61)) | 2026 | Otter and beam trawling hours per rectangle-year |
 | ICES rectangles | Shapefile in `gis/` | — | Queen contiguity and rectangle centroids |
-| FishGlob (sensitivity only) | `NS-IBTS_clean.RData`, commit acde3dc (tags v2.0.2/v2.1; [doi:10.5281/zenodo.19056965](https://doi.org/10.5281/zenodo.19056965)); DATRAS extraction July 2021 | 2026 | Alternative B_obs (sensitivity B1) |
+| FishGlob (sensitivity only) | `NS-IBTS_clean.RData`, commit acde3dc (tags v2.0.2/v2.1; [doi:10.5281/zenodo.19056965](https://doi.org/10.5281/zenodo.19056965)); DATRAS extraction July 2021 | 2026 | Alternative B_obs, compared on the shared hauls |
 
 DATRAS CSV import:
 
@@ -60,8 +60,8 @@ Reproducibility controls:
 
 - **Seeds:** every resampling script reads `SEED` (default 42) and gives replicate *i* the seed `SEED + i`.
 - **Output folders:** every live script writes to `EEOS_OUTPUT_DIR` (default `outputs/`). Shared inputs (HL, HH, lookups) are always read from `outputs/`.
-- **B_obs switch:** `EEOS_BOBS_SOURCE` = `inhouse` (default, primary) or `fishglob` (sensitivity B1).
-- **Tests:** `pipeline/tests/testthat/` holds unit tests, hand-computed fixtures (including in-house B_obs) and input contracts. Run them after any change. The only expected failure is audit finding F-A11, a logged limitation (see [3.3](#33-data-gaps-and-known-limitations) and `audit/findings.md`).
+- **B_obs switch:** `EEOS_BOBS_SOURCE` = `inhouse` (default, primary) or `fishglob` (FishGlob B_obs; available but not run for the reported results).
+- **Tests:** `pipeline/tests/testthat/` holds unit tests, hand-computed fixtures (including in-house B_obs) and input contracts. Run them after any change. The only expected failure is audit finding F-A11, a logged limitation (see [3.3](#33-data-gaps-and-known-limitations) and `AUDIT.md`).
 - **Not in git:** the raw ICES CSV (~251 MB), the FishGlob clone, `biomass.py`, the Couce CSV and the Python environment. `local_env_upload_28-7/README.md` explains how to restore them.
 
 ---
@@ -241,8 +241,8 @@ x_{h} = \ln(\text{hours}_{r(h),\,y(h)} + 1)
 ```
 
 - FP_between is the haul-weighted mean over all of rectangle *r*'s hauls in 1985–2015, one value per rectangle. It describes how heavily a place is fished in general.
-- FP_within is shared by all hauls in a rectangle-year and averages exactly zero over each rectangle's hauls. The two components are therefore uncorrelated by construction; `fp_within_between_checks()` verifies both properties on every run.
-- Because the mean is haul-weighted, years with more hauls count more. A year-weighted mean is a possible sensitivity analysis.
+- FP_within is shared by all hauls in a rectangle-year. Because FP_between is the haul-weighted mean, FP_within averages exactly zero over each rectangle's hauls, and the two components are uncorrelated across hauls; `fp_within_between_checks()` verifies both properties on every run. This follows from the haul weighting: with a year-weighted mean, FP_within would not average zero within a rectangle.
+- Because the mean is haul-weighted, years with more hauls count more. A year-weighted mean is tested as a sensitivity analysis (Table S6, [2.4](#24-robustness-and-sensitivity-tests)).
 
 **Policy phases** (`phase_v2`), assigned by haul year, independently of the decomposition:
 
@@ -295,12 +295,13 @@ Each test refits the primary CAR model with one thing changed, and reports the e
 
 | Test | Description | Replicates | Reported | Script |
 | --- | --- | --- | --- | --- |
-| Rectangle subsampling | Refit on a random subset of rectangles, drawn without replacement, at 80%, 60% and 40% of the 158 | 1,000 per fraction | Per slope: share of converged fits matching the full-sample sign, and share matching sign and raw p < 0.05 | `run_h2h3_rectangle_subsampling_car_refit.R` |
-| Spatial permutation (H2) | FP_between values are shuffled among rectangles; \|r\|, FP_within, phase and neighbours stay fixed | 1,000 | Two-sided permutation p = (#\|β_perm\| ≥ \|β_obs\| + 1) / (n + 1) per phase | `permutation_bootstrap_FP_between_CAR.R` |
-| Spatial lag (spillover) | Adds a lag term × phase. The lag is the mean FP_between of each rectangle's 4 nearest rectangles by centroid (row-standardised, self excluded) | 1 fit (+ 1,000 permutations) | Local and lag slopes per phase | `build_knn_spatial_weights.R`, `run_h2h3_spec_a_car_identifiability.R`, `permutation_bootstrap_FP_between_CAR_spec_a.R` |
-| Length–weight table | Previous FishBase lookup (`fishbase_lw_lookup_v2.csv`) | 1 run (H1 + primary model) | H1 metrics and slopes | lookup option in `build_datras_state_variables.R` |
-| B_obs source (B1) | B_obs from FishGlob `wgt`; missing taxon weights filled from FishGlob's own length–weight table | 1 run (H1 + primary model) | H1 metrics and slopes; B_obs ratio by haul and country | `EEOS_BOBS_SOURCE=fishglob` |
-| Measured catch weight (H1) | B_obs replaced by the DATRAS weighed catch (`CatCatchWgt`): one weight per haul × taxon × category, summed across sexes only where the sex weights differ, DataType C × HaulDur/60, same taxa as S, N and E. Complete hauls only; country-years with median weighed / modelled < 0.2 are flagged ×10 (0.05–0.2) or ×100 (< 0.05) and excluded | 1 run (H1 only) | Haul breakdown (49% incomplete, 13% flagged, 38% reliable); on reliable hauls, weighed / modelled ratio (median, 5–95%) and r² of the logs, and H1 metrics with weighed vs modelled B_obs on the same hauls; Figure S1 | `run_h1_measured_weight_check.R`; figure `figures/fig_S_measured_vs_modelled.R` |
+| Rectangle subsampling (Tables S1 H2, S2 H3) | Refit on a random subset of rectangles, drawn without replacement, at 80%, 60% and 40% of the 158 | 1,000 per fraction | Per slope: share of converged fits matching the full-sample sign, and share matching sign and raw p < 0.05 | `run_h2h3_rectangle_subsampling_car_refit.R` |
+| Spatial permutation (H2; Table S3) | FP_between values are shuffled among rectangles; \|r\|, FP_within, phase and neighbours stay fixed | 1,000 | Two-sided permutation p = (#\|β_perm\| ≥ \|β_obs\| + 1) / (n + 1) per phase | `permutation_bootstrap_FP_between_CAR.R` |
+| Spatial lag (spillover; Tables S4 slopes, S5 permutation) | Adds a lag term × phase. The lag is the mean FP_between of each rectangle's 4 nearest rectangles by centroid (row-standardised, self excluded) | 1 fit (+ 1,000 permutations) | Local and lag slopes per phase (Wald p: `run_results_stats.R`) | `build_knn_spatial_weights.R`, `run_h2h3_spec_a_car_identifiability.R`, `permutation_bootstrap_FP_between_CAR_spec_a.R` |
+| FP_between weighting (Table S6) | FP_between = mean of ln(hours + 1) over the rectangle's distinct survey years (each year once) instead of its hauls; FP_within = haul value − that mean. Same data, adjacency and formula | 1 fit | Correlation of haul- and year-weighted FP_between over the 158 rectangles, largest difference, eight slopes with Bonferroni p against the primary fit | `run_fp_weighting_sensitivity.R` |
+| Length–weight table | Previous FishBase lookup (`fishbase_lw_lookup_v2.csv`) | 1 run (H1 + primary model) | H1 metrics and slopes; B_pred v3/v2 ratio and share of hauls within ±5% | `EEOS_LW_LOOKUP=v2` run into `outputs/variants/B2_v2/`, compared by `run_lw_lookup_sensitivity.R` |
+| FishGlob B_obs comparison | FishGlob B_obs comparison on the 10,172 shared hauls (ratio and H1 metrics) | No refit | In-house / FishGlob B_obs ratio (overall and by country); H1 metrics on the shared hauls | `run_results_stats.R` section E |
+| Measured catch weight (H1) | B_obs replaced by the DATRAS weighed catch (`CatCatchWgt`): one weight per haul × taxon × category, summed across sexes only where the sex weights differ, DataType C × HaulDur/60, same taxa as S, N and E. Complete hauls only; country-years with median weighed / modelled < 0.2 are flagged ×10 (0.05–0.2) or ×100 (< 0.05) and excluded | 1 run (H1 only) | Haul breakdown (49% incomplete, 13% flagged, 38% reliable); on reliable hauls, weighed / modelled ratio (median, 5–95%) and r² of the logs, and H1 metrics with weighed vs modelled B_obs on the same hauls; Figure S1 | `run_h1_measured_weight_check.R`; figure `pipeline/figures/figS1_measured_vs_modelled.R` |
 
 ---
 
@@ -312,12 +313,12 @@ These are the analytical choices a replication must keep, each with its reason a
 | --- | --- | --- | --- |
 | D1 | Hauls of exactly 30 min | The NS-IBTS standard tow is 30 min (ICES 2020, §2.5.4). Species richness cannot be rescaled to a different tow duration, so hauls of other durations are excluded rather than standardised (see 1.1.1) | A 26–34 min window was considered; not adopted, as exactly 30 min retains enough hauls (10,406) |
 | D2 | DataType C counts × HaulDur/60; P treated as raw | DATRAS FAQ: C is per hour with SubFactor = 1; P is subsampled like R | — |
-| D3 | B_obs = Σ n·a·L^b from the same rows and table as E | Keeps B, E and m_min internally consistent: one set of allometric parameters per species, so errors are not compounded across two tables | FishGlob B_obs (B1) |
+| D3 | B_obs = Σ n·a·L^b from the same rows and table as E | Keeps B, E and m_min internally consistent: one set of allometric parameters per species, so errors are not compounded across two tables | FishGlob B_obs comparison on the shared hauls |
 | D4 | Measured catch weight not used | Incomplete for 49% of hauls (only 10% of GB-SCT and 16% of NL hauls are complete), and a further 13% lie in country-year blocks recorded ~10× or ~100× too small, leaving 38% reliable (see 3.3) | Measured-weight check on the 38% reliable hauls (2.4) |
 | D5 | FishBase 26.06; one record per species (TL > FL > SL > untyped > other, then largest n) | Total length matches DATRAS lengths; larger samples are more reliable | Previous lookup (v2) |
 | D6 | Fallback a and b = arithmetic means over the genus, then family | Simple and transparent | Bayesian length–weight priors (Froese et al. 2014) not used |
 | D7 | E normalised by m_min^0.75; B_pred × m_min | METE boundary condition (smallest individual ε = 1) | — |
-| D8 | FP_between haul-weighted | Standard within–between centring; FP_within sums to zero within each rectangle | Year-weighted mean |
+| D8 | FP_between haul-weighted | Standard within–between centring; FP_within sums to zero within each rectangle | Year-weighted mean: tested (Table S6): H2 unchanged; H3 1992–2001 and 2002–2007 become Bonferroni-significant |
 | D9 | ln(hours + 1), otter + beam, missing gear = 0 | Skewed effort; keeps zero-effort rectangle-years | — |
 | D10 | Phases anchored on 1992, 2002, 2008 policy | A priori policy eras, not fitted breakpoints | — |
 | D11 | CAR random intercept, queen contiguity, REML | Neighbouring rectangles share unmeasured conditions | kNN spatial lag |
@@ -340,14 +341,14 @@ The first two rows matter most. The first is why a single length–weight table 
 | --- | --- | --- |
 | FishBase length–weight records vary widely in quality. For the same species, predicted weights at 30 cm can differ several-fold between records, and some are implausible (Courtney et al. 2011) | Unknown per taxon | One table for B_obs, E and m_min, so a species' error is the same in all three rather than differing between two tables. Lookup-version sensitivity run |
 | Measured catch weight (`CatCatchWgt`): until the reporting format changed, some countries reported weights in 100 g units that were never converted (in our data: DK, England, DE, NO, SE, c. 1985–2003); weights are also repeated on each sex or subcategory record, inflating summed totals 2–3× (ICES 2022, 2023, 2025) | 49% of hauls incomplete; a further 13% in whole country-year blocks recorded ~100× too small (DE, DK, GB, NO, SE, 1985–2003) or ~10× too small (NO 2010, 2011, 2014, 2015); 38% reliable | Not used as B_obs (D4). Compared with modelled B_obs on the 38% reliable hauls (2.4) |
-| Length type: 6 SL records, 1 untyped and 1 "other" are applied to DATRAS total lengths (audit finding F-A11). This overstates mass for SL | 0.004% of individuals, in 103 hauls; *Gymnammodytes semisquamatus* (untyped) is 62% of one haul's biomass | Logged limitation; conversion with FishBase length–length tables is possible later |
-| b outside 2.5–3.5 for 6 taxa: *Aphia minuta* 3.55, *Syngnathus acus* 3.54, *Callionymus maculatus* 2.31, *Lesueurigobius friesii* 2.15, *Artediellus* 2.11, *Lumpenus* 2.09 | Rare, mostly elongate taxa, where low b is expected | Kept; listed in `audit/outputs/branch_b/tables.md` |
-| Taxa on genus or family fallback coefficients | Recorded per taxon in `fallback_level` | Kept |
+| Length type: 6 SL records, 1 untyped and 1 "other" are applied to DATRAS total lengths (audit finding F-A11). This overstates mass for SL | 0.004% of individuals, in 103 hauls; *Gymnammodytes semisquamatus* (untyped) is 62% of one haul's biomass | Logged limitation; conversion with FishBase length–length tables is possible later. Listed in `outputs/lw_fallback/lw_length_type_mismatch.csv` |
+| b outside 2.5–3.5 for 6 taxa: *Aphia minuta* 3.55, *Syngnathus acus* 3.54, *Callionymus maculatus* 2.31, *Lesueurigobius friesii* 2.15, *Artediellus* 2.11, *Lumpenus* 2.09 | Rare, mostly elongate taxa, where low b is expected | Kept; listed in `outputs/lw_fallback/lw_b_outside_2.5_3.5.csv` |
+| Taxa on genus or family fallback coefficients | 52 taxa in the lookup, 48 in the H1 hauls; 0.16% of individuals and 0.05% of B_obs in the H1 hauls; recorded per taxon in `fallback_level` | Kept; summarised in `outputs/lw_fallback/` |
 | FishBase synonyms are not searched; matching uses WoRMS accepted names against FishBase valid names | All 220 taxa currently resolve | Re-check if the taxon list changes |
 | Systematic over-prediction: B_pred > B_obs in 99.2% of H1 hauls (median ratio about 2.2) | Almost all hauls | \|r\| ≈ −r; signed-residual slopes reported alongside |
 | Couce effort covers otter and beam trawls only (no seines or pelagic gear), is a reconstruction, and has rectangle-year resolution | All hauls | Interpreted as demersal towed-gear pressure at rectangle scale |
-| DATRAS records are revised after resubmission (e.g. 51 GB-SCT hauls in 2014–15 differ between downloads) | Small | Pin the download date (9 Nov 2026) |
-| FishGlob lacks 234 of the 10,406 kept hauls | 2.2% | Sensitivity B1 compared on the 10,172 shared hauls |
+| DATRAS records are revised after resubmission, so downloads made at different times can differ | — | The analysis is pinned to the 9 Nov 2026 download (HL and HH); see `AUDIT.md` |
+| FishGlob lacks 234 of the 10,406 kept hauls | 2.2% | FishGlob B_obs compared on the 10,172 shared hauls (`run_results_stats.R` section E) |
 | EEoS solves that fail the constraint check | 5 hauls | Excluded and logged |
 
 ---
@@ -364,8 +365,11 @@ Run from the repository root in this order. Each step reads the previous step's 
 6. H1: `run_h1_harte_baseline.R`, `run_h1_lne_reference.R`, `run_h1_null_model.R`, `run_pipeline_diagnostics.R`.
 7. Effort: `import_couce_fishing_effort.R`, `build_h2_rectangle_panel.R`.
 8. H2/H3 (with `Rscript --vanilla`): `run_h2h3_within_between.R` and `run_h2h3_phase_v2_refit.R` (intermediate steps: they prepare the analysis data; their `glmmTMB` random-intercept fits are not reported), then `run_h2h3_phase_v2_reporting.R` (primary CAR model, H2 and H3).
-9. Robustness: subsampling, permutation, `build_knn_spatial_weights.R` and the spatial-lag scripts, as listed in `CLAUDE.md`.
-10. `testthat` suite in `pipeline/tests/testthat/`.
+9. Robustness: subsampling, permutation, `build_knn_spatial_weights.R`, the spatial-lag scripts and `run_fp_weighting_sensitivity.R`, as listed in `CLAUDE.md`.
+10. `Rscript pipeline/run_h1_measured_weight_check.R`: measured catch weight vs modelled B_obs.
+11. Results statistics and length–weight checks: `run_results_stats.R`, `run_lw_fallback_summary.R`, `run_lw_lookup_sensitivity.R` (after the `EEOS_LW_LOOKUP=v2` run).
+12. Figures: `for f in pipeline/figures/*.R; do Rscript "$f"; done` writes Figures 1 and S1 to `figures/` (Figures 2 and 3 to come).
+13. `testthat` suite: `Rscript pipeline/tests/run_all.R`.
 
 | Checkpoint | Expected |
 | --- | --- |

@@ -1,11 +1,11 @@
 # Shared helpers for the production-audit test suite (auto-loaded by testthat).
 #
 # Paths: tests run with the working directory at pipeline/tests/testthat. The pipeline code
-# directory can be redirected with EEOS_PIPELINE_DIR (used by audit/scripts/mutation_test.R to
-# run the suite against a mutated temporary copy); data and outputs always come from the repo.
+# directory can be redirected with EEOS_PIPELINE_DIR (used by the audit's mutation testing, tag
+# audit-record-2026-11, to run the suite against a mutated temporary copy); data and outputs always come from the repo.
 #
 # Test naming: tests that encode a confirmed audit finding carry its ID ("[F-A1]" etc., see
-# audit/findings.md). They are written to the correct specification and are EXPECTED TO FAIL
+# AUDIT.md and tag audit-record-2026-11). They are written to the correct specification and are EXPECTED TO FAIL
 # until the finding is fixed.
 
 audit_repo_root <- function() {

@@ -82,6 +82,7 @@ Rscript pipeline/run_h1_measured_weight_check.R
 | S1 | `build_knn_spatial_weights.R` | `knn_listw_k4.rds` |
 | S2 | `run_h2h3_spec_a_car_identifiability.R` | `primary_model_v2_spec_a_car.rds` |
 | S3 | `permutation_bootstrap_FP_between_CAR_spec_a.R` | Spec A permutation |
+| S4 | `run_fp_weighting_sensitivity.R` | `fp_weighting_sensitivity/`: year- vs haul-weighted FP_between, CAR refit (Table S6) |
 
 ```bash
 Rscript pipeline/import_couce_fishing_effort.R
@@ -96,22 +97,40 @@ Rscript --vanilla pipeline/run_h2h3_rectangle_subsampling_car_refit.R
 Rscript --vanilla pipeline/build_knn_spatial_weights.R
 Rscript --vanilla pipeline/run_h2h3_spec_a_car_identifiability.R
 Rscript --vanilla pipeline/permutation_bootstrap_FP_between_CAR_spec_a.R
+Rscript --vanilla pipeline/run_fp_weighting_sensitivity.R
 ```
 
 Use `Rscript --vanilla` for glmmTMB / spaMM scripts.
 
-### Figures (after the pipeline)
+### Results statistics and length–weight checks (after H1 and H2/H3)
 
-`figures/` (repo root) holds presentation-only scripts: they read pipeline outputs, do no analysis, and write to
-`figures/output/`.
+| Step | Script | Main outputs |
+|------|--------|--------------|
+| RS | `run_results_stats.R` | `results_stats/`: sample, H1 metrics not in `h1_model_comparison.csv` (Pearson r, bias, bias-removed R², ratio by B_obs quartile), CAR ρ / variance components / R², signed vs absolute slopes, subsampling sign + p < 0.05, spatial-lag Wald p, FishGlob B_obs comparison (section E). Cited in `outputs/results_stats.md` |
+| LW1 | `run_lw_fallback_summary.R` | `lw_fallback/`: genus / family fallback share, length-type mismatches (F-A11), b outside 2.5–3.5 |
+| LW2 | `run_lw_lookup_sensitivity.R` | `lw_lookup_sensitivity/`: v3 vs v2 lookup (H1 metrics, CAR slopes, B_pred ratio and share within ±5%); needs the `EEOS_LW_LOOKUP=v2` run in `outputs/variants/B2_v2/` (see the script header) |
 
 ```bash
-for f in figures/*.R; do Rscript "$f"; done
+Rscript --vanilla pipeline/run_results_stats.R
+Rscript pipeline/run_lw_fallback_summary.R
+Rscript --vanilla pipeline/run_lw_lookup_sensitivity.R
 ```
 
-| Script | Reads | Writes |
-|---|---|---|
-| `figures/fig_S_measured_vs_modelled.R` | `outputs/h1_measured_weight_check/per_haul.csv` | `figures/output/fig_S_measured_vs_modelled.png`, `.pdf` (Figure S1) |
+### Figures (after the pipeline)
+
+`pipeline/figures/` holds presentation-only scripts: they read pipeline outputs, do no analysis, and write PNG
+(300 dpi) and PDF to `figures/` (repo root), named by figure number. Override the folder with `FIGURE_OUT_DIR`.
+
+```bash
+for f in pipeline/figures/*.R; do Rscript "$f"; done
+```
+
+| Figure | Script | Input | Output |
+|---|---|---|---|
+| 1 | `figures/fig1_eeos_biomass_predictions.R` | `outputs/haul_eeos_predictions.rds` | `figures/fig1.png`, `fig1.pdf` |
+| 2 | to come (H2: FP_between by phase) | — | — |
+| 3 | to come (H3: FP_within by phase) | — | — |
+| S1 | `figures/figS1_measured_vs_modelled.R` | `outputs/h1_measured_weight_check/per_haul.csv` | `figures/figS1.png`, `figS1.pdf` |
 
 **Stale after the DataType fix:** scripts marked **stale** above (and `fig_state_variable_distributions.R`)
 were not re-run on branch `fix/haul-effort-datatype`; their outputs still describe the pre-fix haul set.
@@ -204,10 +223,11 @@ EEOS_SLOW_TESTS=1 Rscript pipeline/tests/run_all.R   # + slow tests (raw ICES CS
   pipeline integrity and provenance (`test-integrity.R`) and metamorphic checks (`test-metamorphic.R`).
 - **Inputs.** The suite needs the committed `outputs/`, plus the local FishGlob RData and `equation_of_state/`.
   Tests skip cleanly when an input is missing.
-- **Expected failures.** Tests tagged `[F-..]` encode findings in `audit/findings.md` and fail until those
-  findings are fixed. `run_all.R` lists any untagged failure separately as a regression. It exits with status 1
+- **Expected failures.** Tests tagged `[F-..]` encode audit findings (`../AUDIT.md`; full findings table in tag
+  `audit-record-2026-11`) and fail until those findings are fixed. The only one still open is
+  F-A11, a logged limitation. `run_all.R` lists any untagged failure separately as a regression. It exits with status 1
   if anything fails.
-- **Mutation testing:** `Rscript audit/scripts/mutation_test.R` (`audit/mutation_report.md`).
-- **Dependency graph:** `Rscript --vanilla audit/scripts/build_dependency_graph.R` →
-  `audit/dependency_graph.md` / `.csv`.
+- **Mutation testing and the static dependency graph** were run during the audit; their scripts and reports are in
+  tag `audit-record-2026-11`. The provenance tests in `test-integrity.R` build the dependency graph live
+  (`helper-depgraph.R`).
 
