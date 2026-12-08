@@ -430,5 +430,4 @@ Run from the repository root in this order. Each step reads the previous step's 
 - ICES (2020). Manual for the North Sea International Bottom Trawl Surveys. Series of ICES Survey Protocols SISP 10-IBTS 10, Rev. 11. [doi:10.17895/ices.pub.7562](https://doi.org/10.17895/ices.pub.7562).
 - ICES (2022). International Bottom Trawl Survey Working Group (IBTSWG). *ICES Scientific Reports* 4:65, 183 pp. [doi:10.17895/ices.pub.20502828](https://doi.org/10.17895/ices.pub.20502828).
 - ICES (2023). International Bottom Trawl Survey Working Group (IBTSWG). *ICES Scientific Reports* 5:80. [doi:10.17895/ices.pub.23743989](https://doi.org/10.17895/ices.pub.23743989).
-- ICES (2025). International Bottom Trawl Survey Working Group (IBTSWG; outputs from 2024 meeting). *ICES Scientific Reports* 7:33.
 - Maureaud, A. A. et al. (2024). FishGlob_data: an integrated dataset of fish biodiversity sampled with scientific bottom-trawl surveys. *Scientific Data* 11, 24.

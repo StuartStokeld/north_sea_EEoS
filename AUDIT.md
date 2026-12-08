@@ -13,6 +13,8 @@ diagnostics and their outputs) is kept in git tag **`audit-record-2026-11`** and
 
 To read the record: `git show audit-record-2026-11:audit/findings.md` (or check out the tag).
 
+Pre-B2 result and methods drafts (`H1_results/` and the superseded `display_discussion/` drafts, removed Dec 2026) are preserved at tag `audit-record-2026-11`.
+
 ## What was checked
 
 - **Every live script** in the run order, against the methods text and against external definitions: the ICES

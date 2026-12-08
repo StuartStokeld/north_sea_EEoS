@@ -31,7 +31,7 @@ EEoS Python implementation: [micbru/equation_of_state](https://github.com/micbru
 > **Current numbers: B2** (branch `fix/audit-data-definitions`, Nov 2026): effort-aligned exactly-30-min hauls,
 > in-house B_obs (Σ raw count × a·L^b from DATRAS HL, the same rows and FishBase 26.06 table as E), H2/H3 response
 > |ln B_obs − ln B_pred|. Full statistics with sources: `outputs/results_stats.md`. Interpretation pending
-> supervisor sign-off; the narrative docs in `display_discussion/` still describe earlier runs.
+> supervisor sign-off; pre-B2 result and methods drafts are preserved at tag `audit-record-2026-11`.
 
 **H1** (n = 10,399 hauls, 194 rectangles): EEoS does **not** predict absolute haul biomass on the strict 1:1 line,
 but it tracks relative biomass closely. 1:1 log R² = **0.563** (productivity 1:1 baseline 0.400); Pearson r² = 0.982;
@@ -49,9 +49,8 @@ Earlier runs, for reference: pre-effort-fix H1 n = 12,069 (log R² −0.223, ~3.
 10,464 hauls; Branch A H1 n = 10,123 (log R² 0.655), H2/H3 8,665. Comparison: `outputs/effort_fix_comparison.md`.
 The November 2026 audit and its effect on the results: `AUDIT.md` (full record in tag `audit-record-2026-11`).
 
-Narrative one-pager: `display_discussion/One page read me.md`  
+Methods (canonical): `analysis_protocol.md`  
 Live script / output list: `outputs/live_pipeline_run_log.md`  
-Hypothesis notes: `display_discussion/H2_results_draft.md`, `H3_results_draft.md`  
 (Blended-term interpretation archived: `exploratory/display_discussion/H2_H3_results_interpretation.md`)
 
 ---
@@ -62,11 +61,10 @@ Hypothesis notes: `display_discussion/H2_results_draft.md`, `H3_results_draft.md
 |------|------|
 | `pipeline/` | **Live** H1 + H2/H3 scripts and helpers |
 | `outputs/` | Live results (RDS, CSV, figures) + `live_pipeline_run_log.md` |
-| `display_discussion/` | Design docs, results drafts, presentation figures |
+| `display_discussion/` | Design docs and presentation figures |
 | `pipeline/figures/` | Presentation-only figure scripts that read pipeline outputs (no analysis) |
 | `figures/` | Manuscript figures (PNG + PDF, named by figure number); no scripts |
 | `exploratory/` | **Superseded** work — do not treat as presented results |
-| `H1_results/` | Shareable H1 package for supervisors |
 | `supplementary/` | Legacy notebooks / one-off tools |
 | `gis/` | ICES rectangle shapefiles, QGIS |
 | `data/external/` | Couce fishing effort (CSV often gitignored) |
@@ -252,7 +250,7 @@ Two failure modes for METE/EEoS at haul level:
 
 Do not apply catchability corrections as primary inference without careful justification — they can erase or invent the disturbance signal. Dominance / size-CV explorations are **diagnostics**, not corrections applied to the live H2/H3 model.
 
-See: `display_discussion/Methods_note_for_discussion.md`.
+See: `analysis_protocol.md` (assumptions: representative hauls); diagnostics in `exploratory/display_discussion/`.
 
 ---
 
@@ -307,10 +305,10 @@ Details: `local_env_upload_28-7/README.md`.
 ## Best reading order for a new session
 
 1. This file (`CLAUDE.md`)
-2. `display_discussion/One page read me.md`
-3. `outputs/live_pipeline_run_log.md`
-4. `pipeline/README.md` (if running or editing code)
-5. `display_discussion/H2_H3_methods_detailed.md`
+2. `README.md`
+3. `analysis_protocol.md`
+4. `outputs/live_pipeline_run_log.md`
+5. `pipeline/README.md` (if running or editing code)
 6. `AGENT_ONBOARDING.md` (clone/restore specifics)
 
 ---

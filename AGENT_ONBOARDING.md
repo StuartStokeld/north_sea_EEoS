@@ -12,7 +12,7 @@ Read this after `git clone` to understand layout, what is complete, and what is 
 | Document | Role |
 |----------|------|
 | [`README.md`](README.md) | Repo map |
-| [`display_discussion/One page readme`](display_discussion/One%20page%20readme) | One-page narrative |
+| [`analysis_protocol.md`](analysis_protocol.md) | Analysis protocol (methods, decisions, limitations) |
 | [`display_discussion/H2_H3_methods_justification`](display_discussion/H2_H3_methods_justification) | Methods justification + figures |
 | [`outputs/live_pipeline_run_log.md`](outputs/live_pipeline_run_log.md) | **Canonical list of live scripts** |
 
@@ -26,7 +26,6 @@ Read this after `git clone` to understand layout, what is complete, and what is 
 | `outputs/` | Live pipeline results (RDS, CSV, figures) |
 | `display_discussion/` | Design docs, results drafts, presentation figures |
 | `exploratory/` | Superseded work (SEM, Spec B, RE Spec A, blended-term, zones, anisotropy, …) |
-| `H1_results/` | Shareable H1 package |
 | `supplementary/` | Legacy notebooks and one-off tools |
 | `local_env_upload_28-7/` | **Restore scripts + list of data not in git** |
 
@@ -74,7 +73,7 @@ Complete table: [`local_env_upload_28-7/README.md`](local_env_upload_28-7/README
 | Exploratory zone schemes | Superseded — in `exploratory/` |
 | Blended-term + GAM model | Superseded — in `exploratory/` |
 
-Results drafts: `display_discussion/H2_results_draft.md`, `H3_results_draft.md`, `One page read me.md`.
+Current results statistics: `outputs/results_stats.md`. Pre-B2 result and methods drafts are preserved at tag `audit-record-2026-11`.
 
 ---
 
