@@ -35,7 +35,7 @@ Read this after `git clone` to understand layout, what is complete, and what is 
 
 **H1:** `build_datras_state_variables.R` → `build_eeos_predictions.R` → Harte baseline / ln(E) / null / diagnostics.
 
-**H2/H3:** Couce/panel → within-between prerequisite → **`phase_v2` RE (H3) + CAR (H2)** → Bonferroni, CAR permutation, rectangle subsampling, Spec A.
+**H2/H3:** Couce/panel → within-between prerequisite → **one shared spaMM CAR model, `phase_v2` (H2 = FP_between slopes, H3 = FP_within slopes, Bonferroni m = 4 per family)** → CAR permutation, rectangle subsampling, Spec A.
 
 Full command list: [`outputs/live_pipeline_run_log.md`](outputs/live_pipeline_run_log.md).
 
@@ -69,7 +69,7 @@ Complete table: [`local_env_upload_28-7/README.md`](local_env_upload_28-7/README
 |------------|--------|
 | **H1** | Complete — EEoS fails unfitted 1:1 at haul level; dominance/catchability explored as diagnostics |
 | **H2 (rectangle SEM)** | Complete — fishing pressure not robust after spatial correction; biomass confound documented |
-| **H2/H3 (shared model)** | **Primary results:** within-between decomposed, biomass-free CAR/RE model; policy-anchored `phase_v2` (1992/2002/2008) |
+| **H2/H3 (shared model)** | **Primary results:** within-between decomposed, biomass-free shared spaMM CAR model; policy-anchored `phase_v2` (1992/2002/2008) |
 | Exploratory zone schemes | Superseded — in `exploratory/` |
 | Blended-term + GAM model | Superseded — in `exploratory/` |
 

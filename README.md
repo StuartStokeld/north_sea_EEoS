@@ -17,8 +17,11 @@ Public GitHub repo: **`north_sea_EEoS`**. Open **`north_sea_eeos.Rproj`** at thi
 | [`outputs/live_pipeline_run_log.md`](outputs/live_pipeline_run_log.md) | Explicit list of **live** scripts and outputs |
 
 **Live pipeline (summary):** H1 haul-level EEoS → Couce/H2 panel → within-between
-prerequisite → **policy-anchored `phase_v2` primary** (RE for H3, CAR for H2) →
-Bonferroni / permutation / subsampling / Spec A. Full list:
+prerequisite → **one shared spaMM CAR model for H2 and H3**
+(`abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1|stat_rec)`, REML; H2 = the
+phase-specific FP_between slopes, H3 = the phase-specific FP_within slopes, Bonferroni m = 4 per family;
+policy-anchored `phase_v2`: 1985–1991 / 1992–2001 / 2002–2007 / 2008–2015; see
+[`analysis_protocol.md`](analysis_protocol.md)) → permutation / subsampling / Spec A. Full list:
 [`pipeline/README.md`](pipeline/README.md) and the live pipeline run log above.
 
 **DATRAS DataType / haul-duration fix (Nov 2026).** DataType C length counts in DATRAS are per hour
