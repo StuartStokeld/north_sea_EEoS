@@ -12,8 +12,6 @@
 #
 # Part B (CAR rectangle sub-sampling) lives in:
 #   pipeline/run_h2h3_rectangle_subsampling_car_refit.R
-# Companion RE rectangle sub-sampling:
-#   pipeline/run_h2h3_rectangle_subsampling_refit.R
 # OLS residual-proxy Part B in this file is superseded.
 #
 # Prerequisite: outputs/phase_v2_fp_slopes_by_phase.csv
@@ -43,37 +41,29 @@ project_root <- ctx$project_root
 # ---------------------------------------------------------------------------
 # Paths / settings
 # ---------------------------------------------------------------------------
-path_models_v2 <- file.path(project_root, "outputs", "primary_model_v2.rds")
-path_slopes <- file.path(project_root, "outputs", "phase_v2_fp_slopes_by_phase.csv")
-path_prop_h2 <- file.path(project_root, "outputs", "phase_v2_proportional_effects_H2.csv")
-path_prop_h3 <- file.path(project_root, "outputs", "phase_v2_proportional_effects_H3.csv")
+path_models_v2 <- file.path(eeos_output_dir(project_root), "primary_model_v2.rds")
+path_slopes <- file.path(eeos_output_dir(project_root), "phase_v2_fp_slopes_by_phase.csv")
+path_prop_h2 <- file.path(eeos_output_dir(project_root), "phase_v2_proportional_effects_H2.csv")
+path_prop_h3 <- file.path(eeos_output_dir(project_root), "phase_v2_proportional_effects_H3.csv")
 
-fig_dir <- file.path(project_root, "outputs", "figures")
+fig_dir <- file.path(eeos_output_dir(project_root), "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
-path_out_mult_h2_csv <- file.path(
-  project_root, "outputs", "h2_multiplicity_correction_by_phase.csv"
+path_out_mult_h2_csv <- file.path(eeos_output_dir(project_root), "h2_multiplicity_correction_by_phase.csv"
 )
-path_out_mult_h2_md <- file.path(
-  project_root, "outputs", "h2_multiplicity_correction_summary.md"
+path_out_mult_h2_md <- file.path(eeos_output_dir(project_root), "h2_multiplicity_correction_summary.md"
 )
-path_out_mult_h3_csv <- file.path(
-  project_root, "outputs", "h3_multiplicity_correction_by_phase.csv"
+path_out_mult_h3_csv <- file.path(eeos_output_dir(project_root), "h3_multiplicity_correction_by_phase.csv"
 )
-path_out_mult_h3_md <- file.path(
-  project_root, "outputs", "h3_multiplicity_correction_summary.md"
+path_out_mult_h3_md <- file.path(eeos_output_dir(project_root), "h3_multiplicity_correction_summary.md"
 )
-path_out_iter <- file.path(
-  project_root, "outputs", "h2h3_residual_subsampling_iterations.csv"
+path_out_iter <- file.path(eeos_output_dir(project_root), "h2h3_residual_subsampling_iterations.csv"
 )
-path_out_sum_h2 <- file.path(
-  project_root, "outputs", "h2h3_residual_subsampling_summary_H2.csv"
+path_out_sum_h2 <- file.path(eeos_output_dir(project_root), "h2h3_residual_subsampling_summary_H2.csv"
 )
-path_out_sum_h3 <- file.path(
-  project_root, "outputs", "h2h3_residual_subsampling_summary_H3.csv"
+path_out_sum_h3 <- file.path(eeos_output_dir(project_root), "h2h3_residual_subsampling_summary_H3.csv"
 )
-path_out_sum_md <- file.path(
-  project_root, "outputs", "h2h3_residual_subsampling_summary.md"
+path_out_sum_md <- file.path(eeos_output_dir(project_root), "h2h3_residual_subsampling_summary.md"
 )
 path_out_fig_h2 <- file.path(
   fig_dir, "h2_residual_subsampling_contrast_histograms.png"
@@ -81,14 +71,11 @@ path_out_fig_h2 <- file.path(
 path_out_fig_h3 <- file.path(
   fig_dir, "h3_residual_subsampling_contrast_histograms.png"
 )
-path_out_run_log <- file.path(
-  project_root, "outputs", "h2_multiplicity_subsampling_run_log.md"
+path_out_run_log <- file.path(eeos_output_dir(project_root), "h2_multiplicity_subsampling_run_log.md"
 )
-path_out_session <- file.path(
-  project_root, "outputs", "h2_multiplicity_subsampling_sessionInfo.txt"
+path_out_session <- file.path(eeos_output_dir(project_root), "h2_multiplicity_subsampling_sessionInfo.txt"
 )
-path_out_rds <- file.path(
-  project_root, "outputs", "h2h3_residual_subsampling_objects.rds"
+path_out_rds <- file.path(eeos_output_dir(project_root), "h2h3_residual_subsampling_objects.rds"
 )
 
 PHASE_V2 <- c("1985-1991", "1992-2001", "2002-2007", "2008-2015")
@@ -132,8 +119,8 @@ pct_gap_change_from_slope <- function(slope, dx, r0) {
 }
 
 # OLS IQR contrast on haul-level EEoS residuals (no mixed-model refit).
-# H2: residual ~ FP_between; dx = IQR(FP_between) across unique rectangles.
-# H3: residual ~ FP_within;  dx = IQR(FP_within) among hauls in the subset.
+# H2: abs_residual ~ FP_between; dx = IQR(FP_between) across unique rectangles.
+# H3: abs_residual ~ FP_within;  dx = IQR(FP_within) among hauls in the subset.
 ols_iqr_contrast <- function(dat_sub, fp_col) {
   empty <- list(
     ok = FALSE, slope = NA_real_, dx = NA_real_, r0 = NA_real_,
@@ -154,8 +141,8 @@ ols_iqr_contrast <- function(dat_sub, fp_col) {
   }
   if (!is.finite(dx) || dx <= 0) return(empty)
 
-  r0 <- exp(stats::median(dat_sub$residual, na.rm = TRUE))
-  fml <- stats::as.formula(paste("residual ~", fp_col))
+  r0 <- exp(stats::median(dat_sub$abs_residual, na.rm = TRUE))
+  fml <- stats::as.formula(paste("abs_residual ~", fp_col))
   fit <- tryCatch(
     stats::lm(fml, data = dat_sub),
     error = function(e) e
@@ -376,7 +363,7 @@ for (p in c(path_models_v2, path_slopes, path_prop_h2, path_prop_h3)) {
 obj <- readRDS(path_models_v2)
 dat <- obj$data
 stopifnot(all(
-  c("residual", "FP_between", "FP_within", "phase_v2", "stat_rec") %in% names(dat)
+  c("abs_residual", "FP_between", "FP_within", "phase_v2", "stat_rec") %in% names(dat)
 ))
 dat$stat_rec <- as.character(dat$stat_rec)
 dat$phase_v2 <- factor(as.character(dat$phase_v2), levels = PHASE_V2)
@@ -424,7 +411,7 @@ logmsg(
   "not pooled with H2)."
 )
 logmsg(
-  "Part B statistic: OLS `residual ~ FP_*` × phase IQR → pct gap change ",
+  "Part B statistic: OLS `abs_residual ~ FP_*` × phase IQR → pct gap change ",
   "(same transform as proportional-effects tables)."
 )
 

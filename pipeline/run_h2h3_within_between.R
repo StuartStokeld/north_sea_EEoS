@@ -9,8 +9,23 @@
 # TRANSFORMATION#   FP_between_i  = mean_t log(hours_it + 1)   [time-invariant per rectangle]
 #   FP_within_it  = log(hours_it + 1) - FP_between_i
 #
-# PRIMARY: residual ~ FP_between * phase + FP_within * phase + (1 | stat_rec)
-# Same data / phase / RE / no biomass as the biomass-free results run.
+# PRIMARY: abs_residual ~ FP_between * phase + FP_within * phase + (1 | stat_rec)
+# Same phase / RE / no biomass as the biomass-free results run.
+#
+# DATA: rebuilt on every run with build_feasibility_data() (pipeline/R/
+# h2h3_feasibility_helpers.R) from the CURRENT outputs/haul_eeos_predictions.rds,
+# h2_rectangle_panel.rds and h2_couce_year_effort.rds. Until the 2026-11 DATRAS
+# haul-effort fix this script instead reused `data` stored in
+# outputs/h2h3_results_model_objects.rds, which is written only by an exploratory
+# script (exploratory/pipeline/run_h2h3_shared_model_results.R), so re-running the
+# live H1 pipeline did not propagate to H2/H3. Rebuilding from the archived inputs
+# reproduces that stored data exactly (10,464 hauls; residual / FP differences 0).
+# The CAR adjacency matrix (binary queen contiguity, spdep::poly2nb on the ICES
+# rectangle shapefile, rows in panel order) is built here from the current panel
+# and saved to outputs/h2h3_car_adjacency.rds for every downstream CAR script.
+# It was previously read from outputs/h2h3_feasibility_round2_model_objects.rds,
+# written only by an exploratory script (audit finding F-B13); the live rebuild
+# is identical to that matrix for the 158-rectangle panel.
 #
 # SENSITIVITY: CAR with the same decomposed FE (if spaMM + Round 2 adjMatrix
 # available). GAM continuous-year version DEFERRED (flagged in run log).
@@ -39,6 +54,12 @@ project_root <- ctx$project_root
 script_dir <- ctx$script_dir
 source(file.path(script_dir, "R", "h2_common.R"))
 
+# Prefer project-local library (e.g. .R_libs/spaMM) when present
+local_lib <- file.path(project_root, ".R_libs")
+if (dir.exists(local_lib)) {
+  .libPaths(c(local_lib, .libPaths()))
+}
+
 if (!requireNamespace("glmmTMB", quietly = TRUE)) {
   stop(
     "Package 'glmmTMB' required. Run with: Rscript --vanilla pipeline/run_h2h3_within_between.R"
@@ -48,30 +69,33 @@ suppressPackageStartupMessages(library(glmmTMB))
 source(file.path(script_dir, "R", "h2h3_feasibility_helpers.R"))
 source(file.path(script_dir, "R", "h2h3_results_helpers.R"))
 source(file.path(script_dir, "R", "h2h3_within_between_helpers.R"))
+source(file.path(script_dir, "R", "h2h3_spatial_autocorr_helpers.R"))
 
 has_spamm <- requireNamespace("spaMM", quietly = TRUE)
 if (has_spamm) suppressPackageStartupMessages(library(spaMM))
 
-fig_dir <- file.path(project_root, "outputs", "figures")
+fig_dir <- file.path(eeos_output_dir(project_root), "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
-path_results_models <- file.path(project_root, "outputs", "h2h3_results_model_objects.rds")
-path_blended_slopes <- file.path(project_root, "outputs", "h2h3_results_fp_slopes_by_phase.csv")
-path_round2 <- file.path(project_root, "outputs", "h2h3_feasibility_round2_model_objects.rds")
-stopifnot(file.exists(path_results_models), file.exists(path_blended_slopes))
+path_haul <- file.path(eeos_output_dir(project_root), "haul_eeos_predictions.rds")
+path_panel <- file.path(eeos_output_dir(project_root), "h2_rectangle_panel.rds")
+path_couce_year <- file.path(eeos_output_dir(project_root), "h2_couce_year_effort.rds")
+stopifnot(file.exists(path_haul), file.exists(path_panel), file.exists(path_couce_year))
+path_out_adj <- file.path(eeos_output_dir(project_root), "h2h3_car_adjacency.rds")
+path_out_blended_slopes <- file.path(eeos_output_dir(project_root), "h2h3_wb_blended_slopes_by_phase.csv")
 
-path_out_fe <- file.path(project_root, "outputs", "h2h3_wb_primary_fixed_effects.csv")
-path_out_slopes <- file.path(project_root, "outputs", "h2h3_wb_fp_slopes_by_phase.csv")
-path_out_wald <- file.path(project_root, "outputs", "h2h3_wb_wald_tests.csv")
-path_out_compare <- file.path(project_root, "outputs", "h2h3_wb_blended_comparison.csv")
-path_out_pooling <- file.path(project_root, "outputs", "h2h3_wb_partial_pooling.csv")
-path_out_fit <- file.path(project_root, "outputs", "h2h3_wb_model_fit.csv")
-path_out_models <- file.path(project_root, "outputs", "h2h3_wb_model_objects.rds")
+path_out_fe <- file.path(eeos_output_dir(project_root), "h2h3_wb_primary_fixed_effects.csv")
+path_out_slopes <- file.path(eeos_output_dir(project_root), "h2h3_wb_fp_slopes_by_phase.csv")
+path_out_wald <- file.path(eeos_output_dir(project_root), "h2h3_wb_wald_tests.csv")
+path_out_compare <- file.path(eeos_output_dir(project_root), "h2h3_wb_blended_comparison.csv")
+path_out_pooling <- file.path(eeos_output_dir(project_root), "h2h3_wb_partial_pooling.csv")
+path_out_fit <- file.path(eeos_output_dir(project_root), "h2h3_wb_model_fit.csv")
+path_out_models <- file.path(eeos_output_dir(project_root), "h2h3_wb_model_objects.rds")
 path_out_fig_pooling <- file.path(fig_dir, "h2h3_wb_partial_pooling.png")
 path_out_fig_slopes <- file.path(fig_dir, "h2h3_wb_fp_slopes_by_phase.png")
-path_out_car_fe <- file.path(project_root, "outputs", "h2h3_wb_car_fixed_effects.csv")
-path_out_run_log <- file.path(project_root, "outputs", "h2h3_wb_run_log.md")
-path_out_session <- file.path(project_root, "outputs", "h2h3_wb_sessionInfo.txt")
+path_out_car_fe <- file.path(eeos_output_dir(project_root), "h2h3_wb_car_fixed_effects.csv")
+path_out_run_log <- file.path(eeos_output_dir(project_root), "h2h3_wb_run_log.md")
+path_out_session <- file.path(eeos_output_dir(project_root), "h2h3_wb_sessionInfo.txt")
 
 run_log <- character(0)
 logmsg <- function(...) {
@@ -111,17 +135,56 @@ logmsg(sprintf(
 logmsg("")
 logmsg("## Data and FP within-between transformation")
 
-res <- readRDS(path_results_models)
-dat <- res$data
+panel <- readRDS(path_panel)
+built <- build_feasibility_data(
+  readRDS(path_haul), panel, readRDS(path_couce_year), H2_YEAR_MIN, H2_YEAR_MAX
+)
+dat <- built$data
 if (!"log_hours_total" %in% names(dat) || !"phase" %in% names(dat)) {
-  stop("Results model objects data missing log_hours_total or phase.")
+  stop("build_feasibility_data() output missing log_hours_total or phase.")
 }
-dat$stat_rec <- factor(dat$stat_rec)
+
+# CAR adjacency (binary queen contiguity) for the analysis panel, used by all CAR fits downstream
+# (queen neighbours from the ICES rectangle DBF SOUTH/WEST grid, as in run_h2h3_phase_v2_refit.R; no spdep
+# needed under --vanilla. Identical, cell for cell, to spdep::poly2nb(queen = TRUE) + nb2mat(style = "B") on
+# the ICES shapefile, which built the matrix previously stored in h2h3_feasibility_round2_model_objects.rds.)
+adj_nb <- build_queen_nb_from_ices_dbf(panel, project_root)
+adjMatrix <- matrix(0, nrow(panel), nrow(panel), dimnames = list(panel$stat_rec, panel$stat_rec))
+for (i in seq_along(adj_nb)) {
+  if (!(length(adj_nb[[i]]) == 1L && adj_nb[[i]][1] == 0L)) adjMatrix[i, adj_nb[[i]]] <- 1
+}
+stopifnot(isSymmetric(adjMatrix))
+adj_weights <- list(nb = adj_nb, n_isolated = sum(rowSums(adjMatrix) == 0))
+saveRDS(
+  list(
+    adjMatrix = adjMatrix,
+    nb = adj_weights$nb,
+    n_isolated = adj_weights$n_isolated,
+    rule = "queen contiguity on the ICES rectangle grid (DBF SOUTH/WEST); binary; rows = panel order",
+    built_by = "pipeline/run_h2h3_within_between.R"
+  ),
+  path_out_adj
+)
+logmsg(sprintf("CAR adjacency built from the panel (%d rectangles, %d isolated) and saved: %s",
+               nrow(adjMatrix), adj_weights$n_isolated, path_out_adj))
+adj_rects <- rownames(adjMatrix)
+dat_rects <- unique(as.character(dat$stat_rec))
+if (is.null(adj_rects) || !setequal(dat_rects, adj_rects)) {
+  stop(
+    "Analysis rectangles (", length(dat_rects), ") do not match the CAR adjacency matrix rows (",
+    length(adj_rects), ") in ", path_out_adj, ".\n",
+    "  In data, not in adjacency: ", paste(setdiff(dat_rects, adj_rects), collapse = ", "), "\n",
+    "  In adjacency, not in data: ", paste(setdiff(adj_rects, dat_rects), collapse = ", "), "\n",
+    "The adjacency matrix must be rebuilt for a different rectangle set."
+  )
+}
+# Level order as in the stored exploratory data (panel order); CAR fits re-level to adjMatrix rows
+dat$stat_rec <- factor(as.character(dat$stat_rec), levels = as.character(panel$stat_rec))
 dat <- add_fp_within_between(dat)
 
 checks <- fp_within_between_checks(dat)
 logmsg(sprintf(
-  "Analysis data: %d hauls, %d rectangles, years %d–%d (reused from biomass-free results RDS).",
+  "Analysis data: %d hauls, %d rectangles, years %d–%d (rebuilt via build_feasibility_data() from current haul_eeos_predictions.rds; rectangles match CAR adjacency).",
   nrow(dat), n_distinct(dat$stat_rec), min(dat$year), max(dat$year)
 ))
 logmsg(sprintf(
@@ -153,8 +216,8 @@ if (abs(checks$cor_between_within) > 0.05) {
 # ---------------------------------------------------------------------------
 logmsg("")
 logmsg("## Primary model fit")
-formula_wb <- residual ~ FP_between * phase + FP_within * phase + (1 | stat_rec)
-logmsg("Formula: residual ~ FP_between * phase + FP_within * phase + (1 | stat_rec) [REML]")
+formula_wb <- abs_residual ~ FP_between * phase + FP_within * phase + (1 | stat_rec)
+logmsg("Formula: abs_residual ~ FP_between * phase + FP_within * phase + (1 | stat_rec) [REML]")
 logmsg(
   "H2 answered by FP_between (+ phase interactions / phase-specific between slopes). ",
   "H3 answered by FP_within (+ phase interactions / phase-specific within slopes)."
@@ -175,18 +238,12 @@ logmsg("## Sensitivity: CAR with decomposed terms")
 
 if (!has_spamm) {
   logmsg("spaMM not available — CAR sensitivity SKIPPED.")
-} else if (!file.exists(path_round2)) {
-  logmsg("Round 2 RDS missing — CAR sensitivity SKIPPED.")
 } else {
-  round2 <- readRDS(path_round2)
-  if (is.null(round2$adjMatrix)) {
-    logmsg("Round 2 adjMatrix missing — CAR sensitivity SKIPPED.")
-  } else {
-    adjMatrix <- round2$adjMatrix
+  {
     dat_car <- dat
     dat_car$stat_rec <- factor(as.character(dat_car$stat_rec), levels = rownames(adjMatrix))
-    formula_car <- residual ~ FP_between * phase + FP_within * phase + adjacency(1 | stat_rec)
-    logmsg("Fitting CAR: residual ~ FP_between * phase + FP_within * phase + adjacency(1 | stat_rec)")
+    formula_car <- abs_residual ~ FP_between * phase + FP_within * phase + adjacency(1 | stat_rec)
+    logmsg("Fitting CAR: abs_residual ~ FP_between * phase + FP_within * phase + adjacency(1 | stat_rec)")
     time_car <- system.time({
       fit_wb_car <- spaMM::fitme(
         formula_car, data = dat_car, adjMatrix = adjMatrix, method = "REML"
@@ -340,8 +397,13 @@ logmsg("Saved: ", path_out_wald)
 logmsg("")
 logmsg("## 3. Comparison to blended log_hours_total model")
 
-blended <- read_csv(path_blended_slopes, show_col_types = FALSE) %>%
-  filter(model_id == "primary_plain_re") %>%
+# The blended model is fitted here on the same data (previously read from
+# outputs/h2h3_results_fp_slopes_by_phase.csv, written only by an exploratory script; F-B13).
+fit_blended <- glmmTMB(abs_residual ~ log_hours_total * phase + (1 | stat_rec), data = dat, REML = TRUE)
+blended_all <- extract_wb_phase_slopes(fit_blended, "log_hours_total", "primary_plain_re", "blended")
+write_csv(blended_all, path_out_blended_slopes)
+logmsg("Blended model fitted; slopes saved: ", path_out_blended_slopes)
+blended <- blended_all %>%
   select(phase, blended_slope = fp_slope, blended_se = fp_slope_se,
          blended_lo = fp_slope_lo, blended_hi = fp_slope_hi)
 
@@ -355,7 +417,7 @@ cmp <- pri_slopes %>%
   left_join(blended, by = "phase") %>%
   mutate(
     # Blended ≈ weighted mix; report both components beside it (do not sum as identity)
-    note = "blended_slope is from residual ~ log_hours_total * phase + (1|stat_rec); not equal to between+within"
+    note = "blended_slope is from abs_residual ~ log_hours_total * phase + (1|stat_rec); not equal to between+within"
   ) %>%
   select(
     phase,
@@ -440,7 +502,7 @@ p_pool <- ggplot(pooling, aes(x = n_hauls, y = random_intercept)) +
     x = "Haul count per rectangle (log scale)",
     y = "Estimated rectangle random intercept",
     title = "Within-between model: rectangle random intercepts vs haul count",
-    subtitle = "Primary: residual ~ FP_between * phase + FP_within * phase + (1|stat_rec)"
+    subtitle = "Primary: abs_residual ~ FP_between * phase + FP_within * phase + (1|stat_rec)"
   ) +
   theme_minimal(base_size = 11)
 ggsave(path_out_fig_pooling, p_pool, width = 8, height = 5, dpi = 150)

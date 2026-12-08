@@ -18,8 +18,16 @@ lngt_midpoint_cm <- function(lngt_code, lngt_class) {
   is1 <- code == "1"
   out[is1] <- cls[is1] + 0.5
 
-  is_mm <- code %in% c("0", ".", "5")
-  out[is_mm] <- (cls[is_mm] + 0.5) / 10
+  # ICES LngtCode vocabulary: "." = 1 mm classes in mm; "0" = 0.5 cm classes in mm;
+  # "1" = 1 cm classes in cm; "5" = 5 cm classes in cm. Midpoint = lower edge + half the class width.
+  is_dot <- code == "."
+  out[is_dot] <- (cls[is_dot] + 0.5) / 10
+
+  is0 <- code == "0"
+  out[is0] <- (cls[is0] + 2.5) / 10
+
+  is5 <- code == "5"
+  out[is5] <- cls[is5] + 2.5
 
   out
 }
@@ -157,6 +165,9 @@ aggregate_haul_state_from_bins <- function(hl_bins_with_mass) {
       S = n_distinct(AphiaID),
       N = sum(NumberAtLength, na.rm = TRUE),
       E_raw = sum(NumberAtLength * mass_g ^ 0.75, na.rm = TRUE),
+      # In-house observed biomass (g): raw count x a*L^b over the same bins, species pool, midpoints,
+      # DataType conversion and LW table as E (B_obs source "inhouse", Branch B)
+      B_inhouse_g = sum(NumberAtLength * mass_g, na.rm = TRUE),
       m_min = min(mass_g, na.rm = TRUE),
       n_species_with_lw = n_distinct(AphiaID),
       .groups = "drop"

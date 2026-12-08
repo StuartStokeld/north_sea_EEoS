@@ -3,104 +3,100 @@
 Separates between-rectangle (H2) and within-rectangle (H3) fishing-pressure variation. Biomass excluded. Same panel / phase / (1|stat_rec) as the biomass-free primary results run. No ecological interpretation beyond labelling which coefficients answer which hypothesis.
 
 ## Session
-sessionInfo written to: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_sessionInfo.txt
-glmmTMB 1.1.14; spaMM available = TRUE (4.6.1)
+sessionInfo written to: ./outputs/h2h3_wb_sessionInfo.txt
+glmmTMB 1.1.14; spaMM available = TRUE (4.6.65)
 
 ## Data and FP within-between transformation
-Analysis data: 10464 hauls, 158 rectangles, years 1985–2015 (reused from biomass-free results RDS).
-FP_between: time-invariant rectangle mean of log(hours+1); var = 1.1908; range = [6.223, 10.881].
-FP_within: haul-level deviation from rectangle mean; var = 0.7043; range = [-5.538, 2.795].
+CAR adjacency built from the panel (158 rectangles, 0 isolated) and saved: ./outputs/h2h3_car_adjacency.rds
+Analysis data: 8938 hauls, 158 rectangles, years 1985–2015 (rebuilt via build_feasibility_data() from current haul_eeos_predictions.rds; rectangles match CAR adjacency).
+FP_between: time-invariant rectangle mean of log(hours+1); var = 1.2318; range = [5.974, 10.687].
+FP_within: haul-level deviation from rectangle mean; var = 0.6861; range = [-5.216, 2.792].
 
 ### Sanity check: FP_between vs FP_within correlation
-Correlation(FP_between, FP_within) = -7.42842e-16 (expected ≈ 0 by construction).
-Max |within-rectangle mean of FP_within| = 1.385e-15; mean abs = 4.092e-16 (expected ≈ 0).
+Correlation(FP_between, FP_within) = 7.66126e-16 (expected ≈ 0 by construction).
+Max |within-rectangle mean of FP_within| = 1.197e-15; mean abs = 4.786e-16 (expected ≈ 0).
 Sanity check passed: between and within components are effectively uncorrelated.
 
 ## Primary model fit
-Formula: residual ~ FP_between * phase + FP_within * phase + (1 | stat_rec) [REML]
+Formula: abs_residual ~ FP_between * phase + FP_within * phase + (1 | stat_rec) [REML]
 H2 answered by FP_between (+ phase interactions / phase-specific between slopes). H3 answered by FP_within (+ phase interactions / phase-specific within slopes).
-Primary within-between fit time: 0.88 sec.
+Primary within-between fit time: 0.30 sec.
 
 ## Sensitivity: CAR with decomposed terms
-Fitting CAR: residual ~ FP_between * phase + FP_within * phase + adjacency(1 | stat_rec)
-CAR within-between fit time: 1.16 sec.
-Saved CAR FE table: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_car_fixed_effects.csv
+Fitting CAR: abs_residual ~ FP_between * phase + FP_within * phase + adjacency(1 | stat_rec)
+CAR within-between fit time: 0.33 sec.
+Saved CAR FE table: ./outputs/h2h3_wb_car_fixed_effects.csv
 
 ## Deferred sensitivity
 GAM / continuous-year version of the within-between decomposition is DEFERRED (timeline). Not silently dropped — flag here for a follow-up if needed.
-Saved model objects: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_model_objects.rds
+Saved model objects: ./outputs/h2h3_wb_model_objects.rds
 
 ## 1. Primary fixed-effects table (H2/H3 labelled)
 Fixed effects:
-  - (Intercept)                         est=-1.2768 SE=0.1646 z=-7.76 p=8.593e-15  [control]
-  - FP_between                          est=-0.0060 SE=0.0180 z=-0.33 p=7.405e-01  [H2_spatial_between]
-  - phase1989-2000                      est=+0.0110 SE=0.1390 z=+0.08 p=9.366e-01  [control]
-  - phase2001-2007                      est=-1.1232 SE=0.1471 z=-7.64 p=2.210e-14  [control]
-  - phase2008-2015                      est=-0.3202 SE=0.1463 z=-2.19 p=2.858e-02  [control]
-  - FP_within                           est=+0.0317 SE=0.0182 z=+1.75 p=8.071e-02  [H3_temporal_within]
-  - FP_between:phase1989-2000           est=-0.0074 SE=0.0149 z=-0.49 p=6.212e-01  [H2_spatial_between]
-  - FP_between:phase2001-2007           est=+0.1315 SE=0.0159 z=+8.27 p=1.366e-16  [H2_spatial_between]
-  - FP_between:phase2008-2015           est=+0.0580 SE=0.0157 z=+3.69 p=2.217e-04  [H2_spatial_between]
-  - phase1989-2000:FP_within            est=+0.0097 SE=0.0232 z=+0.42 p=6.745e-01  [H3_temporal_within]
-  - phase2001-2007:FP_within            est=-0.0433 SE=0.0249 z=-1.74 p=8.211e-02  [H3_temporal_within]
-  - phase2008-2015:FP_within            est=+0.0254 SE=0.0228 z=+1.11 p=2.653e-01  [H3_temporal_within]
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_primary_fixed_effects.csv
+  - (Intercept)                         est=+0.8342 SE=0.1107 z=+7.54 p=4.835e-14  [control]
+  - FP_between                          est=-0.0163 SE=0.0122 z=-1.34 p=1.805e-01  [H2_spatial_between]
+  - phase1989-2000                      est=+0.2573 SE=0.0839 z=+3.07 p=2.175e-03  [control]
+  - phase2001-2007                      est=+0.1545 SE=0.0872 z=+1.77 p=7.652e-02  [control]
+  - phase2008-2015                      est=-0.2821 SE=0.0872 z=-3.23 p=1.221e-03  [control]
+  - FP_within                           est=+0.0281 SE=0.0106 z=+2.65 p=8.037e-03  [H3_temporal_within]
+  - FP_between:phase1989-2000           est=-0.0190 SE=0.0090 z=-2.12 p=3.428e-02  [H2_spatial_between]
+  - FP_between:phase2001-2007           est=-0.0065 SE=0.0094 z=-0.69 p=4.930e-01  [H2_spatial_between]
+  - FP_between:phase2008-2015           est=+0.0351 SE=0.0094 z=+3.75 p=1.777e-04  [H2_spatial_between]
+  - phase1989-2000:FP_within            est=-0.0368 SE=0.0139 z=-2.64 p=8.254e-03  [H3_temporal_within]
+  - phase2001-2007:FP_within            est=+0.0098 SE=0.0148 z=+0.66 p=5.083e-01  [H3_temporal_within]
+  - phase2008-2015:FP_within            est=-0.0511 SE=0.0137 z=-3.74 p=1.861e-04  [H3_temporal_within]
+Saved: ./outputs/h2h3_wb_primary_fixed_effects.csv
 
 Phase-specific slopes (primary):
-  - [H2_spatial_between] FP_between / 1985-1988: slope=-0.0060 SE=0.0180 CI=[-0.0412, +0.0293] p=7.405e-01
-  - [H2_spatial_between] FP_between / 1989-2000: slope=-0.0133 SE=0.0139 CI=[-0.0406, +0.0139] p=3.382e-01
-  - [H2_spatial_between] FP_between / 2001-2007: slope=+0.1256 SE=0.0150 CI=[+0.0963, +0.1549] p=4.655e-17
-  - [H2_spatial_between] FP_between / 2008-2015: slope=+0.0520 SE=0.0147 CI=[+0.0233, +0.0807] p=3.869e-04
-  - [H3_temporal_within] FP_within / 1985-1988: slope=+0.0317 SE=0.0182 CI=[-0.0039, +0.0674] p=8.071e-02
-  - [H3_temporal_within] FP_within / 1989-2000: slope=+0.0415 SE=0.0154 CI=[+0.0113, +0.0716] p=6.997e-03
-  - [H3_temporal_within] FP_within / 2001-2007: slope=-0.0116 SE=0.0158 CI=[-0.0425, +0.0193] p=4.619e-01
-  - [H3_temporal_within] FP_within / 2008-2015: slope=+0.0571 SE=0.0122 CI=[+0.0332, +0.0811] p=2.947e-06
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_fp_slopes_by_phase.csv
+  - [H2_spatial_between] FP_between / 1985-1988: slope=-0.0163 SE=0.0122 CI=[-0.0401, +0.0075] p=1.805e-01
+  - [H2_spatial_between] FP_between / 1989-2000: slope=-0.0353 SE=0.0102 CI=[-0.0553, -0.0152] p=5.606e-04
+  - [H2_spatial_between] FP_between / 2001-2007: slope=-0.0227 SE=0.0106 CI=[-0.0435, -0.0020] p=3.136e-02
+  - [H2_spatial_between] FP_between / 2008-2015: slope=+0.0188 SE=0.0105 CI=[-0.0017, +0.0394] p=7.277e-02
+  - [H3_temporal_within] FP_within / 1985-1988: slope=+0.0281 SE=0.0106 CI=[+0.0073, +0.0488] p=8.037e-03
+  - [H3_temporal_within] FP_within / 1989-2000: slope=-0.0088 SE=0.0096 CI=[-0.0276, +0.0101] p=3.620e-01
+  - [H3_temporal_within] FP_within / 2001-2007: slope=+0.0379 SE=0.0096 CI=[+0.0191, +0.0566] p=7.568e-05
+  - [H3_temporal_within] FP_within / 2008-2015: slope=-0.0231 SE=0.0076 CI=[-0.0380, -0.0081] p=2.459e-03
+Saved: ./outputs/h2h3_wb_fp_slopes_by_phase.csv
 
 ## 2. Joint Wald tests
-  - H2_all_between_phase_slopes_joint_zero: chi2(4)=178.288, p=1.739e-37
-  - H3_all_within_phase_slopes_joint_zero: chi2(4)=35.556, p=3.571e-07
-  - H3_within_phase_interactions_joint_zero: chi2(3)=12.656, p=5.443e-03
-  - H2_between_phase_interactions_joint_zero: chi2(3)=169.334, p=1.772e-36
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_wald_tests.csv
+  - H2_all_between_phase_slopes_joint_zero: chi2(4)=69.444, p=2.974e-14
+  - H3_all_within_phase_slopes_joint_zero: chi2(4)=34.204, p=6.766e-07
+  - H3_within_phase_interactions_joint_zero: chi2(3)=33.416, p=2.632e-07
+  - H2_between_phase_interactions_joint_zero: chi2(3)=67.168, p=1.724e-14
+Saved: ./outputs/h2h3_wb_wald_tests.csv
 
 ## 3. Comparison to blended log_hours_total model
+Blended model fitted; slopes saved: ./outputs/h2h3_wb_blended_slopes_by_phase.csv
 Per-phase blended vs decomposed slopes:
-  - 1985-1988: blended=-0.0008 | between(H2)=-0.0060 (p=7.405e-01) | within(H3)=+0.0317 (p=8.071e-02)
-  - 1989-2000: blended=-0.0056 | between(H2)=-0.0133 (p=3.382e-01) | within(H3)=+0.0415 (p=6.997e-03)
-  - 2001-2007: blended=+0.0885 | between(H2)=+0.1256 (p=4.655e-17) | within(H3)=-0.0116 (p=4.619e-01)
-  - 2008-2015: blended=+0.0580 | between(H2)=+0.0520 (p=3.869e-04) | within(H3)=+0.0571 (p=2.947e-06)
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_blended_comparison.csv
+  - 1985-1988: blended=+0.0042 | between(H2)=-0.0163 (p=1.805e-01) | within(H3)=+0.0281 (p=8.037e-03)
+  - 1989-2000: blended=-0.0167 | between(H2)=-0.0353 (p=5.606e-04) | within(H3)=-0.0088 (p=3.620e-01)
+  - 2001-2007: blended=+0.0078 | between(H2)=-0.0227 (p=3.136e-02) | within(H3)=+0.0379 (p=7.568e-05)
+  - 2008-2015: blended=+0.0159 | between(H2)=+0.0188 (p=7.277e-02) | within(H3)=-0.0231 (p=2.459e-03)
+Saved: ./outputs/h2h3_wb_blended_comparison.csv
 
 ## 5. Diagnostics (primary within-between model)
-Convergence: code=0, Hessian PD=TRUE, max|grad|=9.717e-08, any NA SE=FALSE
-Nakagawa R2: marginal=0.0513, conditional=0.1711; rect SD=0.1695; resid SD=0.4457
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_model_fit.csv
-Partial pooling: Spearman cor(log n_hauls, shrinkage_ratio)=0.351 across 158 rectangles.
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_partial_pooling.csv
-Saved figure: /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_wb_partial_pooling.png
-Saved figure: /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_wb_fp_slopes_by_phase.png
+Convergence: code=0, Hessian PD=TRUE, max|grad|=2.807e-05, any NA SE=FALSE
+Nakagawa R2: marginal=0.0210, conditional=0.2319; rect SD=0.1329; resid SD=0.2536
+Saved: ./outputs/h2h3_wb_model_fit.csv
+Partial pooling: Spearman cor(log n_hauls, shrinkage_ratio)=-0.277 across 158 rectangles.
+Saved: ./outputs/h2h3_wb_partial_pooling.csv
+Saved figure: ./outputs/figures/h2h3_wb_partial_pooling.png
+Saved figure: ./outputs/figures/h2h3_wb_fp_slopes_by_phase.png
 
 ## Coefficient → hypothesis mapping (no further interpretation)
 H2 (spatial / persistent pressure): FP_between main effect, FP_between × phase interactions, and the four phase-specific FP_between slopes.
 H3 (temporal / own-rectangle deviation): FP_within main effect, FP_within × phase interactions, and the four phase-specific FP_within slopes. The joint test of FP_within × phase interactions is the direct parallel to the previous blended interaction test for change across phases.
 
 ## Outputs
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_primary_fixed_effects.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_fp_slopes_by_phase.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_wald_tests.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_blended_comparison.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_partial_pooling.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_model_fit.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_model_objects.rds
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_car_fixed_effects.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_wb_partial_pooling.png
-- /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_wb_fp_slopes_by_phase.png
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_sessionInfo.txt
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_wb_run_log.md (this file)
-
----
-
-## Live pipeline record
-
-This within-between run is part of the **live** H2/H3 pipeline. Canonical live-script list: [`live_pipeline_run_log.md`](live_pipeline_run_log.md). Exploratory / superseded material: [`../exploratory/`](../exploratory/).
+- ./outputs/h2h3_wb_primary_fixed_effects.csv
+- ./outputs/h2h3_wb_fp_slopes_by_phase.csv
+- ./outputs/h2h3_wb_wald_tests.csv
+- ./outputs/h2h3_wb_blended_comparison.csv
+- ./outputs/h2h3_wb_partial_pooling.csv
+- ./outputs/h2h3_wb_model_fit.csv
+- ./outputs/h2h3_wb_model_objects.rds
+- ./outputs/h2h3_wb_car_fixed_effects.csv
+- ./outputs/figures/h2h3_wb_partial_pooling.png
+- ./outputs/figures/h2h3_wb_fp_slopes_by_phase.png
+- ./outputs/h2h3_wb_sessionInfo.txt
+- ./outputs/h2h3_wb_run_log.md (this file)

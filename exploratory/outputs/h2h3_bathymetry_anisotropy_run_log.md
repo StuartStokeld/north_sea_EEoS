@@ -3,7 +3,7 @@
 Diagnostic test of whether primary-model residual spatial correlation is anisotropic and aligned with local shelf (depth-gradient) geometry. Design: `display_discussion/Design_bathymetry_spatial_anisotropy.md`.
 
 ## Session
-sessionInfo written to: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_bathymetry_anisotropy_sessionInfo.txt
+sessionInfo written to: ./outputs/h2h3_bathymetry_anisotropy_sessionInfo.txt
 
 ## Locked conventions (documented before unblinding confirmatory p)
 1. Bearings use gstat plane convention: degrees counterclockwise from +east (0° = east, 90° = north).
@@ -16,12 +16,12 @@ sessionInfo written to: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h
 
 ## Inputs
 Panel rectangles: 158
-Loaded residuals: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/residuals_by_rectangle.csv
-Loaded BLUPs: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/blups_by_rectangle.csv
+Loaded residuals: ./outputs/residuals_by_rectangle.csv
+Loaded BLUPs: ./outputs/blups_by_rectangle.csv
 
 ## Step 1 — Zonal bathymetry and TID extraction
-Running: '/opt/homebrew/bin/python3' '/Users/stuartstokeld/Projects/north_sea_EEoS/pipeline/python/extract_rectangle_bathymetry.py' --shapefile '/Users/stuartstokeld/Projects/north_sea_EEoS/gis/ICES_rectangles/ICES_Statistical_Rectangles_Eco.shp' --panel-ids '/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/_tmp_panel_stat_rec.txt' --bathy '/Users/stuartstokeld/Projects/north_sea_EEoS/data/external/GEBCO_02_Aug_2026_e390ca8d46b0/gebco_2026_n65.0_s50.0_w-5.0_e10.0_geotiff.tif' --tid '/Users/stuartstokeld/Projects/north_sea_EEoS/data/external/GEBCO_02_Aug_2026_e390ca8d46b0/gebco_2026_tid_n65.0_s50.0_w-5.0_e10.0_geotiff.tif' --out '/Users/stuartstokeld/Projects/north_sea_EEoS/outputs/bathymetry_by_rectangle.csv'
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/bathymetry_by_rectangle.csv
+Running: '/opt/homebrew/bin/python3' './pipeline/python/extract_rectangle_bathymetry.py' --shapefile './gis/ICES_rectangles/ICES_Statistical_Rectangles_Eco.shp' --panel-ids './outputs/_tmp_panel_stat_rec.txt' --bathy './data/external/GEBCO_02_Aug_2026_e390ca8d46b0/gebco_2026_n65.0_s50.0_w-5.0_e10.0_geotiff.tif' --tid './data/external/GEBCO_02_Aug_2026_e390ca8d46b0/gebco_2026_tid_n65.0_s50.0_w-5.0_e10.0_geotiff.tif' --out './outputs/bathymetry_by_rectangle.csv'
+Wrote: ./outputs/bathymetry_by_rectangle.csv
 TID flags: n_lt50=6 (excluded from alignment); n_lt25=0 (sensitivity)
 Depth summary: mean_depth median=63.4 m; depth_range median=60.5 m; grad magnitude median=0.0014176
 GEBCO edge distance: min=1.250 deg, median=4.250 deg
@@ -37,8 +37,8 @@ BLUP directional fits:
   dir=45°  nugget=0.01253  sill=4.388e-05  range=3.446  fit_ok=TRUE
   dir=90°  nugget=0.01369  sill=0.0001616  range=3.448  fit_ok=TRUE
   dir=135°  nugget=0.01328  sill=2.223e-05  range=3.976  fit_ok=TRUE
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/directional_variogram_resid.png
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/directional_variogram_blup.png
+Wrote: ./outputs/directional_variogram_resid.png
+Wrote: ./outputs/directional_variogram_blup.png
 
 ## Step 3 — Per-rectangle bearings and Jammalamadaka–Sarma test
 Alignment sample after TID exclusion: 152 / 158 rectangles
@@ -56,6 +56,6 @@ Primary p < 0.05? FALSE
 Robustness p < 0.05? FALSE
 Verdict: not_confirmed
 Next step: Deprioritize further distance-metric refinement; prioritize the spatial-lag covariate test (Decision rule 2 from the Moran/BLUP run).
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/bearing_alignment_test.csv
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/bearings_by_rectangle.csv
-Wrote: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/bathymetry_anisotropy_verdict.md
+Wrote: ./outputs/bearing_alignment_test.csv
+Wrote: ./outputs/bearings_by_rectangle.csv
+Wrote: ./outputs/bathymetry_anisotropy_verdict.md

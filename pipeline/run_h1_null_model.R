@@ -17,12 +17,12 @@ source(file.path(r_dir, "h1_common.R"))
 project_root <- get_project_root_from(script_dir)
 source(file.path(r_dir, "h1_null_helpers.R"))
 
-path_preds <- file.path(project_root, "outputs", "haul_eeos_predictions.rds")
-path_decision <- file.path(project_root, "outputs", "null_sampling_decision.rds")
-path_dist_summary <- file.path(project_root, "outputs", "null_distribution_summary.csv")
-path_perms <- file.path(project_root, "outputs", "null_permutations.rds")
-path_summary <- file.path(project_root, "outputs", "null_summary.rds")
-path_fig_dir <- file.path(project_root, "outputs", "figures")
+path_preds <- file.path(eeos_output_dir(project_root), "haul_eeos_predictions.rds")
+path_decision <- file.path(eeos_output_dir(project_root), "null_sampling_decision.rds")
+path_dist_summary <- file.path(eeos_output_dir(project_root), "null_distribution_summary.csv")
+path_perms <- file.path(eeos_output_dir(project_root), "null_permutations.rds")
+path_summary <- file.path(eeos_output_dir(project_root), "null_summary.rds")
+path_fig_dir <- file.path(eeos_output_dir(project_root), "figures")
 
 dir.create(path_fig_dir, recursive = TRUE, showWarnings = FALSE)
 

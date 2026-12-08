@@ -12,15 +12,25 @@ Public GitHub repo: **`north_sea_EEoS`**. Open **`north_sea_eeos.Rproj`** at thi
 
 | Document | What it is |
 |----------|------------|
-| [`display_discussion/One page readme`](display_discussion/One%20page%20readme) | One-page project narrative + links |
-| [`display_discussion/H2_H3_methods_detailed.md`](display_discussion/H2_H3_methods_detailed.md) | H2/H3 design document (within-between CAR) |
-| [`display_discussion/H3_results_draft.md`](display_discussion/H3_results_draft.md) / [`H2_results_draft.md`](display_discussion/H2_results_draft.md) | Hypothesis results notes |
+| [`analysis_protocol.md`](analysis_protocol.md) | Analysis protocol: data, methods, decisions, limitations |
+| [`outputs/results_stats.md`](outputs/results_stats.md) | Current (B2) results statistics with sources |
 | [`outputs/live_pipeline_run_log.md`](outputs/live_pipeline_run_log.md) | Explicit list of **live** scripts and outputs |
 
 **Live pipeline (summary):** H1 haul-level EEoS → Couce/H2 panel → within-between
-prerequisite → **policy-anchored `phase_v2` primary** (RE for H3, CAR for H2) →
-Bonferroni / permutation / subsampling / Spec A. Full list:
+prerequisite → **one shared spaMM CAR model for H2 and H3**
+(`abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1|stat_rec)`, REML; H2 = the
+phase-specific FP_between slopes, H3 = the phase-specific FP_within slopes, Bonferroni m = 4 per family;
+policy-anchored `phase_v2`: 1985–1991 / 1992–2001 / 2002–2007 / 2008–2015; see
+[`analysis_protocol.md`](analysis_protocol.md)) → permutation / subsampling / Spec A. Full list:
 [`pipeline/README.md`](pipeline/README.md) and the live pipeline run log above.
+
+**DATRAS DataType / haul-duration fix (Nov 2026).** DataType C length counts in DATRAS are per hour
+of fishing; the pipeline now aligns HL to the HH haul records, converts C counts back to the haul
+(× HaulDur/60), and keeps valid hauls of **exactly 30 min** (primary; 26–34 min as sensitivity). See
+[`outputs/effort_fix_comparison.md`](outputs/effort_fix_comparison.md) (old vs 30 min vs 26–34) and the
+conventions/sources section of [`CLAUDE.md`](CLAUDE.md). Current (B2) samples: H1 10,399 hauls in 194
+rectangles; H2/H3 8,938 hauls in 158 rectangles. Pre-B2 result and methods drafts are preserved at tag
+`audit-record-2026-11`.
 
 **Exploratory / superseded work** (SEM, Spec B, RE Spec A, blended-term, zones, anisotropy, etc.): [`exploratory/`](exploratory/).
 
@@ -32,9 +42,8 @@ Bonferroni / permutation / subsampling / Spec A. Full list:
 |--------|---------|
 | [`pipeline/`](pipeline/) | **Live** H1 / H2–H3 analysis scripts, helpers, tests |
 | [`outputs/`](outputs/) | Live pipeline results (RDS, CSV, figures) + live run log |
-| [`display_discussion/`](display_discussion/) | Design docs, one-pager, results drafts/summaries |
+| [`display_discussion/`](display_discussion/) | Design docs and presentation figures |
 | [`exploratory/`](exploratory/) | Superseded / exploratory scripts + outputs (see its README) |
-| [`H1_results/`](H1_results/) | Shareable H1 results package |
 | [`supplementary/`](supplementary/) | Legacy notebooks and one-off tools |
 | [`docs/`](docs/) | Thesis write-up drafts |
 | [`gis/`](gis/) | QGIS project, shapefiles |
@@ -55,6 +64,8 @@ Run from the workspace root. Details and data prerequisites:
 **H1:**
 
 ```bash
+Rscript pipeline/import_datras_hh.R                  # HH haul records (only if outputs/datras_hh_raw.rds is missing)
+Rscript pipeline/validate_haul_effort_alignment.R    # optional: effort-alignment checks
 Rscript pipeline/build_datras_state_variables.R
 Rscript pipeline/build_eeos_predictions.R
 Rscript pipeline/run_h1_harte_baseline.R
@@ -73,12 +84,14 @@ Rscript --vanilla pipeline/run_h2h3_phase_v2_refit.R
 Rscript --vanilla pipeline/run_h2h3_phase_v2_reporting.R
 Rscript --vanilla pipeline/run_h2h3_h2_multiplicity_subsampling.R
 Rscript --vanilla pipeline/permutation_bootstrap_FP_between_CAR.R
-Rscript --vanilla pipeline/run_h2h3_rectangle_subsampling_refit.R
 Rscript --vanilla pipeline/run_h2h3_rectangle_subsampling_car_refit.R
 Rscript --vanilla pipeline/build_knn_spatial_weights.R
 Rscript --vanilla pipeline/run_h2h3_spec_a_car_identifiability.R
 Rscript --vanilla pipeline/permutation_bootstrap_FP_between_CAR_spec_a.R
 ```
+
+Haul-duration window: exactly 30 min by default (`pipeline/R/datras_constants.R`). The 26–34 min
+sensitivity runs the same scripts with `EEOS_HAUL_DUR_MIN=26 EEOS_HAUL_DUR_MAX=34`.
 
 Structural-break discovery and the H2 dose-response GAM check are under
 [`exploratory/`](exploratory/) (historical; not part of the main pipeline).

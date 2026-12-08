@@ -21,7 +21,7 @@ Fitting smooth_year_gam (mgcv::gam, REML; expect ~1–2 min) ...
 smooth_year_gam REML fit time: 87.77 sec.
 Refitting all three models under ML for a fair AIC/BIC comparison ...
 ML refits (all three) total time: 103.66 sec.
-Saved model objects: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_temporal_robustness_model_objects.rds
+Saved model objects: ./outputs/h2h3_temporal_robustness_model_objects.rds
 
 ## 1. Fit-quality comparison (AIC / BIC)
 CAVEAT on information criteria: REML AIC/BIC are NOT strictly comparable across models with different fixed-effect structures (the REML criterion profiles out fixed effects, so the "likelihood" being compared is not the same quantity). The PRIMARY comparison below therefore uses the ML refits. A further caveat specific to the GAM: mgcv's AIC uses an effective-degrees-of-freedom penalty based on the smooth's EDF, which is a DIFFERENT penalty construction from glmmTMB's parametric AIC — so even the ML AIC comparison between the GAM and the two glmmTMB models is approximate, not an exact nested-model likelihood-ratio comparison. Reported with that caveat, not as a formal model-selection test.
@@ -33,7 +33,7 @@ REML AIC/BIC (reported for completeness; NOT the primary comparison — see cave
   - smooth_year_gam: AIC = 12749.8, BIC = 13810.8, logLik = -6228.7, n_params_reported = 146.226979877202
   - categorical_phase: AIC = 13199.9, BIC = 13279.7, logLik = -6588.9, n_params_reported = 11
   - continuous_linear_year: AIC = 13356.0, BIC = 13406.8, logLik = -6671.0, n_params_reported = 7
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_temporal_robustness_ic_comparison.csv
+Saved: ./outputs/h2h3_temporal_robustness_ic_comparison.csv
 
 ## 2. Does the fishing-pressure × time interaction still show up?
 Continuous linear year — interaction log_hours_total:year_c: estimate = 0.002370, SE = 0.000424, z = 5.591, p = 2.254e-08. (Positive estimate means the fishing-pressure slope increases with year; NOT interpreted here as an H2/H3 finding.)
@@ -42,7 +42,7 @@ Categorical phase — fishing-pressure × phase interaction terms (reused Round 
   - log_hours_total:phase1989-2000: estimate = -0.0102, SE = 0.0146, z = -0.696, p = 4.867e-01
   - log_hours_total:phase2001-2007: estimate = 0.0872, SE = 0.0146, z = 5.957, p = 2.576e-09
   - log_hours_total:phase2008-2015: estimate = 0.0579, SE = 0.0145, z = 4.003, p = 6.248e-05
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_temporal_robustness_effects.csv
+Saved: ./outputs/h2h3_temporal_robustness_effects.csv
 
 ## 3. Visual comparison: fishing-pressure effect vs year (overlay)
 Per-phase fishing-pressure slopes (categorical phase model):
@@ -50,8 +50,8 @@ Per-phase fishing-pressure slopes (categorical phase model):
   - 1989-2000 (1989–2000): slope = -0.0251, SE = 0.0089, 95% CI = [-0.0425, -0.0076]
   - 2001-2007 (2001–2007): slope = 0.0724, SE = 0.0078, 95% CI = [0.0571, 0.0876]
   - 2008-2015 (2008–2015): slope = 0.0430, SE = 0.0071, 95% CI = [0.0291, 0.0568]
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_temporal_robustness_fp_slope_by_year.csv
-Saved figure: /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_temporal_robustness_fp_effect_overlay.png
+Saved: ./outputs/h2h3_temporal_robustness_fp_slope_by_year.csv
+Saved figure: ./outputs/figures/h2h3_temporal_robustness_fp_effect_overlay.png
 How to read the figure: agreement between the red step function and the green smooth curve (within CIs, and especially whether the step jumps land near where the smooth bends) would support the categorical phase structure as a reasonable simplification of a smoother underlying pattern; material disagreement (e.g. the smooth staying flat across a phase boundary the step treats as a level shift, or vice versa) would argue the discrete phases capture something a continuous term misses — or overstate a smooth change as a break. Verdict below.
 
 ## 4. Convergence diagnostics
@@ -59,7 +59,7 @@ How to read the figure: agreement between the red step function and the green sm
   - continuous_linear_year (glmmTMB): converged = TRUE; hessian_positive_definite = TRUE; max|gradient| = 1.312e-02; optimizer message = 'relative convergence (4)'
   - smooth_year_gam (mgcv::gam): converged = TRUE; hessian_positive_definite = TRUE; max|gradient| = 2.685e-03; optimizer message = 'full convergence'
     gam.check() (basis-dimension / k check):  | Method: REML   Optimizer: outer newton | full convergence after 7 iterations. | Gradient range [-0.002684628,0.0006997747] | (score 6489.185 & scale 0.195247). | Hessian positive definite, eigenvalue range [1.711191,5230.305]. | Model rank =  175 / 175  |  | Basis dimension (k) checking results. Low p-value (k-index<1) may | indicate that k is too low, especially if edf is close to k'. |  |                             k'    edf k-index p-value | s(year)                   7.00   6.34    1.03    0.99 | s(year):log_hours_total   8.00   7.27    1.03    0.98 | s(stat_rec)             158.00 128.72      NA      NA
-Saved: /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_temporal_robustness_convergence.csv
+Saved: ./outputs/h2h3_temporal_robustness_convergence.csv
 
 ## Feasibility / robustness verdict
 Year-by-year correlation of the fitted fishing-pressure effect: phase vs linear = 0.742; phase vs GAM = 0.778; linear vs GAM = 0.555. Fraction of years with the same sign of the FP effect: phase vs linear = 83.9%; phase vs GAM = 77.4%.
@@ -69,10 +69,10 @@ PLAIN STATEMENT (per the brief — categorical phase is a reasonable simplificat
 This verdict is about TIME-STRUCTURE AGREEMENT only — it does not interpret, and is not based on treating, the sign or magnitude of any fishing-pressure coefficient as an H2/H3 finding.
 
 ## Outputs
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_temporal_robustness_effects.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_temporal_robustness_ic_comparison.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_temporal_robustness_fp_slope_by_year.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_temporal_robustness_convergence.csv
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_temporal_robustness_model_objects.rds
-- /Users/stuartstokeld/north_sea_eeos/outputs/figures/h2h3_temporal_robustness_fp_effect_overlay.png
-- /Users/stuartstokeld/north_sea_eeos/outputs/h2h3_temporal_robustness_run_log.md (this file)
+- ./outputs/h2h3_temporal_robustness_effects.csv
+- ./outputs/h2h3_temporal_robustness_ic_comparison.csv
+- ./outputs/h2h3_temporal_robustness_fp_slope_by_year.csv
+- ./outputs/h2h3_temporal_robustness_convergence.csv
+- ./outputs/h2h3_temporal_robustness_model_objects.rds
+- ./outputs/figures/h2h3_temporal_robustness_fp_effect_overlay.png
+- ./outputs/h2h3_temporal_robustness_run_log.md (this file)

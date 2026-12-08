@@ -21,8 +21,8 @@ Per the briefing's fallback, this script marks the top decile of D as a visual r
 D top-decile reference threshold = 0.9006 (from h1_dominance_by_D_bins.csv, n_bins=10 bin=10, n=1206 there vs n=1206 here after the S-join; 10.0% of hauls).
 
 ## Outputs
-- `/Users/stuartstokeld/north_sea_eeos/outputs/figures/haul_map_1.png` — Total haul count per ICES rectangle, 1985-2015 (choropleth, N=197 rectangles); the 32 rectangles without Couce fishing-pressure coverage are outlined in red.
-- `/Users/stuartstokeld/north_sea_eeos/outputs/figures/composition_1.png` — Distribution histograms of S, D, and size_CV per haul (N=12069).
-- `/Users/stuartstokeld/north_sea_eeos/outputs/figures/composition_2.png` — Plain scatter of D vs size_CV, N=12069 hauls, density contours only (no ratio/residual colouring).
-- `/Users/stuartstokeld/north_sea_eeos/outputs/figures/composition_3.png` — 1206 of 12069 hauls (10.0%) fall at/above the D top-decile reference line (D >= 0.901); reference only, not a formal "big shoal" classification (none exists elsewhere in the H1 dominance analysis).
-- /Users/stuartstokeld/north_sea_eeos/outputs/missing_visuals_run_log.md (this file)
+- `./outputs/figures/haul_map_1.png` — Total haul count per ICES rectangle, 1985-2015 (choropleth, N=197 rectangles); the 32 rectangles without Couce fishing-pressure coverage are outlined in red.
+- `./outputs/figures/composition_1.png` — Distribution histograms of S, D, and size_CV per haul (N=12069).
+- `./outputs/figures/composition_2.png` — Plain scatter of D vs size_CV, N=12069 hauls, density contours only (no ratio/residual colouring).
+- `./outputs/figures/composition_3.png` — 1206 of 12069 hauls (10.0%) fall at/above the D top-decile reference line (D >= 0.901); reference only, not a formal "big shoal" classification (none exists elsewhere in the H1 dominance analysis).
+- ./outputs/missing_visuals_run_log.md (this file)

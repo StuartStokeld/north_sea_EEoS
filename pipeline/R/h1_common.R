@@ -31,7 +31,45 @@ get_project_root <- function() {
   get_project_root_from(start)
 }
 
+#' Strip machine-specific absolute paths from text bound for tracked logs and summaries.
+#' The project root becomes "." (so `<root>/outputs/x.csv` reads `./outputs/x.csv`); any other path inside a
+#' home folder (macOS Users or Linux home directory) becomes "~". Applied by the writeLines() wrapper below.
+strip_abs_paths <- function(x, project_root = NULL) {
+  if (is.null(project_root)) project_root <- tryCatch(get_project_root(), error = function(e) NULL)
+  roots <- unique(c(project_root, if (!is.null(project_root)) normalizePath(project_root, winslash = "/", mustWork = FALSE)))
+  roots <- roots[nzchar(roots)]
+  roots <- roots[order(-nchar(roots))]
+  for (r in roots) x <- gsub(r, ".", x, fixed = TRUE)
+  gsub("(/Users|/home)/[^/[:space:]`'\")]+", "~", x)
+}
+
+#' writeLines() for pipeline scripts: identical to base::writeLines(), but strips absolute paths first
+#' (strip_abs_paths()), so run logs and summaries written by any script that sources this file never record
+#' the repo root or a home folder.
+writeLines <- function(text, con = stdout(), sep = "\n", useBytes = FALSE) {
+  base::writeLines(strip_abs_paths(as.character(text)), con = con, sep = sep, useBytes = useBytes)
+}
+
 #' Source pipeline R helpers and return project_root + script_dir.
+#' Directory this run writes its outputs to (and reads earlier pipeline steps from).
+#'
+#' EEOS_OUTPUT_DIR (absolute, or relative to the project root) lets variants run in parallel without
+#' overwriting each other, e.g. EEOS_OUTPUT_DIR=outputs/variants/B1. Unset: outputs/ (the default run).
+eeos_output_dir <- function(project_root) {
+  d <- Sys.getenv("EEOS_OUTPUT_DIR", "")
+  if (!nzchar(d)) {
+    return(file.path(project_root, "outputs"))
+  }
+  if (!grepl("^(/|[A-Za-z]:)", d)) d <- file.path(project_root, d)
+  dir.create(d, recursive = TRUE, showWarnings = FALSE)
+  normalizePath(d, winslash = "/", mustWork = TRUE)
+}
+
+#' Directory of inputs shared by all variants (DATRAS HL/HH RDS, length-weight lookups): always outputs/.
+eeos_shared_dir <- function(project_root) {
+  file.path(project_root, "outputs")
+}
+
 load_pipeline_context <- function() {
   args <- commandArgs(trailingOnly = FALSE)
   file_arg <- grep("^--file=", args, value = TRUE)

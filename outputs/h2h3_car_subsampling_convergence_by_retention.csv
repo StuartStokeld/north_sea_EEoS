@@ -1,0 +1,4 @@
+keep_frac,n_attempted,n_converged,n_excluded,pct_converged,pct_excluded,n_singular_or_boundary_warn,n_iters_with_isolates,max_n_isolates,min_n_rect_thinnest_phase,median_n_rect_thinnest_phase,min_min_degree
+0.8,1000,1000,0,100,0,0,34,1,124,124,0
+0.6,1000,1000,0,100,0,0,421,4,93,93,0
+0.4,1000,1000,0,100,0,0,940,9,61,62,0

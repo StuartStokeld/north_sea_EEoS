@@ -1,7 +1,7 @@
 # Spec A on CAR — Task 2 permutation bootstrap
 #
 # Base model (from Task 1, gate CLEAR):
-#   residual ~ FP_between * phase_v2 + FP_between_lag * phase_v2
+#   abs_residual ~ FP_between * phase_v2 + FP_between_lag * phase_v2
 #              + FP_within * phase_v2 + adjacency(1 | stat_rec)
 #
 # Permutation logic (must recompute lag — not a formula swap on CAR-alone):
@@ -47,36 +47,29 @@ suppressPackageStartupMessages(library(spaMM))
 
 PHASE_V2_LEVELS <- c("1985-1991", "1992-2001", "2002-2007", "2008-2015")
 
-path_car_lag <- file.path(project_root, "outputs", "primary_model_v2_spec_a_car.rds")
-path_gate <- file.path(project_root, "outputs", "spec_a_car_identifiability.md")
-path_knn <- file.path(project_root, "outputs", "knn_listw_k4.rds")
-path_car_alone_summary <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_summary.md"
+path_car_lag <- file.path(eeos_output_dir(project_root), "primary_model_v2_spec_a_car.rds")
+path_gate <- file.path(eeos_output_dir(project_root), "spec_a_car_identifiability.md")
+path_knn <- file.path(eeos_output_dir(project_root), "knn_listw_k4.rds")
+path_car_alone_summary <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_summary.md"
 )
 
-fig_dir <- file.path(project_root, "outputs", "figures")
+fig_dir <- file.path(eeos_output_dir(project_root), "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
-path_out_results <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_spec_a_results.csv"
+path_out_results <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_spec_a_results.csv"
 )
-path_out_summary <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_spec_a_summary.md"
+path_out_summary <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_spec_a_summary.md"
 )
 path_out_fig <- file.path(
   fig_dir, "permutation_bootstrap_FP_between_CAR_spec_a_null.png"
 )
-path_out_run_log <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_spec_a_run_log.md"
+path_out_run_log <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_spec_a_run_log.md"
 )
-path_out_session <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_spec_a_sessionInfo.txt"
+path_out_session <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_spec_a_sessionInfo.txt"
 )
-path_out_rds <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_spec_a_objects.rds"
+path_out_rds <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_spec_a_objects.rds"
 )
-path_out_compare <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_vs_CAR_spec_a.csv"
+path_out_compare <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_vs_CAR_spec_a.csv"
 )
 
 N_BOOT <- as.integer(Sys.getenv("N_BOOT", unset = "1000"))
@@ -389,18 +382,36 @@ summary_rows <- lapply(coef_names, function(nm) {
 })
 summary_df <- dplyr::bind_rows(summary_rows)
 
-# CAR-alone comparison from archived summary table
-car_alone_flag <- c(
-  "1985-1991" = "Yes", "1992-2001" = "Yes",
-  "2002-2007" = "Yes", "2008-2015" = "No"
-)
+# CAR-alone comparison: observed slopes and null verdicts from this run's CAR permutation summary
+# (permutation_bootstrap_FP_between_CAR.R, "Null distribution vs observed (CAR)" table)
+read_car_alone_summary <- function(path, phases) {
+  if (!file.exists(path)) stop("CAR-alone summary not found: ", path, ". Run permutation_bootstrap_FP_between_CAR.R first.")
+  lines <- readLines(path, warn = FALSE)
+  start <- grep("^## Null distribution vs observed", lines)
+  stopifnot(length(start) == 1L)
+  tbl <- lines[seq(start + 1L, length(lines))]
+  tbl <- tbl[seq_len(which(!grepl("^\\||^\\s*$", tbl))[1] - 1L)]
+  out <- lapply(phases, function(ph) {
+    row <- grep(sprintf("^\\| Phase %s FP_between slope \\|", ph), tbl, value = TRUE)
+    if (length(row) != 1L) stop("Phase ", ph, " not found once in ", path)
+    cells <- trimws(strsplit(sub("^\\|", "", sub("\\|\\s*$", "", row)), "\\|")[[1]])
+    inside <- tolower(cells[length(cells)])
+    stopifnot(inside %in% c("yes", "no"))
+    data.frame(phase = ph, obs_car_alone = as.numeric(cells[2]),
+               confounded_car_alone = ifelse(inside == "yes", "No", "Yes"), stringsAsFactors = FALSE)
+  })
+  dplyr::bind_rows(out)
+}
+car_alone <- read_car_alone_summary(path_car_alone_summary, phases)
+logmsg(sprintf("CAR-alone slopes read from %s", basename(path_car_alone_summary)))
 compare_rows <- lapply(phases, function(ph) {
   sc <- slope_col(ph)
   r <- summary_df[summary_df$target == sc, ]
+  ca <- car_alone[car_alone$phase == ph, ]
   data.frame(
     phase = ph,
-    obs_car_alone = c(-0.062797, -0.024352, 0.084112, 0.013256)[match(ph, phases)],
-    confounded_car_alone = car_alone_flag[[ph]],
+    obs_car_alone = ca$obs_car_alone,
+    confounded_car_alone = ca$confounded_car_alone,
     obs_car_spec_a = r$obs_coef,
     null_q025 = r$null_q025,
     null_q975 = r$null_q975,
@@ -473,12 +484,12 @@ if (nrow(results_ok) > 0L) {
 
 any_outside <- any(compare_df$confounded_car_spec_a == "Yes")
 # Does lag clear the CAR-alone flagged phases?
-car_flagged <- phases[car_alone_flag[phases] == "Yes"]
+car_flagged <- compare_df$phase[compare_df$confounded_car_alone == "Yes"]
 cleared <- all(compare_df$confounded_car_spec_a[compare_df$phase %in% car_flagged] == "No")
 headline <- if (cleared) {
   paste0(
     "**Headline (CAR Spec A):** lag term clears all CAR-alone confounded phases ",
-    "(1985–1991, 1992–2001, 2002–2007)."
+    "(", paste(car_flagged, collapse = ", "), ")."
   )
 } else if (!any_outside) {
   paste0(

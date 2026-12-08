@@ -7,12 +7,12 @@
 # untouched, and refits via spaMM::fitme.
 #
 # Primary model (policy-anchored phase_v2):
-#   residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
+#   abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
 #   phases: 1985–1991 / 1992–2001 / 2002–2007 / 2008–2015
 #
 # Adjacency matrix: loaded from the SAME source used by the primary CAR H2 fit
 # in run_h2h3_phase_v2_reporting.R —
-#   outputs/h2h3_feasibility_round2_model_objects.rds$adjMatrix
+#   outputs/h2h3_car_adjacency.rds$adjMatrix (built by run_h2h3_within_between.R)
 # (queen-contiguity binary matrix). Confirmed identical to the copy stored in
 # outputs/phase_v2_reporting_model_objects.rds when that artifact exists.
 #
@@ -65,45 +65,27 @@ suppressPackageStartupMessages(library(spaMM))
 # ---------------------------------------------------------------------------
 # Paths / settings
 # ---------------------------------------------------------------------------
-path_models_v2 <- file.path(project_root, "outputs", "primary_model_v2.rds")
-path_round2 <- file.path(
-  project_root, "outputs", "h2h3_feasibility_round2_model_objects.rds"
+path_models_v2 <- file.path(eeos_output_dir(project_root), "primary_model_v2.rds")
+path_adjacency <- file.path(eeos_output_dir(project_root), "h2h3_car_adjacency.rds"
 )
-path_reporting <- file.path(
-  project_root, "outputs", "phase_v2_reporting_model_objects.rds"
-)
-path_re_summary <- file.path(
-  project_root, "exploratory", "outputs",
-  "permutation_bootstrap_FP_between_RE_summary.md"
-)
-path_re_objects <- file.path(
-  project_root, "exploratory", "outputs",
-  "permutation_bootstrap_FP_between_RE_objects.rds"
+path_reporting <- file.path(eeos_output_dir(project_root), "phase_v2_reporting_model_objects.rds"
 )
 
-fig_dir <- file.path(project_root, "outputs", "figures")
+fig_dir <- file.path(eeos_output_dir(project_root), "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
-path_out_results <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_results.csv"
+path_out_results <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_results.csv"
 )
-path_out_summary <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_summary.md"
+path_out_summary <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_summary.md"
 )
 path_out_fig <- file.path(
   fig_dir, "permutation_bootstrap_FP_between_CAR_null.png"
 )
-path_out_run_log <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_run_log.md"
+path_out_run_log <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_run_log.md"
 )
-path_out_session <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_sessionInfo.txt"
+path_out_session <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_sessionInfo.txt"
 )
-path_out_rds <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_CAR_objects.rds"
-)
-path_out_compare <- file.path(
-  project_root, "outputs", "permutation_bootstrap_FP_between_RE_vs_CAR_null_width.csv"
+path_out_rds <- file.path(eeos_output_dir(project_root), "permutation_bootstrap_FP_between_CAR_objects.rds"
 )
 
 N_BOOT <- as.integer(Sys.getenv("N_BOOT", unset = "1000"))
@@ -262,26 +244,26 @@ interpret_h2_spatial <- function(obs, q025, q975, null_mean) {
   list(inside_95 = inside, direction = direction, statement = statement)
 }
 
-load_adjMatrix_primary_car <- function(path_round2, path_reporting) {
-  if (!file.exists(path_round2)) {
+load_adjMatrix_primary_car <- function(path_adjacency, path_reporting) {
+  if (!file.exists(path_adjacency)) {
     stop(
-      "Primary CAR adjacency source missing: ", path_round2,
+      "Primary CAR adjacency source missing: ", path_adjacency,
       " (same file used by run_h2h3_phase_v2_reporting.R)"
     )
   }
-  round2 <- readRDS(path_round2)
-  if (is.null(round2$adjMatrix)) {
-    stop("Round 2 RDS missing adjMatrix: ", path_round2)
+  adj_obj <- readRDS(path_adjacency)
+  if (is.null(adj_obj$adjMatrix)) {
+    stop("Adjacency RDS missing adjMatrix: ", path_adjacency)
   }
-  adj <- round2$adjMatrix
-  confirm_note <- "loaded from h2h3_feasibility_round2_model_objects.rds$adjMatrix"
+  adj <- adj_obj$adjMatrix
+  confirm_note <- "loaded from h2h3_car_adjacency.rds$adjMatrix"
   if (file.exists(path_reporting)) {
     rep <- readRDS(path_reporting)
     if (!is.null(rep$adjMatrix)) {
       same <- identical(adj, rep$adjMatrix)
       if (!same) {
         stop(
-          "adjMatrix in round2 RDS differs from phase_v2_reporting_model_objects.rds; ",
+          "adjMatrix in h2h3_car_adjacency.rds differs from phase_v2_reporting_model_objects.rds; ",
           "refusing to proceed with mismatched adjacency."
         )
       }
@@ -291,7 +273,7 @@ load_adjMatrix_primary_car <- function(path_round2, path_reporting) {
       )
     }
   }
-  list(adjMatrix = adj, source = path_round2, confirm_note = confirm_note)
+  list(adjMatrix = adj, source = path_adjacency, confirm_note = confirm_note)
 }
 
 # ---------------------------------------------------------------------------
@@ -332,7 +314,7 @@ phase_col <- "phase_v2"
 slope_names <- unname(vapply(phases, slope_col, character(1)))
 coef_names <- c("FP_between", slope_names)
 
-adj_pack <- load_adjMatrix_primary_car(path_round2, path_reporting)
+adj_pack <- load_adjMatrix_primary_car(path_adjacency, path_reporting)
 adjMatrix <- adj_pack$adjMatrix
 logmsg("Adjacency: ", adj_pack$confirm_note)
 logmsg(sprintf(
@@ -340,7 +322,7 @@ logmsg(sprintf(
   nrow(adjMatrix), ncol(adjMatrix), paste(class(adjMatrix), collapse = "/")
 ))
 
-formula_car <- residual ~ FP_between * phase_v2 + FP_within * phase_v2 +
+formula_car <- abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 +
   adjacency(1 | stat_rec)
 
 dat <- v2$data
@@ -396,7 +378,7 @@ logmsg("Observed CAR source: ", obs_source)
 set.seed(SEED)
 dat_check <- permute_fp_between_data(dat)
 stopifnot(identical(dat_check$FP_within, dat$FP_within))
-stopifnot(identical(dat_check$residual, dat$residual))
+stopifnot(identical(dat_check$abs_residual, dat$abs_residual))
 stopifnot(identical(as.character(dat_check$stat_rec), as.character(dat$stat_rec)))
 stopifnot(identical(as.character(dat_check[[phase_col]]), as.character(dat[[phase_col]])))
 stopifnot(identical(levels(dat_check$stat_rec), levels(dat$stat_rec)))
@@ -605,67 +587,6 @@ phase_table <- summary_df %>%
   )
 
 # ---------------------------------------------------------------------------
-# RE vs CAR null-width comparison
-# ---------------------------------------------------------------------------
-logmsg("")
-logmsg("## RE vs CAR null-width comparison")
-
-compare_df <- NULL
-if (file.exists(path_re_objects)) {
-  re_obj <- readRDS(path_re_objects)
-  re_null <- re_obj$null_mat
-  re_summary <- re_obj$summary
-  compare_rows <- lapply(slope_names, function(nm) {
-    ph <- phases[match(nm, slope_names)]
-    car_row <- summary_df[summary_df$target == nm, , drop = FALSE]
-    re_x <- re_null[, nm]
-    re_x <- re_x[is.finite(re_x)]
-    re_ns <- null_summary_stats(re_x)
-    re_inside <- if (!is.null(re_summary) && nm %in% re_summary$target) {
-      isTRUE(re_summary$inside_null_95[re_summary$target == nm][[1]])
-    } else {
-      NA
-    }
-    data.frame(
-      phase = ph,
-      car_obs = car_row$obs_coef[[1]],
-      car_null_sd = car_row$null_sd[[1]],
-      car_null_iqr = car_row$null_iqr[[1]],
-      car_null_q025 = car_row$null_q025[[1]],
-      car_null_q975 = car_row$null_q975[[1]],
-      car_inside_95 = car_row$inside_null_95[[1]],
-      car_spatially_confounded = car_row$spatially_confounded[[1]],
-      re_obs = if (!is.null(re_obj$obs_coefs)) unname(re_obj$obs_coefs[[nm]]) else NA_real_,
-      re_null_sd = unname(re_ns[["sd"]]),
-      re_null_iqr = unname(re_ns[["iqr"]]),
-      re_null_q025 = unname(re_ns[["q025"]]),
-      re_null_q975 = unname(re_ns[["q975"]]),
-      re_inside_95 = re_inside,
-      re_spatially_confounded = if (is.na(re_inside)) NA else !re_inside,
-      sd_ratio_car_over_re = car_row$null_sd[[1]] / unname(re_ns[["sd"]]),
-      iqr_ratio_car_over_re = car_row$null_iqr[[1]] / unname(re_ns[["iqr"]]),
-      stringsAsFactors = FALSE
-    )
-  })
-  compare_df <- dplyr::bind_rows(compare_rows)
-  readr::write_csv(compare_df, path_out_compare)
-  logmsg("Wrote: ", path_out_compare)
-  for (i in seq_len(nrow(compare_df))) {
-    r <- compare_df[i, ]
-    logmsg(sprintf(
-      "  %s: RE null SD=%.6f IQR=%.6f | CAR null SD=%.6f IQR=%.6f | SD ratio CAR/RE=%.3f",
-      r$phase, r$re_null_sd, r$re_null_iqr, r$car_null_sd, r$car_null_iqr,
-      r$sd_ratio_car_over_re
-    ))
-  }
-} else {
-  logmsg(
-    "RE archive objects not found at ", path_re_objects,
-    " — skipping side-by-side null-width table."
-  )
-}
-
-# ---------------------------------------------------------------------------
 # Deliverables
 # ---------------------------------------------------------------------------
 logmsg("")
@@ -864,33 +785,6 @@ for (i in seq_len(nrow(summary_df))) {
   )
 }
 
-if (!is.null(compare_df)) {
-  summary_lines <- c(
-    summary_lines,
-    "",
-    "## RE vs CAR null-width comparison (phase slopes)",
-    "",
-    "Archived RE bootstrap (`exploratory/outputs/permutation_bootstrap_FP_between_RE_*`)",
-    "alongside this CAR run — same four phases, same reference phase (1985–1991).",
-    "",
-    "| Phase | RE obs | CAR obs | RE null SD | CAR null SD | RE null IQR | CAR null IQR | SD ratio (CAR/RE) | RE confounded? | CAR confounded? |",
-    "|-------|--------|---------|------------|-------------|-------------|--------------|-------------------|----------------|-----------------|"
-  )
-  for (i in seq_len(nrow(compare_df))) {
-    r <- compare_df[i, ]
-    summary_lines <- c(
-      summary_lines,
-      sprintf(
-        "| %s | %+.3f | %+.3f | %.6f | %.6f | %.6f | %.6f | %.3f | %s | %s |",
-        r$phase, r$re_obs, r$car_obs, r$re_null_sd, r$car_null_sd,
-        r$re_null_iqr, r$car_null_iqr, r$sd_ratio_car_over_re,
-        ifelse(isTRUE(r$re_spatially_confounded), "Yes", "No"),
-        ifelse(isTRUE(r$car_spatially_confounded), "Yes", "No")
-      )
-    )
-  }
-}
-
 summary_lines <- c(
   summary_lines,
   "",
@@ -947,8 +841,6 @@ summary_lines <- c(
   sprintf("- Null figure: `%s`", path_out_fig),
   sprintf("- Run log: `%s`", path_out_run_log),
   sprintf("- Session info: `%s`", path_out_session),
-  sprintf("- RE vs CAR null-width CSV: `%s`", path_out_compare),
-  sprintf("- Archived RE bootstrap: `%s`", path_re_summary),
   ""
 )
 writeLines(summary_lines, path_out_summary)
@@ -976,7 +868,6 @@ saveRDS(
     null_mat = null_mat,
     summary = summary_df,
     phase_table = phase_table,
-    compare_re_car = compare_df,
     results_all = results_df
   ),
   path_out_rds

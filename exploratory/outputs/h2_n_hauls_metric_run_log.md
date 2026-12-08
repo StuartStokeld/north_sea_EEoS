@@ -67,12 +67,12 @@ Robustness: weighted / drop-low-n slopes keep the same sign and similar magnitud
   wb_universe | se_abs_residual: rho = -0.305 (p = 9.71e-05)
 
 ### Outputs
-- /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2_n_hauls_metric_diagnostics.csv
-- /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2_n_hauls_metric_bins.csv
-- /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2_n_hauls_metric_sensitivity.csv
-- /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h2_n_hauls_vs_metric.png
-- /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h2_n_hauls_wedge_sd.png
-- /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/figures/h2_n_hauls_vs_metric_by_phase.png
+- ./outputs/h2_n_hauls_metric_diagnostics.csv
+- ./outputs/h2_n_hauls_metric_bins.csv
+- ./outputs/h2_n_hauls_metric_sensitivity.csv
+- ./outputs/figures/h2_n_hauls_vs_metric.png
+- ./outputs/figures/h2_n_hauls_wedge_sd.png
+- ./outputs/figures/h2_n_hauls_vs_metric_by_phase.png
 
 ### Verdict summary
 Unequal haul counts are handled by partial pooling for inference. Overall rectangle metrics show no mean trend with n_hauls and the expected SE wedge. A phase-specific mean trend (see flagged rows) triggered weighted / drop-low-n sensitivity of residual ~ FP_between; see sensitivity table and robustness note above. Primary haul-level WB model unchanged.

@@ -6,17 +6,14 @@
 # IQR contrasts.
 #
 # Model (matches run_h2h3_phase_v2_reporting.R):
-#   residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
+#   abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
 #   spaMM::fitme(..., method = "REML")
-#
-# Paired with RE companion: same SEED blocks and rectangle order as
-#   pipeline/run_h2h3_rectangle_subsampling_refit.R
 #
 # IQR convention: fixed full-sample IQR(FP_between) + fixed phase-specific
 # IQR(FP_within) + fixed phase baselines (same as phase_v2 reporting).
 #
 # Prerequisite: outputs/primary_model_v2.rds,
-#   outputs/h2h3_feasibility_round2_model_objects.rds$adjMatrix,
+#   outputs/h2h3_car_adjacency.rds$adjMatrix (built by run_h2h3_within_between.R),
 #   outputs/phase_v2_proportional_effects_H{2,3}.csv (wb_car_v2)
 #
 # Run: Rscript --vanilla pipeline/run_h2h3_rectangle_subsampling_car_refit.R
@@ -61,37 +58,28 @@ suppressPackageStartupMessages(library(spaMM))
 # ---------------------------------------------------------------------------
 # Paths / settings
 # ---------------------------------------------------------------------------
-path_models_v2 <- file.path(project_root, "outputs", "primary_model_v2.rds")
-path_round2 <- file.path(
-  project_root, "outputs", "h2h3_feasibility_round2_model_objects.rds"
+path_models_v2 <- file.path(eeos_output_dir(project_root), "primary_model_v2.rds")
+path_adjacency <- file.path(eeos_output_dir(project_root), "h2h3_car_adjacency.rds"
 )
-path_prop_h2 <- file.path(
-  project_root, "outputs", "phase_v2_proportional_effects_H2.csv"
+path_prop_h2 <- file.path(eeos_output_dir(project_root), "phase_v2_proportional_effects_H2.csv"
 )
-path_prop_h3 <- file.path(
-  project_root, "outputs", "phase_v2_proportional_effects_H3.csv"
+path_prop_h3 <- file.path(eeos_output_dir(project_root), "phase_v2_proportional_effects_H3.csv"
 )
-path_slopes <- file.path(
-  project_root, "outputs", "phase_v2_fp_slopes_by_phase.csv"
+path_slopes <- file.path(eeos_output_dir(project_root), "phase_v2_fp_slopes_by_phase.csv"
 )
 
-fig_dir <- file.path(project_root, "outputs", "figures")
+fig_dir <- file.path(eeos_output_dir(project_root), "figures")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
-path_out_iter <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_iterations.csv"
+path_out_iter <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_iterations.csv"
 )
-path_out_sum_h2 <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_summary_H2.csv"
+path_out_sum_h2 <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_summary_H2.csv"
 )
-path_out_sum_h3 <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_summary_H3.csv"
+path_out_sum_h3 <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_summary_H3.csv"
 )
-path_out_conv <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_convergence_by_retention.csv"
+path_out_conv <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_convergence_by_retention.csv"
 )
-path_out_sum_md <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_summary.md"
+path_out_sum_md <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_summary.md"
 )
 path_out_fig_h2 <- file.path(
   fig_dir, "h2_car_subsampling_contrast_histograms.png"
@@ -99,14 +87,11 @@ path_out_fig_h2 <- file.path(
 path_out_fig_h3 <- file.path(
   fig_dir, "h3_car_subsampling_contrast_histograms.png"
 )
-path_out_run_log <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_run_log.md"
+path_out_run_log <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_run_log.md"
 )
-path_out_session <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_sessionInfo.txt"
+path_out_session <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_sessionInfo.txt"
 )
-path_out_rds <- file.path(
-  project_root, "outputs", "h2h3_car_subsampling_objects.rds"
+path_out_rds <- file.path(eeos_output_dir(project_root), "h2h3_car_subsampling_objects.rds"
 )
 
 PHASE_V2 <- c("1985-1991", "1992-2001", "2002-2007", "2008-2015")
@@ -328,6 +313,7 @@ summarise_h2 <- function(ok_df, ref_df, phases, keep_frac, n_attempted, n_conver
         subsample_p975 = NA_real_,
         pct_sign_match = NA_real_,
         pct_sign_and_sig_match = NA_real_,
+        pct_sign_match_and_p05 = NA_real_,
         n_ok = 0L,
         n_attempted = n_attempted,
         n_converged = n_converged,
@@ -349,7 +335,10 @@ summarise_h2 <- function(ok_df, ref_df, phases, keep_frac, n_attempted, n_conver
       subsample_p025 = as.numeric(stats::quantile(sub$contrast, 0.025, na.rm = TRUE)),
       subsample_p975 = as.numeric(stats::quantile(sub$contrast, 0.975, na.rm = TRUE)),
       pct_sign_match = 100 * mean(same_sign),
+      # same sign and same significance status (p < 0.05 or not) as the full sample
       pct_sign_and_sig_match = 100 * mean(same_sign & same_sig),
+      # same sign and p < 0.05 (the Methods definition)
+      pct_sign_match_and_p05 = 100 * mean(same_sign & sub$p_value < ALPHA),
       n_ok = nrow(sub),
       n_attempted = n_attempted,
       n_converged = n_converged,
@@ -390,22 +379,22 @@ logmsg(
 # ---------------------------------------------------------------------------
 logmsg("")
 logmsg("## Inputs")
-for (p in c(path_models_v2, path_round2, path_prop_h2, path_slopes)) {
+for (p in c(path_models_v2, path_adjacency, path_prop_h2, path_slopes)) {
   if (!file.exists(p)) stop("Missing required input: ", p)
 }
 
 obj <- readRDS(path_models_v2)
 dat <- obj$data
 stopifnot(all(
-  c("residual", "FP_between", "FP_within", "phase_v2", "stat_rec") %in% names(dat)
+  c("abs_residual", "FP_between", "FP_within", "phase_v2", "stat_rec") %in% names(dat)
 ))
 dat$stat_rec <- factor(as.character(dat$stat_rec))
 dat$phase_v2 <- factor(as.character(dat$phase_v2), levels = PHASE_V2)
 if (anyNA(dat$phase_v2)) stop("NA in phase_v2 after relevel.")
 
-round2 <- readRDS(path_round2)
-if (is.null(round2$adjMatrix)) stop("Round 2 RDS missing adjMatrix.")
-adjMatrix <- round2$adjMatrix
+adj_obj <- readRDS(path_adjacency)
+if (is.null(adj_obj$adjMatrix)) stop("Adjacency RDS missing adjMatrix.")
+adjMatrix <- adj_obj$adjMatrix
 
 all_rects <- levels(dat$stat_rec)
 if (!identical(all_rects, rownames(adjMatrix))) {
@@ -417,7 +406,7 @@ if (!identical(all_rects, rownames(adjMatrix))) {
 # Align factor levels to adjMatrix for full-sample reference fits if needed
 dat$stat_rec <- factor(as.character(dat$stat_rec), levels = rownames(adjMatrix))
 
-form <- residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
+form <- abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
 
 # Fixed full-sample IQR + baselines (canonical convention)
 rect_between <- dat %>% distinct(stat_rec, FP_between)
@@ -425,7 +414,7 @@ iqr_between <- as.numeric(IQR(rect_between$FP_between, na.rm = TRUE))
 phase_baseline <- dat %>%
   group_by(phase_v2) %>%
   summarise(
-    r0 = exp(stats::median(residual, na.rm = TRUE)),
+    r0 = exp(stats::median(abs_residual, na.rm = TRUE)),
     iqr_within = as.numeric(IQR(FP_within, na.rm = TRUE)),
     n_rect = dplyr::n_distinct(stat_rec),
     .groups = "drop"
@@ -509,7 +498,7 @@ if (max(abs(recheck - ref_h2$full_sample_contrast)) > 1e-6) {
 }
 
 logmsg("Loaded: ", path_models_v2)
-logmsg("adjMatrix: ", path_round2, sprintf(" (%d x %d)", nrow(adjMatrix), ncol(adjMatrix)))
+logmsg("adjMatrix: ", path_adjacency, sprintf(" (%d x %d)", nrow(adjMatrix), ncol(adjMatrix)))
 logmsg(sprintf(
   "Full sample: %d hauls, %d rectangles; IQR(FP_between)=%.4f (fixed)",
   nrow(dat), length(all_rects), iqr_between
@@ -715,16 +704,16 @@ logmsg("Saved: ", path_out_sum_h2)
 logmsg("")
 logmsg("### H2 summary")
 logmsg(
-  "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % sign+sig match | % converged |"
+  "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % same sign and same significance status as the full sample | % same sign and p < 0.05 | % converged |"
 )
-logmsg("|---|---|---|---|---|---|---|")
+logmsg("|---|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(sum_h2_out))) {
   r <- sum_h2_out[i, ]
   logmsg(sprintf(
-    "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% |",
+    "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% | %.1f%% |",
     as.character(r$phase), 100 * r$retention, r$full_sample_contrast,
     r$subsample_median, r$subsample_p025, r$subsample_p975,
-    r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_converged
+    r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_sign_match_and_p05, r$pct_converged
   ))
 }
 
@@ -755,16 +744,16 @@ logmsg("Saved: ", path_out_sum_h3)
 logmsg("")
 logmsg("### H3 summary")
 logmsg(
-  "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % sign+sig match | % converged |"
+  "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % same sign and same significance status as the full sample | % same sign and p < 0.05 | % converged |"
 )
-logmsg("|---|---|---|---|---|---|---|")
+logmsg("|---|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(sum_h3_out))) {
   r <- sum_h3_out[i, ]
   logmsg(sprintf(
-    "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% |",
+    "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% | %.1f%% |",
     as.character(r$phase), 100 * r$retention, r$full_sample_contrast,
     r$subsample_median, r$subsample_p025, r$subsample_p975,
-    r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_converged
+    r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_sign_match_and_p05, r$pct_converged
   ))
 }
 
@@ -820,15 +809,15 @@ logmsg("Saved: ", path_out_fig_h3)
 
 fmt_md_table <- function(sum_out) {
   c(
-    "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % sign+sig match | % converged |",
-    "|---|---|---|---|---|---|---|",
+    "| Phase | Retention | Full-sample GLMM contrast | Subsample median [2.5, 97.5] | % sign match | % same sign and same significance status as the full sample | % same sign and p < 0.05 | % converged |",
+    "|---|---|---|---|---|---|---|---|",
     vapply(seq_len(nrow(sum_out)), function(i) {
       r <- sum_out[i, ]
       sprintf(
-        "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% |",
+        "| %s | %.0f%% | %+.2f%% | %+.2f%% [%+.2f, %+.2f] | %.1f%% | %.1f%% | %.1f%% | %.1f%% |",
         as.character(r$phase), 100 * r$retention, r$full_sample_contrast,
         r$subsample_median, r$subsample_p025, r$subsample_p975,
-        r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_converged
+        r$pct_sign_match, r$pct_sign_and_sig_match, r$pct_sign_match_and_p05, r$pct_converged
       )
     }, character(1))
   )
@@ -849,7 +838,7 @@ sub_md <- c(
   "# H2/H3 CAR rectangle sub-sampling sensitivity",
   "",
   "Refit of the canonical shared CAR model",
-  "`residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)`",
+  "`abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)`",
   "on global rectangle subsamples (adjacency matrix subset to retained rectangles).",
   "Full-sample reference = `wb_car_v2` IQR gap-change from",
   "`phase_v2_proportional_effects_H{2,3}.csv`.",
@@ -906,7 +895,6 @@ sub_md <- c(
   "### Notes",
   "",
   "- Match rule: same sign as canonical full-sample IQR contrast **and** same significance call (p < 0.05) as the full-sample CAR phase slope.",
-  "- Paired rectangle draws with `run_h2h3_rectangle_subsampling_refit.R` (same SEED blocks).",
   ""
 )
 writeLines(sub_md, path_out_sum_md)

@@ -3,7 +3,7 @@
 Tests whether the primary hierarchical model `(1 | stat_rec)` has absorbed the spatial clustering documented in archived H2c (`outputs/h2_spatial_diagnostics.csv`), or whether clustering remains in BLUPs and/or rectangle-collapsed model residuals.
 
 ## Session
-sessionInfo written to: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_primary_spatial_autocorr_sessionInfo.txt
+sessionInfo written to: ./outputs/h2h3_primary_spatial_autocorr_sessionInfo.txt
 Runtime path: base R + foreign. BLUPs/residuals recovered from saved glmmTMB artifact without loading glmmTMB; queen weights from ICES DBF SOUTH/WEST (equivalent to poly2nb queen=TRUE on this regular lattice); Moran/Geary via Cliff–Ord randomization moments matching h2_global_spatial_tests() / spdep defaults (zero.policy, alternative greater).
 
 ## Step 1b — Archived residual definition (checked before producing numbers)
@@ -12,10 +12,10 @@ FINDING (from pipeline/run_h2_models.R + outputs/h2_spatial_diagnostics.csv): `o
 Primary-model residual extraction: conditional response residual = y − (Xβ + b_i), recovered from fit_wb$obj$env$last.par.best. This matches `residuals(glmmTMB_fit, type = "response")` (includes the random intercept). Pearson residuals are not used.
 
 ## Inputs
-Loaded archived diagnostics verbatim from: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2_spatial_diagnostics.csv
+Loaded archived diagnostics verbatim from: ./outputs/h2_spatial_diagnostics.csv
 Archived rows: mean_abs_residual (N=158); log_mean_annual_hours_total (N=158); ols_primary_abs_residuals (N=158)
-Archived H2 panel: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2_rectangle_panel.rds (158 rectangles).
-Loaded primary model artifact: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/h2h3_wb_model_objects.rds (fit_wb; formula: residual ~ FP_between * phase + FP_within * phase + (1 | stat_rec)).
+Archived H2 panel: ./outputs/h2_rectangle_panel.rds (158 rectangles).
+Loaded primary model artifact: ./outputs/h2h3_wb_model_objects.rds (fit_wb; formula: residual ~ FP_between * phase + FP_within * phase + (1 | stat_rec)).
 Model was NOT refit — using saved glmmTMB object and its associated analysis data.
 Analysis data: 10464 hauls, 158 unique rectangles, years 1985–2015.
 
@@ -41,7 +41,7 @@ FLAG — archived-comparable residual row: **Primary model residuals — signed 
   rectangle-mean |residual|: Moran I=0.481456 (E=-0.006369, Var=0.00183984, z=11.373, p=2.85002e-30); Geary C=0.505883 (E=1.000000, p=7.41212e-30); N=158
 
 ## Step 3 — Comparison table
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/spatial_diagnostics_comparison.csv
+Saved: ./outputs/spatial_diagnostics_comparison.csv
 
 | Stage | Variable | Moran's I | Geary's C | p (Moran) | p (Geary) | N |
 |---|---|---|---|---|---|---|
@@ -53,8 +53,8 @@ Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/spatial_diagnostics_
 | Primary model residuals — mean absolute | `rectangle-mean |residual|` | 0.481 | 0.506 | <0.001 | <0.001 | 158 |
 
 Footnote: archived-comparable new residual row = `Primary model residuals — signed mean` / `rectangle-mean residual`. FINDING (from pipeline/run_h2_models.R + outputs/h2_spatial_diagnostics.csv): `ols_primary_abs_residuals` is residuals(lm(mean_abs_residual ~ mean_annual_hours_total)), i.e. signed OLS residuals from a regression whose dependent variable was already rectangle-mean absolute EEoS residual. It is NOT abs(signed residual). The 'abs' in the variable name refers to the DV (mean_abs_residual), not to an absolute-value transform of the OLS residuals themselves. Closest role-match among the new primary-model residual rows is therefore the signed rectangle-mean response residual (leftover after the fitted model), not the mean-absolute collapse — despite the archived variable name.
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/blups_by_rectangle.csv
-Saved: /Users/stuartstokeld/Projects/north_sea_EEoS/outputs/residuals_by_rectangle.csv
+Saved: ./outputs/blups_by_rectangle.csv
+Saved: ./outputs/residuals_by_rectangle.csv
 Caveat: BLUPs are shrinkage estimates (attenuated vs true rectangle effects), especially for sparse rectangles — see n_years / n_hauls in blups_by_rectangle.csv. Non-significant Moran on BLUPs = no strong evidence of remaining clustering, not proof that clustering is absent.
 
 ## Step 4 — Decision-rule classification
