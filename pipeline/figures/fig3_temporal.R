@@ -63,7 +63,7 @@ p_A <- ggplot(rect_year_df, aes(x = year, y = eeos_dev, group = year)) +
   scale_fill_distiller(palette = "RdYlBu", direction = -1, name = lab_basin) +
   scale_colour_distiller(palette = "RdYlBu", direction = -1, guide = "none") +
   x_scale +
-  labs(title = "A. Rectangle EEoS Deviation by Year Colored by Basin Fishing Pressure", x = NULL,
+  labs(title = "A. Rectangle EEoS Deviation by Year Coloured by Basin Fishing Pressure", x = NULL,
        y = lab_resid("EEoS deviation ")) +
   theme_bw(base_size = 11) +
   theme(legend.position = "top")
