@@ -119,7 +119,7 @@ C counts per hour) and must not be read as current:
 | `pipeline/run_h2h3_spec_a_car_identifiability.R` | Spec A on CAR |
 | `pipeline/permutation_bootstrap_FP_between_CAR_spec_a.R` | Spec A permutation |
 
-`run_h2h3_rectangle_subsampling_refit.R` (rectangle subsampling of the glmmTMB random-intercept model) is no longer in the run order; the file is kept. Rectangle subsampling is reported from the CAR model only (`run_h2h3_rectangle_subsampling_car_refit.R`).
+`run_h2h3_rectangle_subsampling_refit.R` (rectangle subsampling of the glmmTMB random-intercept model) was removed in Dec 2026 (recoverable from git history). Rectangle subsampling is reported from the CAR model only (`run_h2h3_rectangle_subsampling_car_refit.R`).
 
 Helpers: `pipeline/R/h2h3_within_between_helpers.R`, `h2h3_feasibility_helpers.R`,
 `h2h3_results_helpers.R`, `h2h3_knn_spatial_helpers.R`, `h2h3_spatial_autocorr_helpers.R`.
@@ -153,7 +153,7 @@ sensitivity runs again (re-run 2026-11-10 at exactly 30 min; RE outputs unchange
 - `outputs/figures/phase_v2_presentation_H{2,3}_gap_change_by_phase.png`
 - `outputs/h2_multiplicity_correction_*`, `outputs/h3_multiplicity_correction_*`
 - `outputs/permutation_bootstrap_FP_between_CAR_*`
-- `outputs/h2h3_glmm_subsampling_*`, `outputs/h2h3_car_subsampling_*`
+- `outputs/h2h3_car_subsampling_*`
 - `outputs/primary_model_v2_spec_a_car.rds`, `outputs/spec_a_car_*`
 - `outputs/permutation_bootstrap_FP_between_CAR_spec_a_*`
 

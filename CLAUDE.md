@@ -186,7 +186,7 @@ The glmmTMB random-intercept `(1|stat_rec)` fits in `run_h2h3_within_between.R` 
 intermediate steps only (they carry the analysis data forward); their slopes are not reported.
 CAR fit and slopes: `outputs/phase_v2_reporting_model_objects.rds`; analysis data: `outputs/primary_model_v2.rds`.
 Full table: `pipeline/README.md`.
-`run_h2h3_rectangle_subsampling_refit.R` (rectangle subsampling of the glmmTMB random-intercept model) is no longer in the run order; the file is kept. Rectangle subsampling is reported from the CAR model only (`run_h2h3_rectangle_subsampling_car_refit.R`).
+`run_h2h3_rectangle_subsampling_refit.R` (rectangle subsampling of the glmmTMB random-intercept model) was removed in Dec 2026 (recoverable from git history). Rectangle subsampling is reported from the CAR model only (`run_h2h3_rectangle_subsampling_car_refit.R`).
 
 Archived (SEM, Spec B, RE Spec A, anisotropy, etc.): `exploratory/`.
 

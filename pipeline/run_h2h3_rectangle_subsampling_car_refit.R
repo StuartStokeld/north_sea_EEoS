@@ -9,9 +9,6 @@
 #   abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)
 #   spaMM::fitme(..., method = "REML")
 #
-# Paired with RE companion: same SEED blocks and rectangle order as
-#   pipeline/run_h2h3_rectangle_subsampling_refit.R
-#
 # IQR convention: fixed full-sample IQR(FP_between) + fixed phase-specific
 # IQR(FP_within) + fixed phase baselines (same as phase_v2 reporting).
 #
@@ -898,7 +895,6 @@ sub_md <- c(
   "### Notes",
   "",
   "- Match rule: same sign as canonical full-sample IQR contrast **and** same significance call (p < 0.05) as the full-sample CAR phase slope.",
-  "- Paired rectangle draws with `run_h2h3_rectangle_subsampling_refit.R` (same SEED blocks).",
   ""
 )
 writeLines(sub_md, path_out_sum_md)

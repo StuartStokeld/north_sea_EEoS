@@ -12,8 +12,6 @@
 #
 # Part B (CAR rectangle sub-sampling) lives in:
 #   pipeline/run_h2h3_rectangle_subsampling_car_refit.R
-# Companion RE rectangle sub-sampling:
-#   pipeline/run_h2h3_rectangle_subsampling_refit.R
 # OLS residual-proxy Part B in this file is superseded.
 #
 # Prerequisite: outputs/phase_v2_fp_slopes_by_phase.csv

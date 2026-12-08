@@ -83,7 +83,6 @@ Rscript --vanilla pipeline/run_h2h3_phase_v2_refit.R
 Rscript --vanilla pipeline/run_h2h3_phase_v2_reporting.R
 Rscript --vanilla pipeline/run_h2h3_h2_multiplicity_subsampling.R
 Rscript --vanilla pipeline/permutation_bootstrap_FP_between_CAR.R
-Rscript --vanilla pipeline/run_h2h3_rectangle_subsampling_refit.R
 Rscript --vanilla pipeline/run_h2h3_rectangle_subsampling_car_refit.R
 Rscript --vanilla pipeline/build_knn_spatial_weights.R
 Rscript --vanilla pipeline/run_h2h3_spec_a_car_identifiability.R

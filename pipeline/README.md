@@ -159,7 +159,7 @@ Script paths are relative to `pipeline/`. Figures 2, 3, S2 and S3 share `figures
 were not re-run on branch `fix/haul-effort-datatype`; their outputs still describe the pre-fix haul set.
 See `../outputs/live_pipeline_run_log.md`.
 
-`run_h2h3_rectangle_subsampling_refit.R` (rectangle subsampling of the glmmTMB random-intercept model) is no longer in the run order; the file is kept. Rectangle subsampling is reported from the CAR model only (`run_h2h3_rectangle_subsampling_car_refit.R`).
+`run_h2h3_rectangle_subsampling_refit.R` (rectangle subsampling of the glmmTMB random-intercept model) was removed in Dec 2026 (recoverable from git history). Rectangle subsampling is reported from the CAR model only (`run_h2h3_rectangle_subsampling_car_refit.R`).
 
 **Primary formula (`phase_v2`):**
 `abs_residual ~ FP_between * phase_v2 + FP_within * phase_v2 + adjacency(1 | stat_rec)`

@@ -71,5 +71,4 @@ an iteration; exclusion is optimizer/extract failure only.
 ### Notes
 
 - Match rule: same sign as canonical full-sample IQR contrast **and** same significance call (p < 0.05) as the full-sample CAR phase slope.
-- Paired rectangle draws with `run_h2h3_rectangle_subsampling_refit.R` (same SEED blocks).
 
