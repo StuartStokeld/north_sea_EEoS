@@ -1,14 +1,10 @@
 # North Sea EEoS (`north_sea_EEoS`)
 
-Masters project: Ecological Equation of State analysis in North Sea demersal fish
+Masters project: Testing of the Ecological Equation of State (EEoS) in North Sea demersal fish
 communities (H1 haul-level biomass; H2/H3 fishing-pressure effects on EEoS
 residuals, NS-IBTS Q1 1985–2015).
 
 Public GitHub repo: **`north_sea_EEoS`**. Open **`north_sea_eeos.Rproj`** at this level.
-
----
-
-## Start here (supervisor review)
 
 | Document | What it is |
 |----------|------------|
